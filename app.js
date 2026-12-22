@@ -12,9 +12,12 @@ const INSTALL_DISMISS_KEY = 'daily-radar-install-dismissed';
 
 const state = {
   indexData: null,
+  defaultDate: '',
+  requestedDate: '',
   currentDate: '',
   digest: null,
   cacheByDate: new Map(),
+  lastIndexFetchedAt: 0,
   activeTab: 'overview',
   searchQuery: '',
   hnCategory: '全部',
@@ -297,27 +300,101 @@ async function handleShare() {
    資料載入與狀態同步
    ========================================================================== */
 
-function parseRouteHash() {
-  const raw = window.location.hash.replace(/^#/, '');
-  if (!raw) return;
-  const [tabPart, queryPart] = raw.split('?');
-  if (VALID_TABS.has(tabPart)) {
-    state.activeTab = tabPart;
-  }
-  if (queryPart) {
-    const params = new URLSearchParams(queryPart);
-    const dateParam = params.get('date');
-    if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
-      state.currentDate = dateParam;
+/**
+ * 取得台灣時間（Asia/Taipei）今日日期 YYYY-MM-DD
+ */
+function getTaipeiToday() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const year = parts.find((p) => p.type === 'year')?.value;
+    const month = parts.find((p) => p.type === 'month')?.value;
+    const day = parts.find((p) => p.type === 'day')?.value;
+    if (year && month && day) {
+      return `${year}-${month}-${day}`;
     }
+  } catch {
+    // 退回 UTC+8 計算（台灣無日光節約時間）
   }
+  const taipeiNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  return taipeiNow.toISOString().slice(0, 10);
 }
 
-function updateRouteHash() {
-  const suffix = state.currentDate ? `?date=${encodeURIComponent(state.currentDate)}` : '';
-  const targetHash = `#${state.activeTab}${suffix}`;
-  if (window.location.hash !== targetHash) {
-    history.replaceState(null, '', targetHash);
+/**
+ * 計算預設應顯示的日期：優先台灣時間今天（若存在於索引），否則顯示最新一天（dates[0]）
+ * @param {{ dates?: Array<{ date: string }> } | null} indexData
+ */
+function resolveDefaultDate(indexData) {
+  const dates = Array.isArray(indexData?.dates) ? indexData.dates : [];
+  if (dates.length === 0) return '';
+  const availableDates = new Set(dates.map((d) => d.date));
+  const taipeiToday = getTaipeiToday();
+  if (availableDates.has(taipeiToday)) {
+    return taipeiToday;
+  }
+  return dates[0].date;
+}
+
+/**
+ * 從目前網址解析分頁與可選的 ?date=YYYY-MM-DD（相容舊版 #tab?date= 格式）
+ */
+function parseRouteFromLocation() {
+  let nextTab = 'overview';
+  let nextDate = '';
+
+  const searchParams = new URLSearchParams(window.location.search);
+  const queryDate = searchParams.get('date');
+  if (queryDate && /^\d{4}-\d{2}-\d{2}$/.test(queryDate)) {
+    nextDate = queryDate;
+  }
+
+  const rawHash = window.location.hash.replace(/^#/, '');
+  if (rawHash) {
+    const [tabPart, hashQueryPart] = rawHash.split('?');
+    if (VALID_TABS.has(tabPart)) {
+      nextTab = tabPart;
+    }
+    if (!nextDate && hashQueryPart) {
+      const hashParams = new URLSearchParams(hashQueryPart);
+      const hashDate = hashParams.get('date');
+      if (hashDate && /^\d{4}-\d{2}-\d{2}$/.test(hashDate)) {
+        nextDate = hashDate;
+      }
+    }
+  }
+
+  state.activeTab = nextTab;
+  state.requestedDate = nextDate;
+}
+
+/**
+ * 同步瀏覽器網址：
+ * - 顯示預設日期（當天／最新一天）時移除 ?date=，保持根網址乾淨以便分享永遠開啟當天
+ * - 僅在手動切換到過去日期時才加上 ?date=YYYY-MM-DD
+ * - overview 分頁不加多餘 #overview，其他分頁使用 #market / #game / #hn
+ */
+function syncUrlWithState() {
+  const url = new URL(window.location.href);
+  const isPastDate = Boolean(
+    state.currentDate && state.defaultDate && state.currentDate !== state.defaultDate
+  );
+
+  if (isPastDate) {
+    url.searchParams.set('date', state.currentDate);
+  } else {
+    url.searchParams.delete('date');
+  }
+
+  url.hash = state.activeTab && state.activeTab !== 'overview' ? `#${state.activeTab}` : '';
+
+  const currentRelative = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  const nextRelative = `${url.pathname}${url.search}${url.hash}`;
+  if (currentRelative !== nextRelative) {
+    history.replaceState(null, '', nextRelative);
   }
 }
 
@@ -338,19 +415,55 @@ async function loadArchiveIndex() {
     }
 
     state.indexData = indexData;
+    state.lastIndexFetchedAt = Date.now();
+    state.defaultDate = resolveDefaultDate(indexData);
     populateDateSelect(indexData.dates);
 
     const availableDates = new Set(indexData.dates.map((d) => d.date));
     const initialDate =
-      state.currentDate && availableDates.has(state.currentDate)
-        ? state.currentDate
-        : indexData.latest || indexData.dates[0].date;
+      state.requestedDate && availableDates.has(state.requestedDate)
+        ? state.requestedDate
+        : state.defaultDate;
 
     await selectDate(initialDate);
   } catch (err) {
     renderError('無法載入日報索引', `請確認網路連線或稍後重試（${err.message}）。`, () => {
       loadArchiveIndex();
     });
+  }
+}
+
+/**
+ * 手機 PWA 從背景回到前景時，若目前停留在預設當日視圖且距上次檢查超過 60 秒，
+ * 重新抓一次最新 index.json（cache: no-cache），若已跨日或有新日報即自動切換至當天
+ */
+async function refreshOnResume() {
+  if (!state.indexData) return;
+  if (Date.now() - state.lastIndexFetchedAt < 60_000) return;
+
+  const viewingDefault = !state.currentDate || state.currentDate === state.defaultDate;
+  if (!viewingDefault) return;
+
+  try {
+    const freshIndex = await fetchJson('./data/index.json');
+    if (!freshIndex || !Array.isArray(freshIndex.dates) || freshIndex.dates.length === 0) {
+      return;
+    }
+
+    state.indexData = freshIndex;
+    state.lastIndexFetchedAt = Date.now();
+    const nextDefaultDate = resolveDefaultDate(freshIndex);
+    state.defaultDate = nextDefaultDate;
+    populateDateSelect(freshIndex.dates);
+
+    if (nextDefaultDate && nextDefaultDate !== state.currentDate) {
+      await selectDate(nextDefaultDate, { forceReload: true });
+    } else if (state.currentDate) {
+      els.dateSelect.value = state.currentDate;
+      syncUrlWithState();
+    }
+  } catch {
+    // 離線或暫時無網路時維持目前畫面，不打擾閱讀
   }
 }
 
@@ -363,13 +476,13 @@ function populateDateSelect(dates) {
   els.dateSelect.disabled = false;
 }
 
-async function selectDate(dateStr) {
+async function selectDate(dateStr, options = {}) {
   state.currentDate = dateStr;
   state.hnCategory = '全部';
   els.dateSelect.value = dateStr;
-  updateRouteHash();
+  syncUrlWithState();
 
-  if (state.cacheByDate.has(dateStr)) {
+  if (!options.forceReload && state.cacheByDate.has(dateStr)) {
     state.digest = state.cacheByDate.get(dateStr);
     updateFooterMeta();
     render();
@@ -387,7 +500,7 @@ async function selectDate(dateStr) {
     render();
   } catch (err) {
     renderError(`無法載入 ${dateStr} 的日報`, `請檢查連線狀態後重試（${err.message}）。`, () => {
-      selectDate(dateStr);
+      selectDate(dateStr, options);
     });
   }
 }
@@ -400,7 +513,7 @@ function setActiveTab(tab, shouldScrollTop = true) {
     btn.classList.toggle('is-active', isActive);
     btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
   }
-  updateRouteHash();
+  syncUrlWithState();
   render();
   if (shouldScrollTop) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1163,14 +1276,37 @@ function bindEvents() {
 
   els.shareBtn?.addEventListener('click', handleShare);
 
-  window.addEventListener('hashchange', () => {
+  const handleLocationChange = () => {
     const prevTab = state.activeTab;
     const prevDate = state.currentDate;
-    parseRouteHash();
-    if (state.currentDate && state.currentDate !== prevDate) {
-      selectDate(state.currentDate);
+    parseRouteFromLocation();
+
+    const availableDates = new Set((state.indexData?.dates || []).map((d) => d.date));
+    const targetDate =
+      state.requestedDate && availableDates.has(state.requestedDate)
+        ? state.requestedDate
+        : state.defaultDate || prevDate;
+
+    if (targetDate && targetDate !== prevDate) {
+      for (const btn of els.tabButtons) {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      }
+      selectDate(targetDate);
     } else if (state.activeTab !== prevTab) {
       setActiveTab(state.activeTab, false);
+    } else {
+      syncUrlWithState();
+    }
+  };
+
+  window.addEventListener('hashchange', handleLocationChange);
+  window.addEventListener('popstate', handleLocationChange);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      refreshOnResume();
     }
   });
 }
@@ -1178,7 +1314,7 @@ function bindEvents() {
 function init() {
   initTheme();
   initPwaInstall();
-  parseRouteHash();
+  parseRouteFromLocation();
   bindEvents();
 
   // 同步初始分頁選中樣式

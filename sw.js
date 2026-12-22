@@ -2,12 +2,13 @@
  * 每日雷達（Daily Radar）Service Worker
  *
  * 快取策略：
- * - ./data/*.json：Network-First（優先抓取最新日報，離線時自動回退快取）
+ * - ./data/*.json：Network-First（強制 cache: 'no-cache' 優先抓取最新日報，離線時自動回退快取）
+ * - 頁面導覽（navigate）：Network-First（確保 PWA 重開取得最新頁面殼層，離線時回退 ./index.html）
  * - 靜態殼層資源：Cache-First（秒開離線閱讀體驗，並於版本更新時自動清理舊快取）
  */
 
-const SHELL_CACHE = 'daily-radar-shell-v1';
-const DATA_CACHE = 'daily-radar-data-v1';
+const SHELL_CACHE = 'daily-radar-shell-v2';
+const DATA_CACHE = 'daily-radar-data-v2';
 
 const SHELL_ASSETS = [
   './',
@@ -63,18 +64,34 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (!isSameOrigin(url)) return;
 
-  // 日報資料：Network-First，確保每日更新即時呈現，離線可讀上次快取
+  // 日報資料：Network-First（強制繞過瀏覽器舊 HTTP 快取），確保每日更新即時呈現，離線可讀上次快取
   if (isDataJsonRequest(url)) {
     event.respondWith(
-      fetch(request)
+      fetch(url.href, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(DATA_CACHE).then((cache) => cache.put(request, copy));
+            caches.open(DATA_CACHE).then((cache) => cache.put(url.href, copy));
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => caches.match(url.href).then((res) => res || caches.match(request)))
+    );
+    return;
+  }
+
+  // 頁面導覽（包含根網址或 ?date=YYYY-MM-DD）：Network-First，離線時統一回退 ./index.html
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put('./index.html', copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }
@@ -92,9 +109,6 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          if (request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
           return new Response('離線狀態無法載入資源', {
             status: 503,
             statusText: 'Service Unavailable',
