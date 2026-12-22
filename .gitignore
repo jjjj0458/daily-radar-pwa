@@ -1,0 +1,10 @@
+# 作業系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# 本機測試截圖與暫存輸出
+tmp/
+scratch/
+*.png

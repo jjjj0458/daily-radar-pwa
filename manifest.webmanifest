@@ -1,0 +1,28 @@
+{
+  "name": "每日雷達｜Daily Radar",
+  "short_name": "每日雷達",
+  "description": "每日公開精選日報：匯整市場重點、遊戲圈動態與 Hacker News 精選深讀。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F6F2",
+  "theme_color": "#1E3A5F",
+  "categories": ["news", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

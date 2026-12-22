@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="每日雷達遮罩圖示">
+  <defs>
+    <linearGradient id="bg-mask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="sweep-mask" x1="50%" y1="50%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.58" />
+    </linearGradient>
+  </defs>
+  <!-- Maskable 滿版底色，核心圖形維持於中央 80% 安全區內 -->
+  <rect width="512" height="512" fill="url(#bg-mask)" />
+  <g transform="translate(256 256)">
+    <circle r="144" fill="none" stroke="#94A3B8" stroke-opacity="0.3" stroke-width="6" />
+    <circle r="96" fill="none" stroke="#94A3B8" stroke-opacity="0.36" stroke-width="6" />
+    <circle r="48" fill="none" stroke="#94A3B8" stroke-opacity="0.44" stroke-width="6" />
+    <line x1="-144" y1="0" x2="144" y2="0" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="4" />
+    <line x1="0" y1="-144" x2="0" y2="144" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="4" />
+    <path d="M 0 0 L 0 -144 A 144 144 0 0 1 125 -72 Z" fill="url(#sweep-mask)" />
+    <line x1="0" y1="0" x2="125" y2="-72" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" />
+    <circle cx="72" cy="-60" r="12" fill="#2DD4BF" />
+    <circle cx="-72" cy="-44" r="11" fill="#A78BFA" />
+    <circle cx="44" cy="80" r="11" fill="#FB923C" />
+    <circle r="14" fill="#F8FAFC" />
+    <circle r="6" fill="#0EA5E9" />
+  </g>
+</svg>

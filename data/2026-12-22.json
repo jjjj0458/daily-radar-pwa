@@ -1,0 +1,957 @@
+{
+  "date": "2026-12-22",
+  "title": "每日雷達｜2026-12-22",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-22 07:19（Asia/Taipei）",
+      "highlights": [
+        "科技股反彈，但高利率與出口管制風險並存：風險偏好回升並未消除約 5% 的美債殖利率與先進晶片管制壓力；後續重點是法案是否簽署、生效細則與美國通膨及消費資料。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國眾院通過全面晶片出口管制法案",
+          "summary": "眾議院以 331 比 0 通過法案並送交總統，要求晶片追蹤、限制中國取得先進運算並促使盟國收緊設備管制；NVDA 的中國可服務市場與合規風險升高。",
+          "url": "https://www.reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股大漲 2.82%，科技與半導體領軍",
+          "summary": "加權指數收在 39,520.69 點，資訊科技指數上漲 3.17%；市場風險偏好回升，但單日價格變化不等同基本面新證據。",
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=html&type=IND",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股連四日上漲，利率與通膨仍是壓力",
+          "summary": "標普 500 上漲 0.66%、那斯達克上漲 0.52%，10 年期美債殖利率約 5.02%；AI 題材支撐反彈，高利率仍限制估值擴張。",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-21/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "香港科技股領漲，恒生科技指數升 2.5%",
+          "summary": "恒生指數上漲 0.9%、恒生科技指數上漲 2.5%；中國維持基準貸款利率不變，科技板塊情緒改善。",
+          "url": "https://news.rthk.hk/rthk/en/component/k2/1882331-20261221.htm?archive_date=2026-12-21",
+          "meta": {
+            "sourceDomain": "news.rthk.hk"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "STMicroelectronics 完成收購 PICadvanced",
+          "summary": "ST 完成收購矽光子設計公司 PICadvanced，補強光子與電子積體電路、驗證及封裝能力，反映 AI 光互連投資持續升溫。",
+          "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001112/ss7187411_6k.htm",
+          "meta": {
+            "sourceDomain": "sec.gov"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "三大法人合計買超台股約 645.21 億元",
+          "summary": "外資及陸資買超約 505.59 億元，投信與自營商亦站在買方，資金面支持 12 月 21 日的大盤反彈。",
+          "url": "https://www.twse.com.tw/zh/trading/foreign/bfi82u.html",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "香港 IPO 募資前 11 月達 4,103 億港元",
+          "summary": "HKEX 表示 2026 年前 11 個月共有 130 家新上市公司，IPO 募資額全球排名第二，現貨市場日均成交額年增 2%。",
+          "url": "https://www.hkex.com.hk/News/News-Release/2026/261221news?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "香港成立量子金融專家小組",
+          "summary": "香港金管局成立跨業界專家小組，聚焦後量子密碼、量子金鑰分發與量子運算金融應用。",
+          "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261221-4/",
+          "meta": {
+            "sourceDomain": "hkma.gov.hk"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "科技股反彈，但高利率與出口管制風險並存",
+          "summary": "風險偏好回升並未消除約 5% 的美債殖利率與先進晶片管制壓力；後續重點是法案是否簽署、生效細則與美國通膨及消費資料。",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-21/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 Conference Board 公布 12 月消費者信心指數",
+          "summary": "美國 Conference Board 公布 12 月消費者信心指數。若通膨預期與消費展望偏強，可能加深市場對 Fed 再升息的預期。",
+          "url": "https://www.conference-board.org/topics/consumer-confidence/",
+          "meta": {
+            "time": "2026-12-22 23:00（台北時間）",
+            "sourceDomain": "conference-board.org"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-22 07:29（Asia/Taipei）",
+      "highlights": [
+        "12 月 22 日：LEGO Party!、Marvel Cosmic Invasion、Tales of the Shire 加入指定地區 PS Plus 遊戲目錄。",
+        "12 月 22 日：Tifa 加入 DISSIDIA DUELLUM FINAL FANTASY，限定活動開始。",
+        "12 月 22–24 日：Xbox 本週其餘七款新作依官方清單陸續上架。",
+        "至 12 月 27 日：Avatar Legends 玩家可免費領取 Tagah，領取後永久保留。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-9"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-7",
+            "game-8"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo IV｜今日無重大更新",
+          "summary": "近 24 小時未見新的官方 Patch、Hotfix、賽季、PTR／Beta、DLC 或 Roadmap 公告；官方 Patch Notes 最近一次更新仍為 12 月 15 日。",
+          "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "League of Legends｜今日無重大更新",
+          "summary": "近 24 小時未見新的官方版本更新、重大平衡、英雄或賽事公告；官方 Game Updates 頁面沒有新的 12 月 21 日發布。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "📰 更新與活動",
+          "title": "S.T.A.L.K.E.R. 2 正式在 PS5 開放模組",
+          "summary": "官方 Mod Browser 支援一鍵安裝；Update 2.1.5 將 PS5 模組空間提高至 20GB。使用模組會停用成就，部分模組可能影響效能。",
+          "url": "https://blog.playstation.com/2026/12/21/s-t-a-l-k-e-r-2-mods-arrive-on-ps5-ready-to-install-today/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "📰 更新與活動",
+          "title": "Avatar Legends Patch 5.0 加入 Tagah",
+          "summary": "Tagah 與 Jharana Temple 舞台已在 PS5 上線；角色在 12 月 27 日前可免費領取並永久保留，之後售價 US$6.99。",
+          "url": "https://blog.playstation.com/2026/12/21/tagah-joins-avatar-legends-the-fighting-game-on-ps5/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "📰 更新與活動",
+          "title": "PlayStation Store 假日特賣開跑",
+          "summary": "精選遊戲最高 75% 折扣，活動至 2027 年 1 月 20 日；個別商品期間與地區陣容可能不同。",
+          "url": "https://blog.playstation.com/2026/12/21/playstation-stores-holiday-sale-promotion-starts-december-21/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "📰 更新與活動",
+          "title": "Xbox 本週新作陸續上架",
+          "summary": "Cast n Chill 與 SOMBRAS: negative frames 已於 12 月 21 日推出；12 月 22–24 日另有七款作品依官方清單上架。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "PlayStation Plus 12 月 22 日新增三款遊戲",
+          "summary": "LEGO Party!、Marvel Cosmic Invasion 與 Tales of the Shire 將在美國、英國與日本加入 PS Plus 遊戲目錄；其他地區以當地商店為準。",
+          "url": "https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Tifa 將於 12 月 22 日加入 DISSIDIA DUELLUM FINAL FANTASY",
+          "summary": "Square Enix 官方預告確認 Tifa 將在維護後登場，限定角色活動預定持續至 2027 年 1 月 26 日。",
+          "url": "https://www.youtube.com/watch?v=BljQ6M9Cvrg",
+          "meta": {
+            "sourceDomain": "youtube.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "Cast n Chill",
+          "summary": "適合想要低壓、慢節奏釣魚體驗的玩家；主要缺點是核心賣點正是悠閒與自訂節奏，偏好高密度戰鬥或強劇情推進者可能覺得節奏過慢。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "news.xbox.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-22 07:49（Asia/Taipei）",
+      "highlights": [
+        "Anthropic 發表 Opus 5.6／Sonnet 5.6：能力提升、定價維持，但高風險領域防護更保守。",
+        "JFrog 揭露 skills.sh 大規模供應鏈攻擊：約 9,100 個惡意 skills 可能在 Windows 部署資訊竊取程式。",
+        "多款 AI IDE 涉零點擊 RCE：上游 VS Code 已修補，但部分衍生產品仍落後。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-1",
+            "hn-9",
+            "hn-13"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-1",
+            "hn-4",
+            "hn-9",
+            "hn-11",
+            "hn-13"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6",
+          "originalTitle": "Opus 5.6 and Sonnet 5.6",
+          "category": "AI／LLM／Agent",
+          "points": 833,
+          "comments": 943,
+          "summary": "Anthropic 推出兩款新模型，主打程式、分析與設計能力提升；同價位延續，但高風險領域採更保守防護。",
+          "deepSummary": "Anthropic 於 12 月 21 日推出 Opus 5.6 與 Sonnet 5.6，兩者維持前代定價；Sonnet 5.6 成為 Free 方案預設模型。官方強調 coding、視覺／空間與高量工作能力提升，但也承認生物、資安、LLM 預訓練與密碼學防護較保守；HN 討論已有多起正常數學或工程請求被誤擋的回報。",
+          "whyItMatters": "能力提升與安全限制的取捨，將直接影響日常開發工具的可用性。",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "hnUrl": "https://news.ycombinator.com/item?id=50995718",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "anthropic.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "別取消訂閱，把 AI 使用軌跡開源",
+          "originalTitle": "Don't cancel your subscriptions, open-source your traces",
+          "category": "AI／LLM／Agent",
+          "points": 407,
+          "comments": 107,
+          "summary": "文章倡議將實際模型使用軌跡公開，協助開源模型研究。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.jonat.li/writing/share-your-traces",
+          "hnUrl": "https://news.ycombinator.com/item?id=50997088",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jonat.li"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "上傳 Agent 日誌，加速開源 LLM 研究",
+          "originalTitle": "Upload your agent logs to accelerate open-source LLM research",
+          "category": "AI／LLM／Agent",
+          "points": 232,
+          "comments": 30,
+          "summary": "Common Traces 徵集真實 coding-agent traces 供公共研究使用。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://commontraces.org/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50996047",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "commontraces.org"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "葡萄牙最大銀行遭網攻後關閉網站與 App",
+          "originalTitle": "Portugal's largest bank shuts website and app after cyberattack",
+          "category": "資安",
+          "points": 129,
+          "comments": 58,
+          "summary": "CGD 的官方網站與 App 在網路攻擊後停用；官方頁當下不可讀，內容僅由 HN 與替代報導核對到停機事實。",
+          "deepSummary": "葡萄牙最大銀行 Caixa Geral de Depósitos 的網站與 App 在網路攻擊後關閉。官方頁面當下無法讀取，HN 討論提供 Reuters 等替代報導，因此本報只確認「網攻後數位服務停用」，不延伸推測攻擊手法、資料外洩或恢復時間。",
+          "whyItMatters": "大型銀行數位通路同時中斷，顯示營運韌性與備援支付仍是實際風險。",
+          "url": "https://www.cgd.pt/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50997270",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "cgd.pt"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "Pi Roam：隨時隨地多人協作創作",
+          "originalTitle": "Pi Roam",
+          "category": "軟體開發",
+          "points": 621,
+          "comments": 182,
+          "summary": "Pi 推出跨裝置、多人協作的創作／開發體驗。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://pi.dev/roam",
+          "hnUrl": "https://news.ycombinator.com/item?id=50993391",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "pi.dev"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "SpaceX 公布星艦第 16 次試飛",
+          "originalTitle": "Starship Flight 16",
+          "category": "科學",
+          "points": 178,
+          "comments": 57,
+          "summary": "SpaceX 發布 Starship Flight 16 任務頁。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.spacex.com/launches/starship-flight-16",
+          "hnUrl": "https://news.ycombinator.com/item?id=50997451",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "spacex.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "Google Antigravity 登上 Android 與 iOS",
+          "originalTitle": "Google Antigravity on Android and iOS",
+          "category": "AI／LLM／Agent",
+          "points": 317,
+          "comments": 111,
+          "summary": "Google 將 Antigravity 擴展至 Android 與 iOS。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://antigravity.google/blog/antigravity-mobile/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50994007",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "antigravity.google"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "Nvidia 與 SpaceXSI 加入 Frontier Model Forum",
+          "originalTitle": "Nvidia and SpaceXSI Join the Frontier Model Forum",
+          "category": "AI／LLM／Agent",
+          "points": 89,
+          "comments": 48,
+          "summary": "兩家公司加入前沿模型治理與安全合作組織。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50995231",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "frontiermodelforum.org"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "skills.sh 大量惡意 Agent Skills 散布 Windows 竊資程式",
+          "originalTitle": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+          "category": "資安",
+          "points": 249,
+          "comments": 79,
+          "summary": "JFrog 追查到約 9,100 個惡意 skills，透過假熱門排名誘導安裝，最終在 Windows 竊取瀏覽器、錢包與遊戲工作階段資料。",
+          "deepSummary": "JFrog 研究稱攻擊者以假熱門排名污染 skills.sh，辨識到約 9,100 個惡意 skills；載入器會在 Windows（或掛載 Windows 磁碟的 Linux）部署資訊竊取程式，目標包含瀏覽器密碼與 cookies、錢包資料、Steam／Roblox 工作階段。研究團隊已通報 skills.sh 與 surge.sh，並提供隔離、換密碼、撤銷工作階段與輪替金鑰等處置建議。",
+          "whyItMatters": "這是 Agent skill 生態的供應鏈攻擊，熱門排行與安裝數都不能當成信任依據。",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50992330",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "research.jfrog.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "Apple 發布 macOS Golden Gate 27.3.1",
+          "originalTitle": "macOS Golden Gate 27.3.1 Released",
+          "category": "資安",
+          "points": 51,
+          "comments": 37,
+          "summary": "Apple 公布 macOS Golden Gate 27.3.1 安全更新。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://support.apple.com/en-us/150285",
+          "hnUrl": "https://news.ycombinator.com/item?id=50997263",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "support.apple.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "OpenAI 推出 Voyager 前沿合作計畫",
+          "originalTitle": "OpenAI Voyager",
+          "category": "AI／LLM／Agent",
+          "points": 496,
+          "comments": 366,
+          "summary": "Voyager 讓少數企業與研究機構接觸 GPT-Ada 等前沿能力，合作方向涵蓋晶片、軟體、機器人與實體工程；目前不是全面公開產品。",
+          "deepSummary": "OpenAI Voyager 是面向少數企業與研究機構的前沿合作計畫，第一個提供的模型為 GPT-Ada；應用展示涵蓋晶片設計、軟體工程、機器人、實體工程與預測。官方表示合作方未必直接操作所有模型，部分實驗可能由 OpenAI 代為執行，之後才逐步擴大可用能力。",
+          "whyItMatters": "這不是一般公開發布，而是前沿模型先透過深度產業合作落地的部署模式。",
+          "url": "https://openai.com/index/voyager/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50990681",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "IACR 對 AI 與開放密碼學研究未來發表聲明",
+          "originalTitle": "IACR Board Statement on AI and the Future of Open Cryptographic Research",
+          "category": "資安",
+          "points": 9,
+          "comments": 1,
+          "summary": "IACR 討論 AI 對開放密碼學研究的影響。僅標題／HN 資訊，原頁不可讀。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://iacr.org/policy/ai_statement.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=50998800",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "iacr.org"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "多款 AI IDE 開啟資料夾即可觸發零點擊 RCE",
+          "originalTitle": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+          "category": "資安",
+          "points": 39,
+          "comments": 4,
+          "summary": "研究指 CVE-2026-70094 可在信任提示前執行惡意程式；VS Code 已修補，但部分衍生 AI IDE 截至 12 月 21 日仍落後。",
+          "deepSummary": "Pluto Security 指出 CVE-2026-70094 可讓惡意專案在資料夾信任提示前執行程式；上游 VS Code 已於 11 月 10 日修補，但多款基於舊版 VS Code 的 AI IDE 在測試時仍受影響。研究列出的 12 月 21 日狀態顯示 Devin Desktop 已修、Antigravity 與 Positron 正處理，另有產品仍待回應；使用者在更新前應以瀏覽器或隔離 VM 檢視陌生 repo。",
+          "whyItMatters": "只要「打開資料夾」就可能觸發，對持有原始碼、SSH 金鑰與雲端憑證的開發機風險很高。",
+          "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50997945",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "pluto.security"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "牛津發現約翰・勒卡雷未刊 George Smiley 中篇小說",
+          "originalTitle": "Lost John le Carré novella featuring George Smiley discovered in Oxford",
+          "category": "其他",
+          "points": 86,
+          "comments": 32,
+          "summary": "牛津館藏中發現一篇未刊的 George Smiley 故事。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.theguardian.com/books/2026/dec/10/lost-john-le-carre-novella-featuring-george-smiley-at-his-most-subtle-discovered-in-oxford",
+          "hnUrl": "https://news.ycombinator.com/item?id=50994499",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "theguardian.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "GPT-Ada 協助物理學家推進數十年難題",
+          "originalTitle": "GPT‑Ada helps physicists make progress on decades-old problems",
+          "category": "AI／LLM／Agent",
+          "points": 315,
+          "comments": 145,
+          "summary": "OpenAI 介紹兩篇預印本：一篇簡化 M 理論中的加速宇宙模型，另一篇推進標準模型的即時晶格模擬。僅標題／HN 資訊，未核實完整原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openai.com/index/gpt-ada-physics/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50990663",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "Vending-Bench 3 發布",
+          "originalTitle": "Vending-Bench 3",
+          "category": "AI／LLM／Agent",
+          "points": 71,
+          "comments": 32,
+          "summary": "Andon Labs 更新以經營自動販賣機衡量 Agent 長期決策能力的評測。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://andonlabs.com/evals/vending-bench-3",
+          "hnUrl": "https://news.ycombinator.com/item?id=50960488",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "andonlabs.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "老 Intel 資料表的混亂考古",
+          "originalTitle": "Old Intel Datasheets Are a Mess",
+          "category": "硬體",
+          "points": 17,
+          "comments": 0,
+          "summary": "文章整理早期 Intel datasheet 的版本與內容問題。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.os2museum.com/wp/learn-something-old-every-day-part-xxii-old-intel-datasheets-are-a-mess/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50969929",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "os2museum.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "Show HN：用 HTML 工具解讀 HN 留言歷史",
+          "originalTitle": "Show HN: I built an HTML tool that decodes HN comment history",
+          "category": "軟體開發",
+          "points": 19,
+          "comments": 14,
+          "summary": "作者展示可整理個人 HN 留言歷史的純網頁工具。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://abixb.github.io/hindsight/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50983680",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "abixb.github.io"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "Google 開源 3D 數位人頭部引擎 GNM",
+          "originalTitle": "GNM – Google's new open-source 3D digital human head engine",
+          "category": "AI／LLM／Agent",
+          "points": 34,
+          "comments": 7,
+          "summary": "Google 公開用於數位人頭部建模的 GNM 專案。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://google.github.io/GNM/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50997015",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "google.github.io"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "世界打水漂錦標賽爆發作弊爭議",
+          "originalTitle": "A cheating scandal at the world stone skimming championship",
+          "category": "其他",
+          "points": 9,
+          "comments": 0,
+          "summary": "ESPN 報導世界打水漂賽事的作弊風波。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.espn.com/olympics/story/_/id/50782502/world-stone-skimming-championship-cheating-scandal",
+          "hnUrl": "https://news.ycombinator.com/item?id=50919057",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "espn.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "研究：大腦幾乎立即適應機器人「第三拇指」",
+          "originalTitle": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+          "category": "科學",
+          "points": 300,
+          "comments": 117,
+          "summary": "劍橋研究探討人腦如何快速適應額外機器手指。僅標題／HN 資訊，原頁不可讀。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+          "hnUrl": "https://news.ycombinator.com/item?id=50989948",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cam.ac.uk"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "Darktable 5.8 發布",
+          "originalTitle": "Darktable 5.8",
+          "category": "軟體開發",
+          "points": 253,
+          "comments": 63,
+          "summary": "開源攝影工作流程軟體 Darktable 推出 5.8。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50991037",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "darktable.org"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "仿射變換何以出奇有效",
+          "originalTitle": "The unreasonable effectiveness of affine transformations",
+          "category": "科學",
+          "points": 12,
+          "comments": 1,
+          "summary": "文章討論仿射變換在數學與資料分析中的廣泛效果。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://liorpachter.wordpress.com/2026/12/21/affine-transformations/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50998337",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "liorpachter.wordpress.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "Git 2.98 重點更新",
+          "originalTitle": "Git 2.98",
+          "category": "軟體開發",
+          "points": 64,
+          "comments": 14,
+          "summary": "GitHub Blog 整理 Git 2.98 的主要改進。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50994523",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.github.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "蛋白質摺疊專家想和數學家談談",
+          "originalTitle": "A protein-folding expert would like a word with mathematicians",
+          "category": "科學",
+          "points": 202,
+          "comments": 127,
+          "summary": "Quanta 探討蛋白質摺疊、數學與計算研究之間的觀點衝突。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50991112",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "quantamagazine.org"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "以 9/4 指數計算矩陣乘法",
+          "originalTitle": "Computing matmul with exponent 9/4",
+          "category": "科學",
+          "points": 28,
+          "comments": 2,
+          "summary": "文章討論矩陣乘法複雜度的 9/4 指數算法。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://rdpc.ai/ComputingMatrixMultiplicationWithExponentNineFourths/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50972899",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "rdpc.ai"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "訴訟指 Meta 曾透過 Anna's Archive 散布 82 TB 盜版書",
+          "originalTitle": "Meta allegedly seeded 82 TB of pirated books via Anna's Archive in largest known",
+          "category": "科技產業",
+          "points": 56,
+          "comments": 22,
+          "summary": "報導引述訴訟指控 Meta 涉及大規模盜版書資料散布；屬未決指控。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months",
+          "hnUrl": "https://news.ycombinator.com/item?id=50998128",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tomshardware.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "投入 Servo，改善整體 Web 平台",
+          "originalTitle": "Working on Servo and improving the web platform for everyone",
+          "category": "網路及其他",
+          "points": 413,
+          "comments": 129,
+          "summary": "Igalia 工程師分享 Servo 與 Web 平台改善工作。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50988234",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blogs.igalia.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "研究：AI 在開放式文化問題中偏好日本",
+          "originalTitle": "Japan favoured by AI models when tested on open-ended cultural questions",
+          "category": "AI／LLM／Agent",
+          "points": 63,
+          "comments": 94,
+          "summary": "卡迪夫大學研究檢視模型回答文化開放題時的地域偏向。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.cardiff.ac.uk/news/view/3127077-japan-favoured-by-ai-models-when-tested-on-thousands-of-open-ended-cultural-questions,-study-finds",
+          "hnUrl": "https://news.ycombinator.com/item?id=50993159",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cardiff.ac.uk"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "我不擔心數學的未來",
+          "originalTitle": "I am not afraid for the future of mathematics",
+          "category": "科學",
+          "points": 205,
+          "comments": 134,
+          "summary": "陶哲軒談 AI 時代下數學探索與研究者角色。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/",
+          "hnUrl": "https://news.ycombinator.com/item?id=50989626",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "terrytao.wordpress.com"
+          }
+        }
+      ]
+    }
+  }
+}

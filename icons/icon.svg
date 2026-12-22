@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="每日雷達圖示">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="sweep" x1="50%" y1="50%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <g transform="translate(256 256)">
+    <!-- 雷達同心圓 -->
+    <circle r="172" fill="none" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="6" />
+    <circle r="118" fill="none" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="6" />
+    <circle r="64" fill="none" stroke="#94A3B8" stroke-opacity="0.42" stroke-width="6" />
+    <!-- 十字準線 -->
+    <line x1="-172" y1="0" x2="172" y2="0" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="4" />
+    <line x1="0" y1="-172" x2="0" y2="172" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="4" />
+    <!-- 掃描扇形 -->
+    <path d="M 0 0 L 0 -172 A 172 172 0 0 1 149 -86 Z" fill="url(#sweep)" />
+    <line x1="0" y1="0" x2="149" y2="-86" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" />
+    <!-- 三大頻道訊號點：市場（青綠）、遊戲（紫羅蘭）、HN（琥珀橘） -->
+    <circle cx="88" cy="-72" r="14" fill="#2DD4BF" />
+    <circle cx="-86" cy="-54" r="12" fill="#A78BFA" />
+    <circle cx="52" cy="96" r="13" fill="#FB923C" />
+    <!-- 中心點 -->
+    <circle r="16" fill="#F8FAFC" />
+    <circle r="7" fill="#0EA5E9" />
+  </g>
+</svg>

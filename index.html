@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>每日雷達｜市場・遊戲・HN 公開精選</title>
+  <meta name="description" content="每日公開精選日報：一頁掌握全球市場重點、遊戲圈動態與 Hacker News 精選深讀，零追蹤、不含個人財務資料。" />
+
+  <!-- 主題色（淺色／深色） -->
+  <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="每日雷達" />
+
+  <!-- OpenGraph / LINE / Discord / Messenger 預覽標籤 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="每日雷達｜Daily Radar" />
+  <meta property="og:title" content="每日雷達｜市場・遊戲・HN 公開精選" />
+  <meta property="og:description" content="行動優先的每日公開精選日報：市場關鍵動態、遊戲圈焦點與 Hacker News 首頁深讀整理。" />
+  <meta property="og:image" content="./icons/icon.svg" />
+
+  <!-- Twitter / X 卡片預覽 -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="每日雷達｜市場・遊戲・HN 公開精選" />
+  <meta name="twitter:description" content="每日公開精選：市場重點、遊戲圈動態與 Hacker News 30 則整理。" />
+  <meta name="twitter:image" content="./icons/icon.svg" />
+
+  <!-- PWA Manifest 與圖示（全相對路徑） -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+
+  <!-- Noto Sans TC 字體（含系統繁中字體優雅回退） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- 首次繪製前套用已儲存主題，避免閃爍 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('daily-radar-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        // 忽略無痕模式或受限環境
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <!-- 頂部固定導覽列 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#overview" class="brand-link" id="brand-home" aria-label="每日雷達首頁">
+          <img src="./icons/icon.svg" alt="" class="brand-icon" width="28" height="28" />
+          <span class="brand-text">
+            <span class="brand-title">每日雷達</span>
+            <span class="brand-subtitle">Daily Radar</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 桌面版頻道切換列 -->
+      <nav class="desktop-tabs" aria-label="頻道導覽">
+        <button type="button" class="tab-btn is-active" data-tab="overview" aria-pressed="true">總覽</button>
+        <button type="button" class="tab-btn" data-tab="market" aria-pressed="false">📈 市場</button>
+        <button type="button" class="tab-btn" data-tab="game" aria-pressed="false">🎮 遊戲</button>
+        <button type="button" class="tab-btn" data-tab="hn" aria-pressed="false">📰 HN</button>
+      </nav>
+
+      <!-- 右側工具列：日期、分享、深淺色切換 -->
+      <div class="header-actions">
+        <label class="sr-only" for="date-select">選擇日報日期</label>
+        <select id="date-select" class="date-select" aria-label="選擇日報日期" disabled>
+          <option value="">載入中…</option>
+        </select>
+
+        <button type="button" id="share-btn" class="icon-btn share-btn" aria-label="分享今日雷達" title="分享今日雷達">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span class="btn-label">分享</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切換深色或淺色模式" title="切換主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 搜尋列與篩選狀態 -->
+    <div class="search-bar-wrap">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label class="sr-only" for="search-input">搜尋今日新聞關鍵字</label>
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="搜尋關鍵字（如 AI、台股、資安、PS5…）"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="button" id="search-clear" class="search-clear" aria-label="清除搜尋" hidden>✕</button>
+      </div>
+      <div id="search-status" class="search-status" aria-live="polite" hidden></div>
+    </div>
+  </header>
+
+  <!-- 輕量不打擾的 PWA 安裝提示列（有支援才顯示） -->
+  <aside id="install-banner" class="install-banner" hidden aria-label="安裝應用程式提示">
+    <div class="install-banner-inner">
+      <p id="install-banner-text" class="install-banner-text">將「每日雷達」加入主畫面，獲得像 App 般的快速閱讀體驗。</p>
+      <div class="install-banner-actions">
+        <button type="button" id="install-action-btn" class="install-btn" hidden>加入主畫面</button>
+        <button type="button" id="install-dismiss-btn" class="install-dismiss" aria-label="關閉提示">稍後</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主要內容區 -->
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div id="app-root" class="app-root" aria-live="polite">
+      <div class="loading-state">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p>正在載入今日雷達…</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">每日公開精選｜不含個人財務資料</p>
+      <p id="footer-meta" class="footer-meta">靜態 PWA・支援離線快取閱讀</p>
+    </div>
+  </footer>
+
+  <!-- 行動裝置底部固定導覽列 -->
+  <nav class="mobile-bottom-nav" aria-label="行動版頻道導覽">
+    <button type="button" class="bottom-tab-btn is-active" data-tab="overview" aria-pressed="true">
+      <span class="bottom-tab-icon" aria-hidden="true">🧭</span>
+      <span class="bottom-tab-label">總覽</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-tab="market" aria-pressed="false">
+      <span class="bottom-tab-icon" aria-hidden="true">📈</span>
+      <span class="bottom-tab-label">市場</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-tab="game" aria-pressed="false">
+      <span class="bottom-tab-icon" aria-hidden="true">🎮</span>
+      <span class="bottom-tab-label">遊戲</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-tab="hn" aria-pressed="false">
+      <span class="bottom-tab-icon" aria-hidden="true">📰</span>
+      <span class="bottom-tab-label">HN</span>
+    </button>
+  </nav>
+
+  <!-- 輕量提示吐司 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

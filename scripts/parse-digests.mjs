@@ -1,0 +1,787 @@
+#!/usr/bin/env node
+/**
+ * 每日雷達（Daily Radar）公開資料解析與嚴格隱私淨化腳本
+ *
+ * 使用方式：
+ *   node scripts/parse-digests.mjs [輸入檔路徑]
+ *
+ * 設計原則：
+ * 1. 只從公開 [DISCORD]...[/DISCORD] 區塊與明確白名單的非個人公開段落抽取資料。
+ * 2. 絕不輸出任何個人持股、財務、帳戶、信箱或郵件標頭資訊。
+ * 3. 寫檔前執行深度隱私掃描，若發現任何禁止詞彙即中止並報錯。
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(REPO_ROOT, 'data');
+
+const DEFAULT_INPUT_PATH =
+  '';
+
+/** 嚴格禁止出現在任何公開 JSON 檔案中的個人／敏感關鍵字（不分大小寫） */
+export const FORBIDDEN_TOKENS = [
+  'My asset',
+  '對持股意義',
+  '持股意義',
+  '持股新事實',
+  '主要持股',
+  '科技持股',
+  '持股',
+  '失效條件',
+  'Investment Review',
+  '資產鏡像',
+  '資產配置',
+  '資產前置',
+  'Dashboard',
+  '主動投資績效',
+  '主動投資',
+  '匯率',
+  'Thesis',
+  '待檢查',
+  '待檢核',
+  'USD/TWD',
+  'HKD/TWD',
+  '報價日',
+  '張數',
+];
+
+const EMAIL_REGEX = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const HEADER_LINE_REGEX = /^(?:To|From|Cc|Bcc|Reply-To|Return-Path|Delivered-To):/i;
+
+/**
+ * 檢查文字是否包含任何禁止關鍵字或 email
+ * @param {string} text
+ * @returns {string[]} 命中的違規項目清單
+ */
+export function findPrivacyViolations(text) {
+  const hits = [];
+  const lower = text.toLowerCase();
+
+  for (const token of FORBIDDEN_TOKENS) {
+    if (lower.includes(token.toLowerCase())) {
+      hits.push(`禁止關鍵字「${token}」`);
+    }
+  }
+
+  const emails = text.match(EMAIL_REGEX);
+  if (emails && emails.length > 0) {
+    hits.push(`電子郵件位址「${emails[0]}」`);
+  }
+
+  return hits;
+}
+
+/**
+ * 清理單段文字：移除空白、郵件標頭與任何含「對持股意義」之行
+ * @param {string} value
+ * @returns {string}
+ */
+function sanitizeText(value) {
+  if (!value) return '';
+  const cleanedLines = String(value)
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => {
+      if (!line) return false;
+      if (HEADER_LINE_REGEX.test(line)) return false;
+      if (line.includes('對持股意義')) return false;
+      return true;
+    });
+  return cleanedLines.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * 驗證並正規化外部連結，只保留 http(s)
+ * @param {string} rawUrl
+ * @returns {string}
+ */
+function sanitizeUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '';
+    }
+    return parsed.toString();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * 擷取網域名稱供卡片次要資訊顯示
+ * @param {string} url
+ * @returns {string}
+ */
+function extractDomain(url) {
+  if (!url) return '';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * 切分原始檔案為 MARKET / GAME / HN 三個頻道區塊
+ * @param {string} rawText
+ * @returns {Record<string, string>}
+ */
+function splitChannelBlocks(rawText) {
+  const normalized = rawText.replace(/\r\n/g, '\n');
+  const markerRegex = /^===(MARKET|GAME|HN)===\s*$/gm;
+  const matches = [...normalized.matchAll(markerRegex)];
+
+  if (matches.length === 0) {
+    throw new Error('找不到頻道分隔標記（===MARKET=== / ===GAME=== / ===HN===）。');
+  }
+
+  const blocks = {};
+  for (let i = 0; i < matches.length; i++) {
+    const key = matches[i][1].toLowerCase();
+    const start = matches[i].index + matches[i][0].length;
+    const end = i + 1 < matches.length ? matches[i + 1].index : normalized.length;
+    blocks[key] = normalized.slice(start, end).trim();
+  }
+  return blocks;
+}
+
+/**
+ * 從郵件標頭與正文提取公開日期（YYYY-MM-DD）與資料更新時間
+ * @param {string} blockText
+ * @returns {{ date: string, updatedAt: string }}
+ */
+function extractPublicMeta(blockText) {
+  const dateMatch =
+    blockText.match(/Subject:[^\n]*?(\d{4}-\d{2}-\d{2})/) ||
+    blockText.match(/資料更新至：(\d{4}-\d{2}-\d{2})/);
+  const updatedMatch = blockText.match(/資料更新至：([^\n]+)/);
+
+  return {
+    date: dateMatch ? dateMatch[1] : '',
+    updatedAt: updatedMatch ? sanitizeText(updatedMatch[1]) : '',
+  };
+}
+
+/**
+ * 解析 [DISCORD]...[/DISCORD] 區塊中的 [SECTION] 與 [ITEM]
+ * @param {string} blockText
+ * @returns {Array<{ title: string, items: Array<{ title: string, text: string, url: string, image: string }> }>}
+ */
+function parseDiscordBlock(blockText) {
+  const discordMatch = blockText.match(/\[DISCORD\]([\s\S]*?)\[\/DISCORD\]/);
+  if (!discordMatch) {
+    throw new Error('找不到 [DISCORD]...[/DISCORD] 公開區塊。');
+  }
+
+  const content = discordMatch[1];
+  const tokenRegex = /\[(SECTION|ITEM)\]([\s\S]*?)\[\/\1\]/g;
+  const sections = [];
+  let currentSection = null;
+
+  for (const match of content.matchAll(tokenRegex)) {
+    const kind = match[1];
+    const body = match[2].trim();
+
+    if (kind === 'SECTION') {
+      const titleMatch = body.match(/^TITLE=(.*)$/m);
+      const sectionTitle = sanitizeText(titleMatch ? titleMatch[1] : '');
+      currentSection = { title: sectionTitle, items: [] };
+      sections.push(currentSection);
+    } else if (kind === 'ITEM') {
+      if (!currentSection) {
+        currentSection = { title: '精選內容', items: [] };
+        sections.push(currentSection);
+      }
+
+      const fields = {};
+      let currentKey = null;
+      for (const rawLine of body.split('\n')) {
+        const keyMatch = rawLine.match(/^(TITLE|TEXT|IMAGE|URL)=(.*)$/);
+        if (keyMatch) {
+          currentKey = keyMatch[1];
+          fields[currentKey] = keyMatch[2];
+        } else if (currentKey) {
+          fields[currentKey] += `\n${rawLine}`;
+        }
+      }
+
+      const item = {
+        title: sanitizeText(fields.TITLE || ''),
+        text: sanitizeText(fields.TEXT || ''),
+        url: sanitizeUrl(fields.URL || ''),
+        image: sanitizeUrl(fields.IMAGE || ''),
+      };
+
+      if (item.title) {
+        currentSection.items.push(item);
+      }
+    }
+  }
+
+  return sections;
+}
+
+/**
+ * 從郵件正文（[DISCORD] 之前）擷取指定編號的公開段落
+ * 僅供明確白名單的非個人公開段落使用
+ * @param {string} blockText
+ * @param {RegExp} headingRegex
+ * @returns {string}
+ */
+function extractNamedPublicSection(blockText, headingRegex) {
+  const beforeDiscord = blockText.split('[DISCORD]')[0] || '';
+  const body = beforeDiscord.includes('\n---\n')
+    ? beforeDiscord.split('\n---\n').slice(1).join('\n---\n')
+    : beforeDiscord;
+
+  const lines = body.split('\n');
+  let capturing = false;
+  const captured = [];
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!capturing) {
+      if (headingRegex.test(trimmed)) {
+        capturing = true;
+      }
+      continue;
+    }
+
+    // 遇到下一個 ①~⑩ 段落標題就停止
+    if (/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/.test(trimmed)) {
+      break;
+    }
+    captured.push(line);
+  }
+
+  return captured.join('\n').trim();
+}
+
+/**
+ * 解析市場頻道（嚴格僅取 [DISCORD] 區塊 + 非個人「未來 24 小時重大可驗證事件」）
+ * @param {string} blockText
+ */
+function parseMarketChannel(blockText) {
+  const { updatedAt } = extractPublicMeta(blockText);
+  const discordSections = parseDiscordBlock(blockText);
+
+  const items = [];
+  const sections = [];
+  const highlights = [];
+  let seq = 0;
+
+  const sectionMetaMap = [
+    { match: /Top\s*5/i, id: 'top5', label: '🔥 Top 5' },
+    { match: /其他重要新聞/, id: 'other', label: '📰 其他重要新聞' },
+    { match: /結論/, id: 'conclusion', label: '📌 市場結論' },
+  ];
+
+  for (const sec of discordSections) {
+    const matched = sectionMetaMap.find((m) => m.match.test(sec.title));
+    const sectionId = matched ? matched.id : `section-${sections.length + 1}`;
+    const sectionTitle = matched ? matched.label : sec.title;
+    const itemIds = [];
+
+    for (const rawItem of sec.items) {
+      // 防禦性過濾：跳過任何命中禁止詞的項目
+      if (findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`).length > 0) {
+        continue;
+      }
+
+      seq += 1;
+      const id = `market-${seq}`;
+      const item = {
+        id,
+        section: sectionId,
+        sectionTitle,
+        title: rawItem.title,
+        summary: rawItem.text,
+        url: rawItem.url,
+        meta: {
+          sourceDomain: extractDomain(rawItem.url),
+        },
+      };
+      items.push(item);
+      itemIds.push(id);
+
+      if (sectionId === 'conclusion') {
+        highlights.push(`${rawItem.title}：${rawItem.text}`);
+      }
+    }
+
+    if (itemIds.length > 0) {
+      sections.push({ id: sectionId, title: sectionTitle, itemIds });
+    }
+  }
+
+  // 白名單公開段落：④ 📅未來 24 小時重大可驗證事件（僅在完全不含敏感資訊時納入）
+  const eventsRaw = extractNamedPublicSection(blockText, /^④\s*📅\s*未來\s*24\s*小時/);
+  if (eventsRaw && findPrivacyViolations(eventsRaw).length === 0) {
+    const eventItemIds = [];
+    const chunks = eventsRaw.split(/\n(?=[•・\-]\s*)/).map((c) => c.trim()).filter(Boolean);
+
+    for (const chunk of chunks) {
+      const urlMatch = chunk.match(/來源：(\S+)/);
+      const url = sanitizeUrl(urlMatch ? urlMatch[1] : '');
+      const cleanLine = sanitizeText(
+        chunk.replace(/^[•・\-]\s*/, '').replace(/來源：\S+/g, '')
+      );
+      if (!cleanLine || findPrivacyViolations(cleanLine).length > 0) continue;
+
+      // 拆出時間與事件描述
+      const timeSplit = cleanLine.match(/^([^：]+)：([\s\S]+)$/);
+      const timeLabel = timeSplit ? timeSplit[1].trim() : '未來 24 小時';
+      const detail = timeSplit ? timeSplit[2].trim() : cleanLine;
+
+      seq += 1;
+      const id = `market-${seq}`;
+      items.push({
+        id,
+        section: 'events',
+        sectionTitle: '📅 未來 24 小時關注事件',
+        title: detail.split('。')[0] || detail,
+        summary: detail,
+        url,
+        meta: {
+          time: timeLabel,
+          sourceDomain: extractDomain(url),
+        },
+      });
+      eventItemIds.push(id);
+    }
+
+    if (eventItemIds.length > 0) {
+      // 插入在結論之前，讓版面閱讀順序更自然
+      const conclusionIdx = sections.findIndex((s) => s.id === 'conclusion');
+      const eventSection = {
+        id: 'events',
+        title: '📅 未來 24 小時關注事件',
+        itemIds: eventItemIds,
+      };
+      if (conclusionIdx >= 0) {
+        sections.splice(conclusionIdx, 0, eventSection);
+      } else {
+        sections.push(eventSection);
+      }
+    }
+  }
+
+  // 若沒有獨立結論重點，取前 3 則標題作為重點摘要
+  if (highlights.length === 0) {
+    items.slice(0, 3).forEach((item) => highlights.push(item.title));
+  }
+
+  return {
+    id: 'market',
+    name: '市場雷達',
+    shortName: '市場',
+    icon: '📈',
+    updatedAt,
+    highlights,
+    sections,
+    items,
+  };
+}
+
+/**
+ * 解析遊戲頻道（[DISCORD] 區塊 + 公開段落「值得玩的 1 款」與「未來 7 天」時程摘要）
+ * @param {string} blockText
+ */
+function parseGameChannel(blockText) {
+  const { updatedAt } = extractPublicMeta(blockText);
+  const discordSections = parseDiscordBlock(blockText);
+
+  const items = [];
+  const sections = [];
+  const highlights = [];
+  let seq = 0;
+
+  const sectionMetaMap = [
+    { match: /關注遊戲/, id: 'watchlist', label: '⭐ 關注遊戲' },
+    { match: /更新與活動/, id: 'updates', label: '📰 更新與活動' },
+    { match: /未來\s*7\s*天/, id: 'upcoming', label: '⏰ 未來 7 天' },
+  ];
+
+  for (const sec of discordSections) {
+    const matched = sectionMetaMap.find((m) => m.match.test(sec.title));
+    const sectionId = matched ? matched.id : `section-${sections.length + 1}`;
+    const sectionTitle = matched ? matched.label : sec.title;
+    const itemIds = [];
+
+    for (const rawItem of sec.items) {
+      if (findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`).length > 0) {
+        continue;
+      }
+
+      seq += 1;
+      const id = `game-${seq}`;
+      items.push({
+        id,
+        section: sectionId,
+        sectionTitle,
+        title: rawItem.title,
+        summary: rawItem.text,
+        url: rawItem.url,
+        meta: {
+          sourceDomain: extractDomain(rawItem.url),
+        },
+      });
+      itemIds.push(id);
+    }
+
+    if (itemIds.length > 0) {
+      sections.push({ id: sectionId, title: sectionTitle, itemIds });
+    }
+  }
+
+  // 白名單公開段落：④ 🎮值得玩的 1 款
+  const pickRaw = extractNamedPublicSection(blockText, /^④\s*🎮\s*值得玩的/);
+  if (pickRaw && findPrivacyViolations(pickRaw).length === 0) {
+    const urlMatch = pickRaw.match(/來源：(\S+)/);
+    const url = sanitizeUrl(urlMatch ? urlMatch[1] : '');
+    const lines = pickRaw
+      .replace(/來源：\S+/g, '')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    if (lines.length >= 2) {
+      seq += 1;
+      const id = `game-${seq}`;
+      const title = sanitizeText(lines[0]);
+      const summary = sanitizeText(lines.slice(1).join(' '));
+      items.push({
+        id,
+        section: 'pick',
+        sectionTitle: '🎮 值得玩的 1 款',
+        title,
+        summary,
+        url,
+        meta: {
+          badge: '本日精選推薦',
+          sourceDomain: extractDomain(url),
+        },
+      });
+
+      // 放於「更新與活動」之後、「未來 7 天」之前
+      const upcomingIdx = sections.findIndex((s) => s.id === 'upcoming');
+      const pickSection = { id: 'pick', title: '🎮 值得玩的 1 款', itemIds: [id] };
+      if (upcomingIdx >= 0) {
+        sections.splice(upcomingIdx, 0, pickSection);
+      } else {
+        sections.push(pickSection);
+      }
+    }
+  }
+
+  // 白名單公開段落：⑤ ⏰未來 7 天（精簡時程表供快速掃描）
+  const scheduleRaw = extractNamedPublicSection(blockText, /^⑤\s*⏰\s*未來\s*7\s*天/);
+  if (scheduleRaw && findPrivacyViolations(scheduleRaw).length === 0) {
+    const bullets = scheduleRaw
+      .split('\n')
+      .map((l) => sanitizeText(l.replace(/^[•・\-]\s*/, '')))
+      .filter((l) => l && findPrivacyViolations(l).length === 0);
+    highlights.push(...bullets);
+  }
+
+  return {
+    id: 'game',
+    name: '遊戲圈雷達',
+    shortName: '遊戲',
+    icon: '🎮',
+    updatedAt,
+    highlights,
+    sections,
+    items,
+  };
+}
+
+/**
+ * 解析單筆 HN [DISCORD] 條目的結構化欄位
+ * 格式：原文：<orig>｜<category>｜<points> Points｜<comments> Comments｜<summary>｜HN：<hnUrl>
+ * @param {{ title: string, text: string, url: string }} rawItem
+ */
+function parseHnDiscordItem(rawItem) {
+  const rankMatch = rawItem.title.match(/^(\d+)\.\s*(.+)$/);
+  const rank = rankMatch ? Number.parseInt(rankMatch[1], 10) : null;
+  const cleanTitle = sanitizeText(rankMatch ? rankMatch[2] : rawItem.title);
+
+  const parts = rawItem.text.split('｜').map((p) => p.trim()).filter(Boolean);
+
+  let originalTitle = '';
+  let category = '其他';
+  let points = null;
+  let comments = null;
+  let hnUrl = '';
+  const summaryParts = [];
+
+  for (const part of parts) {
+    if (part.startsWith('原文：')) {
+      originalTitle = sanitizeText(part.slice(3));
+    } else if (/^\d+\s*Points$/i.test(part)) {
+      points = Number.parseInt(part, 10);
+    } else if (/^\d+\s*Comments?$/i.test(part)) {
+      comments = Number.parseInt(part, 10);
+    } else if (part.startsWith('HN：')) {
+      hnUrl = sanitizeUrl(part.slice(3));
+    } else if (
+      originalTitle &&
+      points === null &&
+      summaryParts.length === 0 &&
+      part.length <= 24
+    ) {
+      // 緊接在「原文：...」之後、Points 之前的短標籤即為分類
+      category = sanitizeText(part);
+    } else {
+      summaryParts.push(part);
+    }
+  }
+
+  const fullSummary = sanitizeText(summaryParts.join('｜'));
+  let summary = fullSummary;
+  let whyItMatters = '';
+
+  const whyMatch = fullSummary.match(/([\s\S]*?)為何值得看：([\s\S]+)$/);
+  if (whyMatch) {
+    summary = sanitizeText(whyMatch[1]);
+    whyItMatters = sanitizeText(whyMatch[2]);
+  }
+
+  return {
+    rank,
+    title: cleanTitle,
+    originalTitle,
+    category,
+    points,
+    comments,
+    summary,
+    whyItMatters,
+    url: rawItem.url,
+    hnUrl,
+  };
+}
+
+/**
+ * 解析 Hacker News 頻道（[DISCORD] 區塊 + 公開「重大消息」快讀重點）
+ * @param {string} blockText
+ */
+function parseHnChannel(blockText) {
+  const { updatedAt } = extractPublicMeta(blockText);
+  const discordSections = parseDiscordBlock(blockText);
+
+  const breakingByRank = new Map();
+  const deepReadByRank = new Map();
+  const frontpageItems = [];
+
+  for (const sec of discordSections) {
+    if (/重大消息/.test(sec.title)) {
+      for (const rawItem of sec.items) {
+        const parsed = parseHnDiscordItem(rawItem);
+        if (parsed.rank !== null) {
+          breakingByRank.set(parsed.rank, parsed);
+        }
+      }
+    } else if (/Top\s*5/i.test(sec.title) || /深讀/.test(sec.title)) {
+      for (const rawItem of sec.items) {
+        const parsed = parseHnDiscordItem(rawItem);
+        if (parsed.rank !== null) {
+          deepReadByRank.set(parsed.rank, parsed);
+        }
+      }
+    } else {
+      for (const rawItem of sec.items) {
+        frontpageItems.push(parseHnDiscordItem(rawItem));
+      }
+    }
+  }
+
+  // 以首頁完整 1–30 為主集合，合併「重大消息」與「Top 5 深讀」標記與深度解析，避免重複卡片
+  const items = frontpageItems.map((entry, idx) => {
+    const rank = entry.rank ?? idx + 1;
+    const id = `hn-${rank}`;
+    const isBreaking = breakingByRank.has(rank);
+    const deep = deepReadByRank.get(rank);
+
+    return {
+      id,
+      rank,
+      title: entry.title,
+      originalTitle: entry.originalTitle,
+      category: entry.category,
+      points: entry.points,
+      comments: entry.comments,
+      summary: entry.summary,
+      deepSummary: deep ? deep.summary : '',
+      whyItMatters: deep ? deep.whyItMatters : '',
+      url: entry.url,
+      hnUrl: entry.hnUrl,
+      meta: {
+        isBreaking,
+        isDeepRead: Boolean(deep),
+        sourceDomain: extractDomain(entry.url),
+      },
+    };
+  });
+
+  // 公開段落：① 🚨重大消息 精簡條列
+  const highlights = [];
+  const breakingRaw = extractNamedPublicSection(blockText, /^①\s*🚨\s*重大消息/);
+  if (breakingRaw && findPrivacyViolations(breakingRaw).length === 0) {
+    const bullets = breakingRaw
+      .split('\n')
+      .map((l) => sanitizeText(l.replace(/^[•・\-]\s*/, '')))
+      .filter((l) => l && findPrivacyViolations(l).length === 0);
+    highlights.push(...bullets);
+  }
+
+  const breakingIds = items.filter((i) => i.meta.isBreaking).map((i) => i.id);
+  const deepReadIds = items.filter((i) => i.meta.isDeepRead).map((i) => i.id);
+  const frontpageIds = items.map((i) => i.id);
+
+  const sections = [];
+  if (breakingIds.length > 0) {
+    sections.push({ id: 'breaking', title: '🚨 重大消息', itemIds: breakingIds });
+  }
+  if (deepReadIds.length > 0) {
+    sections.push({ id: 'deep-read', title: '⭐ Top 5 深讀', itemIds: deepReadIds });
+  }
+  sections.push({
+    id: 'frontpage',
+    title: `📋 首頁完整 1–${items.length}`,
+    itemIds: frontpageIds,
+  });
+
+  return {
+    id: 'hn',
+    name: 'HN 每日精選',
+    shortName: 'HN',
+    icon: '📰',
+    updatedAt,
+    highlights,
+    sections,
+    items,
+  };
+}
+
+/**
+ * 解析整份 digest 原始文字為公開 JSON 物件
+ * @param {string} rawText
+ */
+export function parseDigestText(rawText) {
+  const blocks = splitChannelBlocks(rawText);
+
+  if (!blocks.market || !blocks.game || !blocks.hn) {
+    const missing = ['market', 'game', 'hn'].filter((k) => !blocks[k]);
+    throw new Error(`缺少必要頻道區塊：${missing.join(', ')}`);
+  }
+
+  const marketMeta = extractPublicMeta(blocks.market);
+  const gameMeta = extractPublicMeta(blocks.game);
+  const hnMeta = extractPublicMeta(blocks.hn);
+  const date = marketMeta.date || gameMeta.date || hnMeta.date;
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(`無法辨識有效的發布日期（解析結果：「${date}」）。`);
+  }
+
+  const market = parseMarketChannel(blocks.market);
+  const game = parseGameChannel(blocks.game);
+  const hn = parseHnChannel(blocks.hn);
+
+  return {
+    date,
+    title: `每日雷達｜${date}`,
+    channels: {
+      market,
+      game,
+      hn,
+    },
+  };
+}
+
+/**
+ * 更新 data/index.json（依日期由新到舊排序）
+ * @param {string} dataDir
+ */
+function updateArchiveIndex(dataDir) {
+  const files = fs
+    .readdirSync(dataDir)
+    .filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name))
+    .sort((a, b) => b.localeCompare(a));
+
+  const dates = [];
+  for (const filename of files) {
+    const fullPath = path.join(dataDir, filename);
+    const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    dates.push({
+      date: parsed.date,
+      title: parsed.title,
+      file: `./data/${filename}`,
+      counts: {
+        market: parsed.channels?.market?.items?.length || 0,
+        game: parsed.channels?.game?.items?.length || 0,
+        hn: parsed.channels?.hn?.items?.length || 0,
+      },
+    });
+  }
+
+  const indexPayload = {
+    latest: dates[0]?.date || null,
+    dates,
+  };
+
+  const indexJson = `${JSON.stringify(indexPayload, null, 2)}\n`;
+  const violations = findPrivacyViolations(indexJson);
+  if (violations.length > 0) {
+    throw new Error(`data/index.json 隱私檢查失敗：${violations.join('、')}`);
+  }
+
+  fs.writeFileSync(path.join(dataDir, 'index.json'), indexJson, 'utf8');
+  return indexPayload;
+}
+
+function main() {
+  const inputPath = process.argv[2] ? path.resolve(process.argv[2]) : DEFAULT_INPUT_PATH;
+
+  if (!fs.existsSync(inputPath)) {
+    console.error(`❌ 找不到輸入檔案：${inputPath}`);
+    process.exit(1);
+  }
+
+  const rawText = fs.readFileSync(inputPath, 'utf8');
+  const digest = parseDigestText(rawText);
+  const serialized = `${JSON.stringify(digest, null, 2)}\n`;
+
+  // 寫檔前強制執行嚴格隱私驗證
+  const violations = findPrivacyViolations(serialized);
+  if (violations.length > 0) {
+    console.error(`❌ 隱私淨化檢查失敗，已中止輸出！命中項目：${violations.join('、')}`);
+    process.exit(1);
+  }
+
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const outPath = path.join(DATA_DIR, `${digest.date}.json`);
+  fs.writeFileSync(outPath, serialized, 'utf8');
+  const indexData = updateArchiveIndex(DATA_DIR);
+
+  console.log(`✅ 成功產生公開日報：${path.relative(REPO_ROOT, outPath)}`);
+  console.log(
+    `   📊 條目數：市場 ${digest.channels.market.items.length} 則｜遊戲 ${digest.channels.game.items.length} 則｜HN ${digest.channels.hn.items.length} 則`
+  );
+  console.log(
+    `✅ 已更新索引：data/index.json（共 ${indexData.dates.length} 天，最新：${indexData.latest}）`
+  );
+  console.log('🔒 隱私淨化檢查通過：0 筆個人或敏感資訊殘留。');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main();
+}
