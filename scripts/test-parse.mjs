@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FORBIDDEN_TOKENS, findPrivacyViolations } from './parse-digests.mjs';
+import { FORBIDDEN_TOKENS, loadPrivateForbiddenTokens, findPrivacyViolations } from './parse-digests.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -213,8 +213,9 @@ function main() {
   console.log(
     `✅ ${summaryDate} 頻道條目驗證通過：市場 ${sample.channels.market.items.length} 則｜遊戲 ${sample.channels.game.items.length} 則｜HN ${sample.channels.hn.items.length} 則（含 ${sample.channels.hn.items.filter((i) => i.meta?.isBreaking).length} 則重大消息、${sample.channels.hn.items.filter((i) => i.meta?.isDeepRead).length} 則深讀、${hnCategories.length} 種分類）`
   );
+  const privateTokenCount = loadPrivateForbiddenTokens().length;
   console.log(
-    `✅ 嚴格隱私淨化驗證通過：已掃描 ${scannedFiles} 個檔案、比對 ${FORBIDDEN_TOKENS.length} 組禁止關鍵字與 email 格式，結果 0 筆外洩。`
+    `✅ 嚴格隱私淨化驗證通過：已掃描 ${scannedFiles} 個檔案、比對 ${FORBIDDEN_TOKENS.length} 組公開禁詞${privateTokenCount > 0 ? `＋${privateTokenCount} 組本機私有禁詞` : ''}與 email／持股分布規則，結果 0 筆外洩。`
   );
 }
 

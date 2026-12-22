@@ -13,6 +13,7 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -50,6 +51,45 @@ export const FORBIDDEN_TOKENS = [
   '報價日',
   '張數',
 ];
+
+const PRIVATE_TOKENS_PATH =
+  process.env.DAILY_RADAR_PRIVATE_TOKENS ||
+  path.join(os.homedir(), '.daily-radar-private-tokens.txt');
+
+const PORTFOLIO_COUNT_REGEX = /(?:台股|美股|港股)\s*(\d+)\s*[／/]\s*\1(?!\d)/;
+
+/**
+ * 載入本機 repo 外的私有禁止詞彙（若不存在則回傳空陣列）
+ * @returns {string[]}
+ */
+export function loadPrivateForbiddenTokens() {
+  if (!PRIVATE_TOKENS_PATH || !fs.existsSync(PRIVATE_TOKENS_PATH)) {
+    return [];
+  }
+  try {
+    return fs
+      .readFileSync(PRIVATE_TOKENS_PATH, 'utf8')
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .map((line) => line.replace(/#.*$/, '').trim())
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+export function getAllForbiddenTokens() {
+  const seen = new Set();
+  const result = [];
+  for (const token of [...FORBIDDEN_TOKENS, ...loadPrivateForbiddenTokens()]) {
+    const key = token.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      result.push(token);
+    }
+  }
+  return result;
+}
 
 const EMAIL_REGEX = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const HEADER_LINE_REGEX = /^(?:To|From|Cc|Bcc|Reply-To|Return-Path|Delivered-To):/i;
@@ -115,6 +155,17 @@ export function findPrivacyViolations(text) {
     if (lower.includes(token.toLowerCase())) {
       hits.push(`禁止關鍵字「${token}」`);
     }
+  }
+
+  const privateTokens = loadPrivateForbiddenTokens();
+  for (let i = 0; i < privateTokens.length; i += 1) {
+    if (lower.includes(privateTokens[i].toLowerCase())) {
+      hits.push(`本機私有禁止詞彙 #${i + 1}`);
+    }
+  }
+
+  if (PORTFOLIO_COUNT_REGEX.test(text)) {
+    hits.push('疑似投資組合檔數分布標記');
   }
 
   const emails = text.match(EMAIL_REGEX);
