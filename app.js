@@ -9,15 +9,23 @@
 const VALID_TABS = new Set(['overview', 'market', 'game', 'hn']);
 const THEME_STORAGE_KEY = 'daily-radar-theme';
 const INSTALL_DISMISS_KEY = 'daily-radar-install-dismissed';
+const LAST_SEEN_DATE_STORAGE_KEY = 'daily-radar:last-seen-date';
+const INDEX_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 const state = {
   indexData: null,
+  latestDate: '',
   defaultDate: '',
   requestedDate: '',
   currentDate: '',
+  lastSeenDate: '',
+  dismissedBannerDate: '',
   digest: null,
   cacheByDate: new Map(),
   lastIndexFetchedAt: 0,
+  indexRefreshPromise: null,
+  indexRefreshTimer: null,
   activeTab: 'overview',
   searchQuery: '',
   hnCategory: '全部',
@@ -27,8 +35,14 @@ const state = {
 
 // DOM 節點參考
 const els = {
+  siteHeader: document.querySelector('.site-header'),
   appRoot: document.getElementById('app-root'),
   dateSelect: document.getElementById('date-select'),
+  dateNewBadge: document.getElementById('date-new-badge'),
+  updateBanner: document.getElementById('update-banner'),
+  updateBannerMessage: document.getElementById('update-banner-message'),
+  updateSwitchBtn: document.getElementById('update-switch-btn'),
+  updateDismissBtn: document.getElementById('update-dismiss-btn'),
   searchInput: document.getElementById('search-input'),
   searchClear: document.getElementById('search-clear'),
   searchStatus: document.getElementById('search-status'),
@@ -325,6 +339,129 @@ function getTaipeiToday() {
 }
 
 /**
+ * 取得索引中最新的日報日期（dates[0]）
+ * @param {{ dates?: Array<{ date: string }> } | null} indexData
+ */
+function getLatestDate(indexData) {
+  const dates = Array.isArray(indexData?.dates) ? indexData.dates : [];
+  return dates[0]?.date || '';
+}
+
+/**
+ * 讀取已讀最新日期（localStorage 不可用時安全回退）
+ */
+function readLastSeenDate() {
+  try {
+    const saved = localStorage.getItem(LAST_SEEN_DATE_STORAGE_KEY);
+    return saved && DATE_PATTERN.test(saved) ? saved : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * 寫入已讀最新日期（localStorage 不可用時安全略過）
+ * @param {string} dateStr
+ */
+function writeLastSeenDate(dateStr) {
+  if (!dateStr || !DATE_PATTERN.test(dateStr)) return;
+  try {
+    localStorage.setItem(LAST_SEEN_DATE_STORAGE_KEY, dateStr);
+  } catch {
+    // 忽略無痕模式或受限環境
+  }
+}
+
+/**
+ * 單調遞增更新 lastSeenDate（絕不因瀏覽舊日報而倒退）
+ * @param {string} dateStr
+ */
+function advanceLastSeenDate(dateStr) {
+  if (!dateStr || !DATE_PATTERN.test(dateStr)) return false;
+  const persisted = readLastSeenDate();
+  const baseline = persisted > state.lastSeenDate ? persisted : state.lastSeenDate;
+  if (!baseline || dateStr > baseline) {
+    state.lastSeenDate = dateStr;
+    writeLastSeenDate(dateStr);
+    return true;
+  }
+  if (baseline !== state.lastSeenDate) {
+    state.lastSeenDate = baseline;
+  }
+  return false;
+}
+
+/**
+ * 是否有尚未閱讀的最新日報
+ */
+function hasUnreadLatestDigest() {
+  if (!state.latestDate) return false;
+  return !state.lastSeenDate || state.latestDate > state.lastSeenDate;
+}
+
+/**
+ * 是否應顯示頂部新日報浮動提醒橫幅
+ */
+function shouldShowUpdateBanner() {
+  if (!state.latestDate || !state.currentDate) return false;
+  if (state.latestDate <= state.currentDate) return false;
+  if (state.dismissedBannerDate === state.latestDate) return false;
+  return true;
+}
+
+/**
+ * 更新日期下拉選單中最新一天的（NEW）標籤
+ */
+function syncDateSelectOptionLabels() {
+  if (!els.dateSelect) return;
+  const showNew = hasUnreadLatestDigest();
+  for (const opt of Array.from(els.dateSelect.options)) {
+    if (!opt.value || !DATE_PATTERN.test(opt.value)) continue;
+    opt.textContent =
+      showNew && opt.value === state.latestDate ? `${opt.value}（NEW）` : opt.value;
+  }
+}
+
+/**
+ * 同步更新浮動提醒橫幅與未讀 NEW 標記狀態
+ */
+function updateNewDigestUI() {
+  const unread = hasUnreadLatestDigest();
+  if (els.dateNewBadge) {
+    els.dateNewBadge.hidden = !unread;
+  }
+  syncDateSelectOptionLabels();
+
+  if (els.updateBanner && els.updateBannerMessage) {
+    const visible = shouldShowUpdateBanner();
+    if (visible) {
+      els.updateBannerMessage.textContent = `✨ ${state.latestDate} 最新日報已更新`;
+    }
+    els.updateBanner.hidden = !visible;
+  }
+}
+
+/**
+ * 同步頂部導覽列實際高度至 CSS 變數，確保浮動提醒列不遮擋導覽列
+ */
+function initHeaderHeightObserver() {
+  if (!els.siteHeader) return;
+  const syncHeight = () => {
+    const rect = els.siteHeader.getBoundingClientRect();
+    if (rect.height > 0) {
+      document.documentElement.style.setProperty('--header-height', `${Math.ceil(rect.height)}px`);
+    }
+  };
+  syncHeight();
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(els.siteHeader);
+  } else {
+    window.addEventListener('resize', syncHeight);
+  }
+}
+
+/**
  * 計算預設應顯示的日期：優先台灣時間今天（若存在於索引），否則顯示最新一天（dates[0]）
  * @param {{ dates?: Array<{ date: string }> } | null} indexData
  */
@@ -348,7 +485,7 @@ function parseRouteFromLocation() {
 
   const searchParams = new URLSearchParams(window.location.search);
   const queryDate = searchParams.get('date');
-  if (queryDate && /^\d{4}-\d{2}-\d{2}$/.test(queryDate)) {
+  if (queryDate && DATE_PATTERN.test(queryDate)) {
     nextDate = queryDate;
   }
 
@@ -361,7 +498,7 @@ function parseRouteFromLocation() {
     if (!nextDate && hashQueryPart) {
       const hashParams = new URLSearchParams(hashQueryPart);
       const hashDate = hashParams.get('date');
-      if (hashDate && /^\d{4}-\d{2}-\d{2}$/.test(hashDate)) {
+      if (hashDate && DATE_PATTERN.test(hashDate)) {
         nextDate = hashDate;
       }
     }
@@ -373,15 +510,18 @@ function parseRouteFromLocation() {
 
 /**
  * 同步瀏覽器網址：
- * - 顯示預設日期（當天／最新一天）時移除 ?date=，保持根網址乾淨以便分享永遠開啟當天
- * - 僅在手動切換到過去日期時才加上 ?date=YYYY-MM-DD
+ * - 顯示最新一天或預設當日時移除 ?date=，保持根網址乾淨以便分享永遠開啟最新日報
+ * - 僅在檢視過去日期時加上 ?date=YYYY-MM-DD
  * - overview 分頁不加多餘 #overview，其他分頁使用 #market / #game / #hn
  */
 function syncUrlWithState() {
   const url = new URL(window.location.href);
-  const isPastDate = Boolean(
-    state.currentDate && state.defaultDate && state.currentDate !== state.defaultDate
+  const isCleanLatest = Boolean(
+    state.currentDate &&
+      ((state.latestDate && state.currentDate === state.latestDate) ||
+        (state.defaultDate && state.currentDate === state.defaultDate))
   );
+  const isPastDate = Boolean(state.currentDate && !isCleanLatest);
 
   if (isPastDate) {
     url.searchParams.set('date', state.currentDate);
@@ -416,6 +556,7 @@ async function loadArchiveIndex() {
 
     state.indexData = indexData;
     state.lastIndexFetchedAt = Date.now();
+    state.latestDate = getLatestDate(indexData);
     state.defaultDate = resolveDefaultDate(indexData);
     populateDateSelect(indexData.dates);
 
@@ -434,37 +575,46 @@ async function loadArchiveIndex() {
 }
 
 /**
- * 手機 PWA 從背景回到前景時，若目前停留在預設當日視圖且距上次檢查超過 60 秒，
- * 重新抓一次最新 index.json（cache: no-cache），若已跨日或有新日報即自動切換至當天
+ * 背景／前景回復或定時檢查最新 ./data/index.json（cache: 'no-cache'）：
+ * - 避免並發重疊請求
+ * - 不強制跳離使用者正在閱讀的日報，僅更新選單與浮動提醒橫幅／NEW 標記
  */
-async function refreshOnResume() {
-  if (!state.indexData) return;
-  if (Date.now() - state.lastIndexFetchedAt < 60_000) return;
-
-  const viewingDefault = !state.currentDate || state.currentDate === state.defaultDate;
-  if (!viewingDefault) return;
-
-  try {
-    const freshIndex = await fetchJson('./data/index.json');
-    if (!freshIndex || !Array.isArray(freshIndex.dates) || freshIndex.dates.length === 0) {
-      return;
-    }
-
-    state.indexData = freshIndex;
-    state.lastIndexFetchedAt = Date.now();
-    const nextDefaultDate = resolveDefaultDate(freshIndex);
-    state.defaultDate = nextDefaultDate;
-    populateDateSelect(freshIndex.dates);
-
-    if (nextDefaultDate && nextDefaultDate !== state.currentDate) {
-      await selectDate(nextDefaultDate, { forceReload: true });
-    } else if (state.currentDate) {
-      els.dateSelect.value = state.currentDate;
-      syncUrlWithState();
-    }
-  } catch {
-    // 離線或暫時無網路時維持目前畫面，不打擾閱讀
+async function refreshIndex() {
+  if (!state.indexData) return null;
+  if (state.indexRefreshPromise) {
+    return state.indexRefreshPromise;
   }
+
+  const task = (async () => {
+    try {
+      const freshIndex = await fetchJson('./data/index.json');
+      if (!freshIndex || !Array.isArray(freshIndex.dates) || freshIndex.dates.length === 0) {
+        return null;
+      }
+
+      state.indexData = freshIndex;
+      state.lastIndexFetchedAt = Date.now();
+      state.latestDate = getLatestDate(freshIndex);
+      state.defaultDate = resolveDefaultDate(freshIndex);
+
+      const persistedSeen = readLastSeenDate();
+      if (persistedSeen && persistedSeen > state.lastSeenDate) {
+        state.lastSeenDate = persistedSeen;
+      }
+
+      populateDateSelect(freshIndex.dates);
+      updateNewDigestUI();
+      return freshIndex;
+    } catch {
+      // 離線或暫時無網路時維持目前畫面，不打擾閱讀
+      return null;
+    } finally {
+      state.indexRefreshPromise = null;
+    }
+  })();
+
+  state.indexRefreshPromise = task;
+  return task;
 }
 
 function populateDateSelect(dates) {
@@ -474,6 +624,12 @@ function populateDateSelect(dates) {
     els.dateSelect.appendChild(opt);
   }
   els.dateSelect.disabled = false;
+  if (state.currentDate && dates.some((d) => d.date === state.currentDate)) {
+    els.dateSelect.value = state.currentDate;
+  }
+  if (state.digest) {
+    syncDateSelectOptionLabels();
+  }
 }
 
 async function selectDate(dateStr, options = {}) {
@@ -482,10 +638,19 @@ async function selectDate(dateStr, options = {}) {
   els.dateSelect.value = dateStr;
   syncUrlWithState();
 
+  if (els.updateBanner && state.latestDate && dateStr >= state.latestDate) {
+    els.updateBanner.hidden = true;
+  }
+
   if (!options.forceReload && state.cacheByDate.has(dateStr)) {
     state.digest = state.cacheByDate.get(dateStr);
+    advanceLastSeenDate(dateStr);
+    updateNewDigestUI();
     updateFooterMeta();
     render();
+    if (options.scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     return;
   }
 
@@ -496,13 +661,35 @@ async function selectDate(dateStr, options = {}) {
     const digest = await fetchJson(dataPath);
     state.cacheByDate.set(dateStr, digest);
     state.digest = digest;
+    advanceLastSeenDate(dateStr);
+    updateNewDigestUI();
     updateFooterMeta();
     render();
+    if (options.scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   } catch (err) {
+    updateNewDigestUI();
     renderError(`無法載入 ${dateStr} 的日報`, `請檢查連線狀態後重試（${err.message}）。`, () => {
       selectDate(dateStr, options);
     });
   }
+}
+
+/**
+ * 切換至最新一期日報，清除 ?date=、更新已讀狀態並平滑捲動回頁首
+ */
+async function switchToLatestDigest() {
+  if (!state.latestDate) return;
+  state.requestedDate = '';
+  if (state.currentDate === state.latestDate && state.digest) {
+    advanceLastSeenDate(state.latestDate);
+    syncUrlWithState();
+    updateNewDigestUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  await selectDate(state.latestDate, { scrollToTop: true });
 }
 
 function setActiveTab(tab, shouldScrollTop = true) {
@@ -712,6 +899,200 @@ function createHnCard(item, options = {}) {
    四大視圖渲染（總覽 / 市場 / 遊戲 / HN）
    ========================================================================== */
 
+const NO_UPDATE_PLACEHOLDER_RE =
+  /(?:今日|今天|近\s*24\s*小時)?(?:無重大更新|今日無更新|暫無重大更新|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大)/;
+
+/**
+ * 判斷條目是否屬於「今日無重大更新」等占位項目（應於總覽亮點主動跳過）
+ * @param {any} item
+ */
+function isPlaceholderItem(item) {
+  if (!item) return true;
+  const title = String(item.title || '').trim();
+  const summary = String(item.summary || '').trim();
+  if (!title) return true;
+  if (/無重大更新|今日無更新|暫無重大更新/.test(title)) return true;
+  if (
+    /^(?:近\s*24\s*小時)?(?:未見新的官方|沒有新的重大|未查得未來\s*24\s*小時)/.test(summary)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * 過濾 highlights 中的純網址、來源行或無更新占位文字
+ * @param {string} line
+ */
+function isUsefulHighlightLine(line) {
+  if (!line || typeof line !== 'string') return false;
+  const trimmed = line.trim();
+  if (!trimmed) return false;
+  if (/^來源：/.test(trimmed) || /^原文：/.test(trimmed) || /^https?:\/\//i.test(trimmed)) {
+    return false;
+  }
+  if (NO_UPDATE_PLACEHOLDER_RE.test(trimmed)) return false;
+  return true;
+}
+
+/**
+ * 挑選市場頻道總覽亮點（優先 Top 5，不足時從其他非結論區段補滿）
+ * @param {any} market
+ * @param {number} [limit]
+ */
+function selectMarketOverviewItems(market, limit = 3) {
+  const items = Array.isArray(market?.items) ? market.items : [];
+  const nonPlaceholders = items.filter((i) => !isPlaceholderItem(i));
+  const picked = [];
+  const seenIds = new Set();
+
+  const pushUnique = (list) => {
+    for (const item of list) {
+      if (picked.length >= limit) break;
+      if (!item || seenIds.has(item.id)) continue;
+      seenIds.add(item.id);
+      picked.push(item);
+    }
+  };
+
+  pushUnique(
+    nonPlaceholders.filter(
+      (i) => i.section === 'top5' || /Top\s*5/i.test(String(i.sectionTitle || ''))
+    )
+  );
+  pushUnique(nonPlaceholders.filter((i) => i.section !== 'conclusion'));
+  pushUnique(nonPlaceholders);
+  if (picked.length === 0) {
+    pushUnique(items);
+  }
+  return picked;
+}
+
+/**
+ * 挑選遊戲頻道總覽亮點（固定選出 2–3 則有看點的卡片，跳過「無重大更新」占位條目）
+ * 優先順序：值得玩的 1 款 / 更新與活動・今日最值得關注・重要新聞等區段 / 有實質內容的關注遊戲 / 未來 7 天
+ * @param {any} game
+ * @param {number} [limit]
+ */
+function selectGameOverviewItems(game, limit = 3) {
+  const items = Array.isArray(game?.items) ? game.items : [];
+  const nonPlaceholders = items.filter((i) => !isPlaceholderItem(i));
+  const cleanHighlights = (game?.highlights || []).filter(isUsefulHighlightLine);
+  const highlightBlob = cleanHighlights.join(' ').toLowerCase();
+
+  const isPick = (item) =>
+    item.section === 'pick' || /值得玩/.test(String(item.sectionTitle || ''));
+  const isWatchlist = (item) =>
+    item.section === 'watchlist' || /關注遊戲/.test(String(item.sectionTitle || ''));
+  const isUpcoming = (item) =>
+    item.section === 'upcoming' || /未來\s*7\s*天/.test(String(item.sectionTitle || ''));
+  const isPrimaryNews = (item) => {
+    if (isPick(item) || isWatchlist(item) || isUpcoming(item)) return false;
+    return (
+      item.section === 'updates' ||
+      /更新|活動|值得關注|重大發表|重要新聞|新作|試玩|服務型|免費|折扣|訂閱|產業|賽事/.test(
+        String(item.sectionTitle || '')
+      ) ||
+      Boolean(item.section)
+    );
+  };
+
+  // 若條目標題出現在 highlights 中則略微優先，保持原順序穩定
+  const prioritizeByHighlights = (list) => {
+    if (!highlightBlob) return list;
+    const matched = [];
+    const rest = [];
+    for (const item of list) {
+      const token = String(item.title || '')
+        .replace(/[《》「」【】]/g, '')
+        .trim()
+        .slice(0, 10)
+        .toLowerCase();
+      if (token.length >= 3 && highlightBlob.includes(token)) {
+        matched.push(item);
+      } else {
+        rest.push(item);
+      }
+    }
+    return [...matched, ...rest];
+  };
+
+  const picked = [];
+  const seenIds = new Set();
+  const normalizedTitle = (title) =>
+    String(title || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '');
+
+  const isNearDuplicateTitle = (item) => {
+    const norm = normalizedTitle(item.title);
+    if (!norm || norm.length < 4) return false;
+    return picked.some((existing) => {
+      const existingNorm = normalizedTitle(existing.title);
+      return existingNorm && (existingNorm.includes(norm) || norm.includes(existingNorm));
+    });
+  };
+
+  const pushUnique = (list, maxToAdd = limit, skipNearDup = true) => {
+    let added = 0;
+    for (const item of list) {
+      if (picked.length >= limit || added >= maxToAdd) break;
+      if (!item || seenIds.has(item.id)) continue;
+      if (skipNearDup && isNearDuplicateTitle(item)) continue;
+      seenIds.add(item.id);
+      picked.push(item);
+      added += 1;
+    }
+  };
+
+  const pickItems = nonPlaceholders.filter(isPick);
+  const newsItems = prioritizeByHighlights(nonPlaceholders.filter(isPrimaryNews));
+  const watchlistActiveItems = prioritizeByHighlights(nonPlaceholders.filter(isWatchlist));
+  const upcomingItems = prioritizeByHighlights(nonPlaceholders.filter(isUpcoming));
+
+  // 1. 先選 1 則「值得玩的 1 款」（若有）
+  pushUnique(pickItems, 1, false);
+  // 2. 優先挑選「更新與活動／今日最值得關注／重要新聞」等主要內容
+  pushUnique(newsItems, limit, true);
+  // 3. 若不足 3 則，補上有實質動態的關注遊戲（已過濾無重大更新）
+  pushUnique(watchlistActiveItems, limit, true);
+  // 4. 若仍不足，補上「未來 7 天」重要時程卡片
+  pushUnique(upcomingItems, limit, true);
+  // 5. 若因標題相近跳過而不足，放寬重複標題條件補齊非占位條目
+  pushUnique(nonPlaceholders, limit, false);
+  // 6. 最後保底（僅當整天所有項目皆為占位時）
+  if (picked.length === 0) {
+    pushUnique(items, limit, false);
+  }
+
+  return picked;
+}
+
+/**
+ * 挑選 HN 頻道總覽亮點（優先深讀 → 重大消息 → 首頁高分／前排焦點）
+ * @param {any} hn
+ * @param {number} [limit]
+ */
+function selectHnOverviewItems(hn, limit = 3) {
+  const items = Array.isArray(hn?.items) ? hn.items : [];
+  const picked = [];
+  const seenIds = new Set();
+
+  const pushUnique = (list) => {
+    for (const item of list) {
+      if (picked.length >= limit) break;
+      if (!item || seenIds.has(item.id)) continue;
+      seenIds.add(item.id);
+      picked.push(item);
+    }
+  };
+
+  pushUnique(items.filter((i) => i.meta?.isDeepRead));
+  pushUnique(items.filter((i) => i.meta?.isBreaking));
+  pushUnique(items);
+  return picked;
+}
+
 function renderOverview(digest, query) {
   const { market, game, hn } = digest.channels;
 
@@ -828,20 +1209,22 @@ function renderOverview(digest, query) {
   ]);
 
   // 2. HN 重大消息速覽
+  const hnCleanHighlights = (hn.highlights || []).filter(isUsefulHighlightLine).slice(0, 5);
   const hnBreakingCallout =
-    hn.highlights && hn.highlights.length > 0
+    hnCleanHighlights.length > 0
       ? el('section', { className: 'callout-box is-alert' }, [
           el('h2', { className: 'callout-title', text: '🚨 今日科技與資安重大消息' }),
           el(
             'ul',
             { className: 'callout-list' },
-            hn.highlights.map((line) => el('li', { text: line }))
+            hnCleanHighlights.map((line) => el('li', { text: line }))
           ),
         ])
       : null;
 
   // 3. 市場重點精選（結論 + Top 3）
-  const marketTopItems = market.items.filter((i) => i.section === 'top5').slice(0, 3);
+  const marketCleanHighlights = (market.highlights || []).filter(isUsefulHighlightLine);
+  const marketTopItems = selectMarketOverviewItems(market, 3);
   const marketBlock = el('section', { className: 'section-block' }, [
     el('div', { className: 'section-header' }, [
       el('h2', { className: 'section-title', text: '📈 市場重點' }),
@@ -852,10 +1235,10 @@ function renderOverview(digest, query) {
         onClick: () => setActiveTab('market'),
       }),
     ]),
-    market.highlights?.[0]
+    marketCleanHighlights[0]
       ? el('div', { className: 'callout-box is-market' }, [
           el('p', { className: 'callout-title', text: '📌 今日市場結論' }),
-          el('p', { className: 'callout-text', text: market.highlights[0] }),
+          el('p', { className: 'callout-text', text: marketCleanHighlights[0] }),
         ])
       : null,
     el(
@@ -867,10 +1250,9 @@ function renderOverview(digest, query) {
     ),
   ]);
 
-  // 4. 遊戲亮點（值得玩的 1 款 + 更新與活動前 2 則）
-  const gamePick = game.items.find((i) => i.section === 'pick');
-  const gameHighlights = game.items.filter((i) => i.section === 'updates').slice(0, 2);
-  const gamePreviewItems = [gamePick, ...gameHighlights].filter(Boolean);
+  // 4. 遊戲亮點（優先乾淨 highlights + 2–3 則真正有看點的亮點卡片，跳過無重大更新占位條目）
+  const gameCleanHighlights = (game.highlights || []).filter(isUsefulHighlightLine).slice(0, 3);
+  const gamePreviewItems = selectGameOverviewItems(game, 3);
 
   const gameBlock = el('section', { className: 'section-block' }, [
     el('div', { className: 'section-header' }, [
@@ -882,6 +1264,16 @@ function renderOverview(digest, query) {
         onClick: () => setActiveTab('game'),
       }),
     ]),
+    gameCleanHighlights.length > 0
+      ? el('div', { className: 'callout-box is-game' }, [
+          el('p', { className: 'callout-title', text: '✨ 遊戲圈重點速覽' }),
+          el(
+            'ul',
+            { className: 'callout-list' },
+            gameCleanHighlights.map((line) => el('li', { text: line }))
+          ),
+        ])
+      : null,
     el(
       'div',
       { className: 'card-list' },
@@ -891,11 +1283,15 @@ function renderOverview(digest, query) {
     ),
   ]);
 
-  // 5. HN 深讀精選（前 3 則）
-  const hnDeepTop = hn.items.filter((i) => i.meta?.isDeepRead).slice(0, 3);
+  // 5. HN 深讀／焦點精選（前 3 則，若無深讀標記則自動補上重大／首頁焦點）
+  const hnOverviewItems = selectHnOverviewItems(hn, 3);
+  const hasHnDeepReads = hnOverviewItems.some((i) => i.meta?.isDeepRead);
   const hnBlock = el('section', { className: 'section-block' }, [
     el('div', { className: 'section-header' }, [
-      el('h2', { className: 'section-title', text: '📰 HN 深讀精選' }),
+      el('h2', {
+        className: 'section-title',
+        text: hasHnDeepReads ? '📰 HN 深讀精選' : '📰 HN 焦點精選',
+      }),
       el('button', {
         type: 'button',
         className: 'section-more-btn',
@@ -906,7 +1302,7 @@ function renderOverview(digest, query) {
     el(
       'div',
       { className: 'card-list' },
-      hnDeepTop.map((item) => createHnCard(item, { preferDeep: true }))
+      hnOverviewItems.map((item) => createHnCard(item, { preferDeep: true }))
     ),
   ]);
 
@@ -968,14 +1364,15 @@ function renderSectionedChannel(channel, channelKey, query) {
       ]),
     ];
 
-    if (channelKey === 'game' && sec.id === 'upcoming' && channel.highlights?.length > 0) {
+    const cleanChannelHighlights = (channel.highlights || []).filter(isUsefulHighlightLine);
+    if (channelKey === 'game' && sec.id === 'upcoming' && cleanChannelHighlights.length > 0) {
       sectionChildren.push(
         el('div', { className: 'callout-box is-game' }, [
           el('p', { className: 'callout-title', text: '🗓️ 本週時程速記' }),
           el(
             'ul',
             { className: 'callout-list' },
-            channel.highlights.map((line) => el('li', { text: line }))
+            cleanChannelHighlights.map((line) => el('li', { text: line }))
           ),
         ])
       );
@@ -1095,14 +1492,15 @@ function renderHnChannel(channel, query) {
   const nodes = [header, chipRow];
 
   // 1. 重大消息快讀
-  if (channel.highlights && channel.highlights.length > 0) {
+  const hnChannelHighlights = (channel.highlights || []).filter(isUsefulHighlightLine);
+  if (hnChannelHighlights.length > 0) {
     nodes.push(
       el('section', { className: 'callout-box is-alert' }, [
         el('h2', { className: 'callout-title', text: '🚨 今日重大消息' }),
         el(
           'ul',
           { className: 'callout-list' },
-          channel.highlights.map((line) => el('li', { text: line }))
+          hnChannelHighlights.map((line) => el('li', { text: line }))
         ),
       ])
     );
@@ -1260,6 +1658,21 @@ function bindEvents() {
     }
   });
 
+  els.dateNewBadge?.addEventListener('click', () => {
+    switchToLatestDigest();
+  });
+
+  els.updateSwitchBtn?.addEventListener('click', () => {
+    switchToLatestDigest();
+  });
+
+  els.updateDismissBtn?.addEventListener('click', () => {
+    if (state.latestDate) {
+      state.dismissedBannerDate = state.latestDate;
+    }
+    updateNewDigestUI();
+  });
+
   els.searchInput?.addEventListener('input', (evt) => {
     state.searchQuery = evt.target.value;
     els.searchClear.hidden = state.searchQuery.length === 0;
@@ -1306,13 +1719,29 @@ function bindEvents() {
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
-      refreshOnResume();
+      refreshIndex();
     }
   });
+
+  window.addEventListener('pageshow', (evt) => {
+    if (evt.persisted) {
+      refreshIndex();
+    }
+  });
+
+  if (!state.indexRefreshTimer) {
+    state.indexRefreshTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        refreshIndex();
+      }
+    }, INDEX_REFRESH_INTERVAL_MS);
+  }
 }
 
 function init() {
+  state.lastSeenDate = readLastSeenDate();
   initTheme();
+  initHeaderHeightObserver();
   initPwaInstall();
   parseRouteFromLocation();
   bindEvents();

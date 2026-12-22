@@ -7,7 +7,7 @@
  * - 靜態殼層資源：Cache-First（秒開離線閱讀體驗，並於版本更新時自動清理舊快取）
  */
 
-const SHELL_CACHE = 'daily-radar-shell-v2';
+const SHELL_CACHE = 'daily-radar-shell-v3';
 const DATA_CACHE = 'daily-radar-data-v2';
 
 const SHELL_ASSETS = [

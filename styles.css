@@ -249,6 +249,13 @@ select {
   gap: 6px;
 }
 
+.date-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
 .date-select {
   appearance: none;
   -webkit-appearance: none;
@@ -268,7 +275,52 @@ select {
   max-width: 132px;
 }
 
+.date-new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 4px 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.date-new-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.date-new-badge:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.date-new-badge[hidden] {
+  display: none;
+}
+
+[data-theme="dark"] .date-new-badge {
+  background: #EF4444;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+}
+
 .date-select:focus-visible,
+.date-new-badge:focus-visible,
+.update-switch-btn:focus-visible,
+.update-dismiss-btn:focus-visible,
 .icon-btn:focus-visible,
 .search-input:focus-visible,
 .tab-btn:focus-visible,
@@ -384,6 +436,109 @@ select {
   font-size: 0.78rem;
   color: var(--text-muted);
   padding-left: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   新日報更新浮動提醒列
+   -------------------------------------------------------------------------- */
+.update-banner {
+  position: sticky;
+  top: calc(var(--header-height, 102px) + 8px);
+  z-index: 35;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 10px auto 0;
+  padding: 0 16px;
+}
+
+.update-banner[hidden] {
+  display: none;
+}
+
+.update-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(29, 78, 216, 0.28);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(29, 78, 216, 0.08);
+}
+
+[data-theme="dark"] .update-banner-inner {
+  background: rgba(26, 30, 38, 0.94);
+  border-color: rgba(96, 165, 250, 0.36);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(96, 165, 250, 0.12);
+}
+
+.update-banner-message {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.update-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.update-switch-btn {
+  border: none;
+  background: var(--accent-brand);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.14s ease;
+}
+
+.update-switch-btn:hover {
+  filter: brightness(1.06);
+}
+
+.update-switch-btn:active {
+  transform: scale(0.98);
+}
+
+[data-theme="dark"] .update-switch-btn {
+  background: var(--accent-brand);
+  color: #0B1220;
+}
+
+.update-dismiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.update-dismiss-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 /* --------------------------------------------------------------------------
@@ -1062,10 +1217,33 @@ select {
     display: none;
   }
 
+  .date-select-wrap {
+    gap: 4px;
+  }
+
   .date-select {
     padding: 5px 22px 5px 9px;
     font-size: 0.78rem;
-    max-width: 112px;
+    max-width: 108px;
+  }
+
+  .date-new-badge {
+    font-size: 0.62rem;
+    padding: 3px 6px;
+    gap: 3px;
+  }
+
+  .update-banner {
+    padding: 0 12px;
+  }
+
+  .update-banner-inner {
+    padding: 8px 11px;
+    gap: 6px 8px;
+  }
+
+  .update-banner-message {
+    font-size: 0.8125rem;
   }
 
   .hero-stats {
@@ -1096,6 +1274,10 @@ select {
 
   .search-bar-wrap {
     padding: 0 24px 12px;
+  }
+
+  .update-banner {
+    padding: 0 24px;
   }
 
   .desktop-tabs {

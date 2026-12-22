@@ -53,6 +53,54 @@ export const FORBIDDEN_TOKENS = [
 
 const EMAIL_REGEX = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const HEADER_LINE_REGEX = /^(?:To|From|Cc|Bcc|Reply-To|Return-Path|Delivered-To):/i;
+const NO_UPDATE_PLACEHOLDER_REGEX =
+  /(?:今日|今天|近\s*24\s*小時)?(?:無重大更新|今日無更新|暫無重大更新|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大)/;
+
+/**
+ * 判斷文字是否屬於「無重大更新」占位條目
+ * @param {string} text
+ * @returns {boolean}
+ */
+function isNoUpdatePlaceholder(text) {
+  if (!text) return true;
+  return NO_UPDATE_PLACEHOLDER_REGEX.test(String(text));
+}
+
+/**
+ * 清理單條 highlight 文字：移除內嵌來源網址並過濾純網址／無重大更新占位行
+ * @param {string} rawLine
+ * @returns {string}
+ */
+function cleanPublicHighlightLine(rawLine) {
+  const cleaned = sanitizeText(
+    String(rawLine || '')
+      .replace(/^[•・\-]\s*/, '')
+      .replace(/來源：\S+/g, '')
+  );
+  if (!cleaned) return '';
+  if (/^https?:\/\//i.test(cleaned) || /^原文：/.test(cleaned)) return '';
+  if (isNoUpdatePlaceholder(cleaned)) return '';
+  if (findPrivacyViolations(cleaned).length > 0) return '';
+  return cleaned;
+}
+
+/**
+ * 將遊戲項目轉成精簡公開重點句子
+ * @param {{ title: string, summary?: string }} item
+ * @returns {string}
+ */
+function formatGameItemHighlight(item) {
+  if (!item || !item.title) return '';
+  if (isNoUpdatePlaceholder(item.title) || isNoUpdatePlaceholder(item.summary || '')) {
+    return '';
+  }
+  const firstSentence = sanitizeText(String(item.summary || '').split(/[。；]/)[0] || '');
+  const line =
+    firstSentence && firstSentence !== item.title
+      ? `${item.title}：${firstSentence}`
+      : item.title;
+  return cleanPublicHighlightLine(line);
+}
 
 /**
  * 檢查文字是否包含任何禁止關鍵字或 email
@@ -412,13 +460,18 @@ function parseGameChannel(blockText) {
   const sectionMetaMap = [
     { match: /關注遊戲/, id: 'watchlist', label: '⭐ 關注遊戲' },
     { match: /更新與活動/, id: 'updates', label: '📰 更新與活動' },
+    {
+      match: /今日最值得關注|重大更新|重要更新|重要新聞|新作與更新|新內容／更新|大型更新|重大發表/,
+      id: 'updates',
+      label: null,
+    },
     { match: /未來\s*7\s*天/, id: 'upcoming', label: '⏰ 未來 7 天' },
   ];
 
   for (const sec of discordSections) {
     const matched = sectionMetaMap.find((m) => m.match.test(sec.title));
     const sectionId = matched ? matched.id : `section-${sections.length + 1}`;
-    const sectionTitle = matched ? matched.label : sec.title;
+    const sectionTitle = matched && matched.label ? matched.label : sec.title;
     const itemIds = [];
 
     for (const rawItem of sec.items) {
@@ -488,14 +541,44 @@ function parseGameChannel(blockText) {
     }
   }
 
-  // 白名單公開段落：⑤ ⏰未來 7 天（精簡時程表供快速掃描）
+  // 白名單公開段落：⑤ ⏰未來 7 天（精簡時程表供快速掃描，濾除純來源網址與無重大更新占位行）
+  const scheduleHighlights = [];
   const scheduleRaw = extractNamedPublicSection(blockText, /^⑤\s*⏰\s*未來\s*7\s*天/);
   if (scheduleRaw && findPrivacyViolations(scheduleRaw).length === 0) {
     const bullets = scheduleRaw
       .split('\n')
-      .map((l) => sanitizeText(l.replace(/^[•・\-]\s*/, '')))
-      .filter((l) => l && findPrivacyViolations(l).length === 0);
-    highlights.push(...bullets);
+      .map((l) => cleanPublicHighlightLine(l))
+      .filter(Boolean);
+    scheduleHighlights.push(...bullets);
+  }
+
+  // 自動產生乾淨的公開遊戲圈 highlights（優先有看點的更新／推薦／非占位項目，主動跳過「無重大更新」）
+  const seenHighlights = new Set();
+  const pushHighlight = (line) => {
+    if (!line || seenHighlights.has(line)) return;
+    seenHighlights.add(line);
+    highlights.push(line);
+  };
+
+  const priorityGameItems = [
+    ...items.filter((i) => i.section === 'pick'),
+    ...items.filter((i) => i.section === 'updates'),
+    ...items.filter(
+      (i) => i.section !== 'pick' && i.section !== 'updates' && i.section !== 'watchlist' && i.section !== 'upcoming'
+    ),
+    ...items.filter((i) => i.section === 'watchlist'),
+    ...items.filter((i) => i.section === 'upcoming'),
+  ];
+
+  for (const item of priorityGameItems) {
+    if (highlights.length >= 3) break;
+    const line = formatGameItemHighlight(item);
+    if (line) pushHighlight(line);
+  }
+
+  // 補上乾淨的未來 7 天時程重點（去重）
+  for (const schedLine of scheduleHighlights) {
+    pushHighlight(schedLine);
   }
 
   return {
@@ -516,7 +599,7 @@ function parseGameChannel(blockText) {
  * @param {{ title: string, text: string, url: string }} rawItem
  */
 function parseHnDiscordItem(rawItem) {
-  const rankMatch = rawItem.title.match(/^(\d+)\.\s*(.+)$/);
+  const rankMatch = rawItem.title.match(/^#?(\d+)(?:\.\s*|\s+)(.+)$/);
   const rank = rankMatch ? Number.parseInt(rankMatch[1], 10) : null;
   const cleanTitle = sanitizeText(rankMatch ? rankMatch[2] : rawItem.title);
 
@@ -637,14 +720,14 @@ function parseHnChannel(blockText) {
     };
   });
 
-  // 公開段落：① 🚨重大消息 精簡條列
+  // 公開段落：① 🚨重大消息 精簡條列（濾除純網址與無效占位行）
   const highlights = [];
   const breakingRaw = extractNamedPublicSection(blockText, /^①\s*🚨\s*重大消息/);
   if (breakingRaw && findPrivacyViolations(breakingRaw).length === 0) {
     const bullets = breakingRaw
       .split('\n')
-      .map((l) => sanitizeText(l.replace(/^[•・\-]\s*/, '')))
-      .filter((l) => l && findPrivacyViolations(l).length === 0);
+      .map((l) => cleanPublicHighlightLine(l))
+      .filter(Boolean);
     highlights.push(...bullets);
   }
 
