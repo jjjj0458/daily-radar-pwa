@@ -1,0 +1,1004 @@
+{
+  "date": "2026-12-21",
+  "title": "每日雷達｜2026-12-21",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-21 07:16（Asia/Taipei）",
+      "highlights": [
+        "AI 晶片監管升溫，半導體反彈但利率仍高：本週開局的三條主線是 AI 晶片監管升溫、半導體風險偏好回升，以及美國長債殖利率仍高；監管屬基本面新風險，短線反彈不代表風險解除。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8",
+            "market-9"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-11",
+            "market-12",
+            "market-13"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國參議院通過更嚴格的 AI 晶片出口管制",
+          "summary": "參議院一致通過涵蓋先進晶片出口、晶片追蹤及盟國設備限制的法案，眾院預計接續審議；若成法，將提高先進 GPU 出口的合規成本。",
+          "url": "https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Google 推出 Gemini Helium",
+          "summary": "Google 發布面向高流量、低延遲工作負載的 Gemini Helium；公司稱其 token、成本與速度效率均較前代改善，相關數字屬 Google 自家測試。",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "meta": {
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國長債殖利率維持高檔，PCE 將於週三公布",
+          "summary": "12 月 18 日美國 10 年期公債殖利率約 4.99%、30 年期約 5.38%；高利率環境仍壓縮高估值資產的折現空間。",
+          "url": "https://www.federalreserve.gov/releases/h15/",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "半導體股帶動美股週末前反彈",
+          "summary": "美股週四、週五連續反彈，主要由半導體股帶動；但標普 500 仍較 10 月 6 日高點低逾 6%，修正是否結束尚未確認。",
+          "url": "https://www.reuters.com/business/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week-investors-2026-12-18/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "南亞科核准 2027 年最高 3,028 億元資本支出",
+          "summary": "資本支出將用於晶圓廠設備、屏東建廠及 10 奈米級製程技術，反映記憶體業者持續擴產與升級製程。",
+          "url": "https://m.esunsec.com.tw/news/instant-detail.aspx?id=%7B45E4719C-590E-4F72-8DD4-E9183202511E%7D",
+          "meta": {
+            "sourceDomain": "m.esunsec.com.tw"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台股上漲，外資轉為明顯買超",
+          "summary": "12 月 18 日加權指數上漲 0.44%，外資及陸資買超約新台幣 207.7 億元；大型電子股資金面改善，但單日流向不構成中期趨勢。",
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=html&type=IND",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股恆指上漲 0.63%",
+          "summary": "12 月 18 日恆生指數收 22,010.17 點，上漲 0.63%；HKEX Tech 100 上漲 0.41%。",
+          "url": "https://www.hkex.com.hk/?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "HKEX 要求發行人提升資訊品質",
+          "summary": "HKEX 年度檢視要求更清楚說明資金用途、股息政策與業務變化，並強化財務報告、範疇三排放與氣候情境分析。",
+          "url": "https://www.hkex.com.hk/News/Regulatory-Announcements/2026/261218news?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "Huawei 據報設定 2027 年逾 200 萬顆 AI 晶片目標",
+          "summary": "Reuters 引述知情人士稱，Huawei 的目標仍受 SMIC 產能、良率與記憶體供應約束，其產品尚不能全面取代 NVIDIA 頂級晶片。",
+          "url": "https://www.reuters.com/world/china/huawei-targets-over-2-million-ai-chips-2027-memory-shortage-threatens-goal-2026-12-18/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "AI 晶片監管升溫，半導體反彈但利率仍高",
+          "summary": "本週開局的三條主線是 AI 晶片監管升溫、半導體風險偏好回升，以及美國長債殖利率仍高；監管屬基本面新風險，短線反彈不代表風險解除。",
+          "url": "https://www.reuters.com/business/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week-investors-2026-12-18/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國眾議院預計接續審議參議院通過的先進 AI 晶片出口管制法案；實際議程仍可能調整",
+          "summary": "美國眾議院預計接續審議參議院通過的先進 AI 晶片出口管制法案；實際議程仍可能調整。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "未發現其他已確認、足以列為重大且落在未來 24 小時內的官方總經發布",
+          "summary": "未發現其他已確認、足以列為重大且落在未來 24 小時內的官方總經發布。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-13",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 PCE 預定 12/23 公布，超出本段 24 小時範圍，列為後續觀察",
+          "summary": "美國 PCE 預定 12/23 公布，超出本段 24 小時範圍，列為後續觀察。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-21 07:30（Asia/Taipei）",
+      "highlights": [
+        "12/21：《Avatar Legends: The Fighting Game》Patch 5.0 與 Tagah 上線；免費領取期至 12/27。",
+        "至 12/21 10:00 PT（台北時間 12/22 02:00）：《Call of Duty: Modern Warfare 4》Season 1.5 限時試玩。",
+        "12/21：Xbox 預定推出《Cast n Chill》、《SOMBRAS: negative frames》。",
+        "12/22：Xbox 預定推出《Gold Mining Simulator: Definitive Edition》、《Sokobear Goo》。",
+        "12/17–2027/1/4：Steam Winter Sale 與 Steam Awards 投票持續進行。",
+        "來源：",
+        "https://steamcommunity.com/app/2424420/allnews/",
+        "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
+        "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+        "https://store.steampowered.com/news/app/593110"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰 重要新聞",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7",
+            "game-8"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-11"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-9",
+            "game-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 今日無重大更新",
+          "summary": "官方更新頁最新版本仍為 3.3.1，近 24 小時未見新 Patch、Hotfix、PTR、賽季或 Roadmap 公告。",
+          "url": "https://news.blizzard.com/zh-tw/article/24316980/iv",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LOL 2027 第一賽季推出積分對戰衝刺",
+          "summary": "視覺牌位全面重置，完成一場定位賽後所有玩家從鐵牌 IV 開始；配對仍依實力，前期勝場將提供顯著提高的正分以加速回到實力區間。",
+          "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-ranked-rush/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "📰 重要新聞",
+          "title": "免費新作 Firestorm 正式推出",
+          "summary": "這款以 Tiberian Sun 為背景的免費 Windows PC 遊戲結合大規模 FPS、載具戰、據點與基地建造，以及 RTS 式超級武器。",
+          "url": "https://totemarts.pages.dev/updates/firestorm-release/",
+          "meta": {
+            "sourceDomain": "totemarts.pages.dev"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "📰 重要新聞",
+          "title": "Avatar Legends 新角色 Tagah 限時免費領取",
+          "summary": "Tagah 將於 12 月 21 日隨 Patch 5.0 上線；12 月 21 日至 27 日領取角色 DLC 後可永久保留。",
+          "url": "https://steamcommunity.com/app/2424420/allnews/",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-2",
+          "sectionTitle": "📰 重要新聞",
+          "title": "咒術迴戰 RUMBLE 公布熊貓與東堂葵",
+          "summary": "兩名角色將在首發時可用；本作支援最多 8 人線上對戰，預定 2027 年登上 Switch 2、PS5、Xbox Series X|S 與 Steam。",
+          "url": "https://shueisha-games.com/news/20261219_jujutsukaisen-rumble-survivaton/",
+          "meta": {
+            "sourceDomain": "shueisha-games.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-2",
+          "sectionTitle": "📰 重要新聞",
+          "title": "RuneScape Dragonwilds 預告 1.1.1",
+          "summary": "1 月更新將以 QoL、少量支線、數百項修正及 Switch 2 等平台效能改善為主；官方測試數字仍待正式版驗證。",
+          "url": "https://dragonwilds.runescape.com/news/january-preview",
+          "meta": {
+            "sourceDomain": "dragonwilds.runescape.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-2",
+          "sectionTitle": "📰 重要新聞",
+          "title": "Xbox 公布 12 月 21 日至 25 日新作",
+          "summary": "已確認項目包括 Cast n Chill、SOMBRAS: negative frames、Gold Mining Simulator Definitive Edition 與 Sokobear Goo，日期仍可能調整。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "section-2",
+          "sectionTitle": "📰 重要新聞",
+          "title": "Modern Warfare 4 Season 1.5 限時試玩",
+          "summary": "試玩開放至台北時間 12 月 22 日 02:00，包含戰役前兩個任務及指定多人內容，並非完整遊戲永久免費。",
+          "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Tagah 免費領取期為 12 月 21 日至 27 日",
+          "summary": "在期限內領取 Avatar Legends 角色 DLC 後可永久保留，內容包含角色、替換配色與新 HUD。",
+          "url": "https://steamcommunity.com/app/2424420/allnews/",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "本週 Xbox 新作陸續上市",
+          "summary": "12 月 21 日與 22 日已有多款 Xbox 新作排定推出；平台方提醒發售日期仍可能調整。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "Firestorm",
+          "summary": "適合：喜歡《C&C》、大規模團隊 FPS、載具戰與基地攻防的 PC 玩家；遊戲完全免費，不在 Steam，需由 Totem Arts 官網下載。 主要缺點：以多人社群為核心，長期體驗高度依賴活躍玩家數；開發團隊也明言首發仍可能有錯誤，後續會持續 Hotfix、地圖與美術更新。",
+          "url": "https://totemarts.pages.dev/updates/firestorm-release/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "totemarts.pages.dev"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-21 07:48（Asia/Taipei）",
+      "highlights": [
+        "Gemini 隱私漏洞：未登入客戶端曾可接收跨帳號聊天標題事件；Google 已修復，研究者後續重測未再收到事件。",
+        "TypeScript 7.1 Content Mappers：編譯器首度以正式外部程序協議支援非 TS 檔案的型別與編輯器映射，可能影響前端與多語言工具鏈。"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 Gemini 漏洞曾讓未登入者接收其他人的聊天標題",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 284,
+          "comments": 86,
+          "summary": "I got a live feed of everyone's Gemini chat titles｜資安｜研究者發現 Gemini 的即時通知服務曾把跨帳號聊天標題與穩定化名識別碼送給未登入客戶端；不含完整提示或回覆。Google 於 11/19 標記修復，研究者 11/28 重測未再收到對話事件。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "paul.koeck.dev"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 Mistral 5 架構筆記：混合注意力、稀疏注意力與 MoE",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 290,
+          "comments": 39,
+          "summary": "Mistral 5 Architecture Notes｜AI／LLM／Agent｜文章拆解 Mistral 5 Flash（422B、每 token 約 24B 啟用）與 Nano（95B、約 7B 啟用）。架構混用 softmax／線性注意力、稀疏選位、Gated DeltaProduct 與 Shortcut Latent MoE，重點是壓低長上下文與推理成本。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "sebastianraschka.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 Ask HN：你對 2027 年有哪些預測？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 317,
+          "comments": 756,
+          "summary": "Ask HN: What are your predictions for 2027?｜網路及其他｜社群徵集 2027 年預測；僅標題／HN 資訊，未核實外部原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50977627",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 澳洲發明 Load Choker：讓綁帶固定更快、更安全",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 96,
+          "comments": 29,
+          "summary": "The Load Choker: An Australian Invention That Makes Tie-Down Faster and Safer｜硬體｜介紹一款改善貨物綁帶操作的機械設計；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.core77.com/posts/145995/The-Load-Choker-An-Australian-Invention-That-Makes-Tie-Down-Faster-and-Safer",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "core77.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 Iskierka：為合成資料生成設計的程式語言",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 37,
+          "comments": 3,
+          "summary": "Iskierka – programming language for synthetic data generation｜軟體開發｜GitHub 專案主打以專用語言生成合成資料；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/wojfil/iskierka",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 一個存在 17 年的 macOS 檔案壓縮 Bug",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 120,
+          "comments": 15,
+          "summary": "A 17 year old macOS bug｜軟體開發｜原文無法讀取；HN 討論指出問題涉及清除 UF_COMPRESSED 旗標時未同步解壓，可能落在 install(1) 或 HFS／APFS 壓縮狀態處理。部分行為可能源自舊有除錯需求，責任邊界仍有爭議。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.yossarian.net"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 Show HN：為深度探索主題設計的網頁瀏覽器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 394,
+          "comments": 174,
+          "summary": "Show HN: A web browser for going down rabbit holes｜軟體開發｜作者展示一款鼓勵沿線索深入探索的瀏覽器；僅標題／HN 資訊，未核實外部原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50975131",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 Luxir：整合全文、向量、分面搜尋與分析的開源引擎",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 93,
+          "comments": 16,
+          "summary": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine｜軟體開發｜開源搜尋引擎主打全文、向量、分面搜尋與分析；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://luxir.org/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "luxir.org"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 3FS：面向 AI 訓練與推理的高效能分散式檔案系統",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 230,
+          "comments": 47,
+          "summary": "3FS: High Performance Distributed Filesystem｜軟體開發｜DeepSeek 開源的 3FS 以 SSD 與 RDMA 提供共享儲存層，面向 AI 訓練與推理；vnext 分支加入糾刪碼與專用 KV Cache 客戶端。這反映 AI 基礎設施正把 KV Cache 與儲存路徑視為一級效能問題。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/deepseek-ai/3fs",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 當人類消失後，模型會做什麼？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 67,
+          "comments": 37,
+          "summary": "What models do when humanity disappears｜AI／LLM／Agent｜一項觀察模型在無人類情境下行為的實驗；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://octopus-os.si/experiments/silent-earth/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "octopus-os.si"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 宇宙射線會如何損傷太空相機",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 19,
+          "comments": 8,
+          "summary": "What Cosmic Ray Damage Does to Cameras in Space｜科學｜文章談宇宙射線對太空相機感測器的影響；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://petapixel.com/2026/12/15/this-is-what-cosmic-ray-damage-does-to-cameras-in-space/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "petapixel.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 TypeScript 新 Content Mapper API 帶來編譯器級外部格式外掛",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 526,
+          "comments": 136,
+          "summary": "TypeScript's new Content Mapper API is a big deal｜軟體開發｜TypeScript 7.1 的 Content Mappers 讓 tsc 與外部程序透過 JSON-RPC 交換虛擬 TypeScript 模組，可直接為 SQL、TOML、Vue 等檔案提供型別、診斷與跳轉映射。它只處理型別檢查，執行期仍需 bundler 或 loader，且外部程式碼執行有額外信任閘門。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://colinhacks.com/essays/typescript-content-mappers",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "colinhacks.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 Lode Runner 2099 新增線上對戰與合作模式",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 52,
+          "comments": 17,
+          "summary": "Lode Runner 2099 (now with online vs/coop play)｜遊戲｜Lode Runner 2099 宣布線上對戰與合作玩法；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://loderunner2099.techpique.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "loderunner2099.techpique.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 用封鎖清單阻擋 Anthropic 網路流量",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 1343,
+          "comments": 571,
+          "summary": "Block Anthropic traffic from your websites｜AI／LLM／Agent｜GitHub 專案提供阻擋已知 Anthropic 來源網路的規則；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/LEXUGE/robotic",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 Rome: Rise and Fall：新的 C64 策略遊戲",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 177,
+          "comments": 61,
+          "summary": "Rome: Rise and Fall – A new C64 strategy game｜遊戲｜一款為 Commodore 64 推出的新策略遊戲；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://windigoproductions.itch.io/rome-rise-and-fall",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "windigoproductions.itch.io"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 我們仍然需要記憶",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 291,
+          "comments": 109,
+          "summary": "We Still Need to Memorise｜網路及其他｜文章主張即使有 ChatGPT，人仍需要記憶；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.dcaulfield.com/memorisation-chatgpt",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "dcaulfield.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 40C3 大會議程行事曆",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 208,
+          "comments": 38,
+          "summary": "40C3 – Schedule Calendar｜資安｜Chaos Communication Congress 40C3 的議程日曆；僅標題／HN 資訊，未核實各場內容。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://fahrplan.events.ccc.de/congress/2026/fahrplan/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fahrplan.events.ccc.de"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 自由能原理能否成為統一的大腦理論？（2010）",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 77,
+          "comments": 47,
+          "summary": "The free-energy principle: a unified brain theory? (2010) [pdf]｜科學｜2010 年關於自由能原理與統一大腦理論的論文；僅標題／HN 資訊，未核實全文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.uab.edu/medicine/cinl/images/KFriston_FreeEnergy_BrainTheory.pdf",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "uab.edu"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 Show HN：整合 LiDAR 與 SLAM 的微型機器人相機",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 196,
+          "comments": 60,
+          "summary": "Show HN: Tiny Camera with Lidar and SLAM for drones and robots｜硬體｜小型相機模組整合 RGB、ToF／LiDAR、深度與視覺慣性里程計；僅標題／HN 資訊，未核實原文規格。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mightycamera.com/pro",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mightycamera.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 用 9 個電磁閥與精密時序翻轉 450 個像素",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 115,
+          "comments": 14,
+          "summary": "Flipping 450 pixels with 9 solenoids and precision timing [video]｜硬體｜影片展示以 9 個電磁閥和時序控制翻轉 450 個實體像素；僅標題／HN 資訊，未核實影片內容。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.youtube.com/watch?v=t78lDbjub_c",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "youtube.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 Show HN：咖啡杯蓋飲口應該朝哪裡？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 7,
+          "comments": 1,
+          "summary": "Show HN: Which way should your coffee lid hole point?｜網路及其他｜互動頁面探討咖啡杯蓋飲口方向；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "suvakov.github.io"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 Tell HN：Opus 5.5 拒絕處理「與生物學相鄰」的程式碼",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 1810,
+          "comments": 541,
+          "summary": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code｜AI／LLM／Agent｜使用者回報模型拒絕處理部分生物學相關程式碼；屬單一使用者陳述，僅 HN 資訊，未獨立核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50968353",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#23 LEO I 與 UNIVAC I：第一台商用電腦之爭",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 15,
+          "comments": 1,
+          "summary": "Leo I and Univac I: The Race to Build the First Business Computer｜科技產業｜回顧 LEO I 與 UNIVAC I 競逐早期商用電腦地位；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ieeexplore.ieee.org/document/11835877",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ieeexplore.ieee.org"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#24 不必要地多種 Alpha 混合模式",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 13,
+          "comments": 0,
+          "summary": "An Unneccessary Number of Alphas｜軟體開發｜文章討論多種 Alpha／透明度表示或混合方式；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://thejpster.org.uk/blog/blog-2026-12-16/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "thejpster.org.uk"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#25 研究：吃藍莓增加與認知相關腦區的血流",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 187,
+          "comments": 67,
+          "summary": "Eating blueberries increases blood flow to brain regions linked to cognition｜科學｜大學新聞稿稱藍莓攝取與認知相關腦區血流增加有關；僅標題／HN 資訊，未核實研究設計與全文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.kumc.edu/about/news/news-archive/blueberries-brain-health.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "kumc.edu"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#26 重建版 Simula 1986 標準現已公開",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 159,
+          "comments": 19,
+          "summary": "The reconstructed Simula 1986 standard is now available｜軟體開發｜HN 貼文宣布重建版 Simula 1986 標準可取得；僅 HN 資訊，未核實外部文件。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50929628",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#27 Valk 語言 0.11 發布",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 26,
+          "comments": 11,
+          "summary": "Valk Lang 0.11 Release｜軟體開發｜Valk 0.11 主打語法整理、平行建置與完整日常工具鏈；僅標題／HN 資訊，未核實原文細節。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://valk-lang.dev/blog/valk-0-11",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "valk-lang.dev"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#28 Cloudflare 據稱封鎖試圖避免指紋辨識的使用者",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 634,
+          "comments": 320,
+          "summary": "Cloudflare blocks users who try to avoid being fingerprinted｜網路及其他｜貼文以圖片聲稱 Cloudflare 封鎖避免指紋辨識的使用者；僅標題／HN 資訊，未核實情境與政策。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lemmy.ml"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "#29 大鐘乳石管風琴",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 99,
+          "comments": 23,
+          "summary": "Great Stalacpipe Organ｜科學｜介紹以洞穴鐘乳石作為音源的 Great Stalacpipe Organ；僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://en.wikipedia.org/wiki/Great_Stalacpipe_Organ",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "en.wikipedia.org"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "#30 下一版 Bluetooth 將支援視訊串流",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 85,
+          "comments": 68,
+          "summary": "The next version of Bluetooth will stream video｜硬體｜報導稱下一版 Bluetooth 將支援視訊串流；僅標題／HN 資訊，未核實原文與正式規格。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.makeuseof.com/the-next-version-of-bluetooth-will-stream-video/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "makeuseof.com"
+          }
+        }
+      ]
+    }
+  }
+}

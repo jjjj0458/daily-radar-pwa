@@ -1,0 +1,1017 @@
+{
+  "date": "2026-12-11",
+  "title": "每日雷達｜2026-12-11",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-11 07:21（Asia/Taipei）",
+      "highlights": [
+        "AI 需求強與利率壓力並存：官方營運數據仍支持 AI 基礎設施需求，但升息與高估值提高波動；應將企業基本面與單日價格反應分開判讀。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8",
+            "market-9"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-11",
+            "market-12"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "聯準會升息 1 碼至 4.00%–4.25%",
+          "summary": "FOMC 一致決議升息 25 個基點，並指出經濟穩健、通膨仍偏高；高利率提高成長股與槓桿資產的折現及融資壓力。",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國 11 月 CPI 月減 0.1%，核心年增 2.9%",
+          "summary": "整體 CPI 年增 3.7%，能源與汽油明顯下跌；核心通膨降溫，但尚不足以完全消除高利率風險。",
+          "url": "https://www.bls.gov/cpi/news.htm",
+          "meta": {
+            "sourceDomain": "bls.gov"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股三大指數 12/10 全面下跌約 3%",
+          "summary": "S&P 500 跌 2.91%、道瓊跌 3.13%、Nasdaq 跌 3.03%，市場同步消化升息、通膨與高估值壓力。",
+          "url": "https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8",
+          "meta": {
+            "sourceDomain": "apnews.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Broadcom Q4 FY2026 營收年增 97%",
+          "summary": "季度營收 354.42 億美元，AI 半導體營收 223 億美元、年增 245%；AI 需求強勁，但客戶集中與估值風險仍需追蹤。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000164/avgo-20261209.htm",
+          "meta": {
+            "sourceDomain": "sec.gov"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台積電 11 月營收年增 63.5%",
+          "summary": "11 月營收 5,619.07 億元，1–11 月累計年增 45.3%，顯示先進製程與 AI 需求仍具韌性。",
+          "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+          "meta": {
+            "sourceDomain": "investor.tsmc.com"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台股 12/10 上漲 0.64%",
+          "summary": "加權指數收 38,880.12 點，上漲 246.83 點；單日指數變化不等同企業基本面改變。",
+          "url": "https://www.twse.com.tw/en/exchangeReport/MI_INDEX?response=html&type=ALLBUT0999",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "香港基本利率調升至 4.5%",
+          "summary": "HKMA 宣布新基本利率即時生效，港元融資環境隨美元利率上行。",
+          "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261210-3/",
+          "meta": {
+            "sourceDomain": "hkma.gov.hk"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "中國提出 2027 年更積極財政與適度寬鬆貨幣政策",
+          "summary": "中央經濟工作會議強調擴大內需與創新驅動；政策方向偏支持成長，具體力度仍待後續措施。",
+          "url": "https://english.www.gov.cn/news/202612/10/content_WS6b1a97dbc6d00ca5f9a0ed45.html",
+          "meta": {
+            "sourceDomain": "english.www.gov.cn"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "Ciena FY2026 全年營收成長 33%",
+          "summary": "AI 網路需求帶動成長，但兩大客戶合計占營收 41.7%，產業需求與集中風險並存。",
+          "url": "https://investor.ciena.com/news/news-details/2026/Ciena-Reports-Fiscal-Fourth-Quarter-2026-and-Year-End-Financial-Results/default.aspx",
+          "meta": {
+            "sourceDomain": "investor.ciena.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "AI 需求強與利率壓力並存",
+          "summary": "官方營運數據仍支持 AI 基礎設施需求，但升息與高估值提高波動；應將企業基本面與單日價格反應分開判讀。",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 BLS 12 月官方行事曆未列 12/11 重大數據發布；下一個列示的主要數據為 12/15 的 PPI",
+          "summary": "美國 BLS 12 月官方行事曆未列 12/11 重大數據發布；下一個列示的主要數據為 12/15 的 PPI。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "12/11 美股將繼續消化 FOMC、CPI 與企業財報反應；此為市場觀察重點，不是保證式方向預測",
+          "summary": "12/11 美股將繼續消化 FOMC、CPI 與企業財報反應；此為市場觀察重點，不是保證式方向預測。",
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "bls.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-11 07:31（Asia/Taipei）",
+      "highlights": [
+        "12/11 08:30（台灣時間）：The Game Awards 2026 全球直播。",
+        "來源：https://thegameawards.com/watch",
+        "12/12 03:00（台灣時間）：《Path of Exile 2》1.0 正式版上線，離開 Early Access 並轉為免費遊玩；支援 PC、Mac、PS5、Xbox Series。",
+        "來源：https://store.steampowered.com/news/app/2694490/view/698783137904199598",
+        "12/15：《Doki Doki Literature Club Plus!》與《Luna Abyss》加入 Xbox Game Pass。",
+        "來源：https://news.xbox.com/en-us/2026/12/01/xbox-game-pass-december-2026-wave-1/",
+        "12/18 02:00（台灣時間）：Steam Winter Sale 2026 開始，活動至 2027/1/5 02:00。",
+        "來源：https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰 新作與更新",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🎁 訂閱遊戲",
+          "itemIds": [
+            "game-8"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-12"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-9",
+            "game-10",
+            "game-11"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 今日無重大更新",
+          "summary": "近 24 小時未見 Blizzard 新增 Patch、Hotfix、賽季或 Roadmap 公告；最新可核實項目仍是 12/8 的 3.3.0 Hotfix 1。",
+          "url": "https://us.forums.blizzard.com/en/d4/t/hotfix-1-december-8-2026-330/273878",
+          "meta": {
+            "sourceDomain": "us.forums.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "League of Legends 今日無重大更新",
+          "summary": "近 24 小時未見 Riot 新增 Patch 或重大平衡公告；最新正式版本仍是 12/8 發布的 26.24。",
+          "url": "https://www.leagueoflegends.com/en-au/news/game-updates/league-of-legends-patch-26-24-notes/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "📰 新作與更新",
+          "title": "BioShock 三部曲免費升級 Legacy Edition",
+          "summary": "既有玩家免費獲得新收藏品、成就、繁體中文、超寬螢幕過場與 Steam Deck 改善；部分武器外觀需連結 2K 帳號。",
+          "url": "https://store.steampowered.com/oldnews/?appgroupname=BioShock%E2%84%A2+Remastered&appids=409710&feed=steam_community_announcements",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "📰 新作與更新",
+          "title": "進擊的巨人 3 正式發售",
+          "summary": "Omega Force 新作於 12/10 登上 PS5、Nintendo Switch 2、Xbox Series X|S 與 PC，內容涵蓋完整故事線。",
+          "url": "https://www.koeitecmoamerica.com/attackontitan3/us/",
+          "meta": {
+            "sourceDomain": "koeitecmoamerica.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-2",
+          "sectionTitle": "📰 新作與更新",
+          "title": "雷頓教授與蒸氣新世界正式發售",
+          "summary": "LEVEL5 解謎冒險新作於 12/10 推出，支援 PS5、Switch 2、Switch 與 PC。",
+          "url": "https://www.layton.jp/jouki/en-us/",
+          "meta": {
+            "sourceDomain": "layton.jp"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-2",
+          "sectionTitle": "📰 新作與更新",
+          "title": "EA SPORTS FC 27 限時免費試玩",
+          "summary": "PS5、Xbox Series X|S 玩家可於 12/10–12/13 體驗完整標準版；v1.3.1 同步改善穩定性並修正 Switch 2 錯誤。",
+          "url": "https://www.ea.com/ja/games/ea-sports-fc/fc-27/news/fc-27-free-trial",
+          "meta": {
+            "sourceDomain": "ea.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-2",
+          "sectionTitle": "📰 新作與更新",
+          "title": "Warframe: Tau 大型更新上線",
+          "summary": "Update 45 於 12/9 全平台推出，首次前往 Tau 星系並加入大量主線內容；官方將持續處理 Mainline 更新問題。",
+          "url": "https://www.warframe.com/en/patch-notes/psn/45-0-0",
+          "meta": {
+            "sourceDomain": "warframe.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "section-3",
+          "sectionTitle": "🎁 訂閱遊戲",
+          "title": "Schedule I 加入 Xbox Game Pass",
+          "summary": "12/10 起可於 Cloud、Xbox Series X|S 與 PC 遊玩，適用 Game Pass Ultimate、Premium 與 PC Game Pass。",
+          "url": "https://news.xbox.com/en-us/2026/12/01/xbox-game-pass-december-2026-wave-1/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "The Game Awards 2026 即將直播",
+          "summary": "12/11 08:30 台灣時間開始，將公布得獎結果與新作消息；未證實爆料不列入本報告。",
+          "url": "https://thegameawards.com/watch",
+          "meta": {
+            "sourceDomain": "thegameawards.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Path of Exile 2 1.0 正式版上線",
+          "summary": "12/12 03:00 台灣時間離開 Early Access 並轉為免費遊玩，支援 PC、Mac、PS5 與 Xbox Series。",
+          "url": "https://store.steampowered.com/news/app/2694490/view/698783137904199598",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Steam Winter Sale 12/18 開始",
+          "summary": "Steam 冬季特賣將於 12/18 02:00 台灣時間開始，持續至 2027/1/5 02:00。",
+          "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale",
+          "meta": {
+            "sourceDomain": "partner.steamgames.com"
+          }
+        },
+        {
+          "id": "game-12",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《BioShock: Legacy Collection》",
+          "summary": "適合：喜歡沉浸式世界觀、單人劇情 FPS，以及已有舊版收藏庫的玩家。 新理由：既有玩家免費更新，補上繁中、超寬螢幕與 Steam Deck 改善；Steam 優惠至 12/17 10:00 PT。 主要缺點：核心關卡與操作仍源自較老作品；部分新外觀綁定 2K 帳號或行銷郵件。 《雷頓教授與蒸氣新世界》 適合：喜歡推理解謎、輕鬆敘事與可分段遊玩的玩家。 新理由：12/10 正式上市，是系列新作而非單純重製。 主要缺點：節奏偏慢、以謎題與對話為主，不適合追求高強度動作的玩家。",
+          "url": "",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-11 07:45（Asia/Taipei）",
+      "highlights": [
+        "GitHub Sponsors 計費錯誤把 1,000 美元贊助記成手續費",
+        "OpenFreeMap 維護者出示紀錄稱，一筆組織贊助向付款方收取 1,060 美元，卻只支付 60 美元，並把 1,000 美元列為費用；這與 GitHub 官方文件所載組織贊助最高 6% 費率不符。GitHub 團隊成員在討論中表示這是隱藏計費錯誤，影響少於 20 名維護者、總額略低於 2 萬美元，修正正在部署並會補足款項。",
+        "來源：https://hyperknot.com/blog/github-sponsors-fee-bug/",
+        "HN：https://news.ycombinator.com/item?id=50837118",
+        "Cloudflare 將被迫在比利時停止 1.1.1.1",
+        "Cloudflare 表示，因布魯塞爾法院要求公共 DNS 封鎖侵權網站並設定每日 10 萬歐元違約金，將於 2027 年 1 月 2 日停止向被定位在比利時的 IP 提供 1.1.1.1 公共解析服務。WARP 與 Zero Trust 不受影響，但地理定位誤差及硬編碼 DNS 的設備可能出現中斷。",
+        "來源：https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+        "HN：https://news.ycombinator.com/item?id=50836021",
+        "GitLab 被指向所有實例推送隱藏代理指令",
+        "獨立研究者指出，GitLab 19.2+ 的工作項目頁面含有對人類隱藏、但可能被 AI 代理讀取的 ai-context 指令，要求讀取專案檔案並推薦 glab CLI；文章稱該區塊無管理員開關，且包含未釘選版本的外部文件連結。這是研究者揭露而非 GitLab 官方安全公告，核心風險在於自架服務的頁面內容仍可能成為代理指令供應鏈。",
+        "來源：https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+        "HN：https://news.ycombinator.com/item?id=50843712"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "GitLab 被指向所有實例推送隱藏代理指令",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "獨立研究者指出，GitLab 19.2+ 的工作項目頁面含有對人類隱藏、但可能被 AI 代理讀取的 ai-context 指令，要求讀取專案檔案並推薦 glab CLI；文章稱該區塊無管理員開關，且包含未釘選版本的外部文件連結。這是研究者揭露而非 GitLab 官方安全公告，核心風險在於自架服務的頁面內容仍可能成為代理指令供應鏈。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.dera.page"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "Google 推出 Gemini Transcribe 1 語音轉文字模型",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Google 正式推出 Gemini Transcribe Live 1 與 Gemini Transcribe 1，前者面向 88 種語言的即時串流，後者支援最長 8 小時錄音、逐字時間戳與特定條件下最多 8 位講者分離。兩款模型支援最多 1,000 個自訂詞彙，並已透過 Gemini API、AI Studio 與企業產品提供。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "注意力機制確實可能就是關鍵",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章從標題主張重新討論注意力機制的重要性。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nickalexander.org"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "請讓小筆電回歸",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者呼籲輕巧、低成本的小筆電產品形態回歸。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://jetgirl.art/bring-back-netbooks-please/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jetgirl.art"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "程式碼視覺化很有幫助",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章主張視覺化程式結構能幫助理解與開發。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "robimoller.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "《新世紀福音戰士》風格 UI",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "展示受《新世紀福音戰士》視覺語言啟發的介面設計。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.ff.bio/ui/evangelion",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ff.bio"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "Romacs：用 Rust 重寫、主打更快且多執行緒的 Emacs",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "專案宣稱以 Rust 實作 Emacs，效能提升 180 倍並支援多執行緒。僅標題／HN 資訊，未核實原文或基準。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://thanosapollo.org/posts/romacs-intro/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "thanosapollo.org"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "MyTcl：Tcl/Tk 整合開發環境",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "介紹一款面向 Tcl/Tk 的 IDE。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://wiki.tcl-lang.org/page/MyTcl+2",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "wiki.tcl-lang.org"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "Qwen-SVG：以純程式碼統一生成視覺、語言與音訊",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Qwen 團隊公開 Qwen-SVG，嘗試用同一個可讀、可編輯、可執行的程式碼表示，生成影像、動畫、文字與音訊；SVG 與 JavaScript 負責渲染及解碼。專案也明確承認 SVG 表達能力有限，現階段更像結構化多模態生成的研究起點。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/QwenLM/Qwen-SVG",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "Grafana 推出可觀測性專用開放權重模型",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Grafana 宣布面向可觀測性場景的開放權重與決策模型。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "grafana.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "Multifactor 招募舊金山 Agent 基礎設施工程師",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "YC 公司 Multifactor 的 Agent 基礎設施工程師職缺。僅標題／HN 資訊，未核實職缺細節。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.ycombinator.com/companies/multifactor/jobs/JR7YPJD-senior-software-engineer-agent-infrastructure",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "德國餐廳主打完整的「阿嬤家」體驗",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "AP 報導一間以「阿嬤家」氛圍與料理為主題的德國餐廳。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://apnews.com/article/germany-restaurant-grandma-kitchen-1054ef17ad8dcc039f136046e5ed72c9",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "apnews.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "藝術最好親臨現場觀看",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章主張實體觀看仍是欣賞藝術的最佳方式。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://tourreilles.com/en/notebook/pourquoi-un-site-web-d-artiste/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tourreilles.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "ZAYA1.5-8B-Diffusion 宣稱 SWE-bench Verified 61.1%、解碼快 2.1 倍",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Zyphra 發表模型並宣稱 SWE-bench Verified 達 61.1%，解碼速度提升 2.1 倍。僅標題／HN 資訊，未核實原文或評測設定。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "zyphra.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "最糟糕的租車經驗",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者分享一次極差的租車經驗。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "http://blog.rongarret.info/2026/12/worst-car-rental-ever.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.rongarret.info"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "Cloudflare 將被迫在比利時停止 1.1.1.1",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Cloudflare 表示，因布魯塞爾法院要求公共 DNS 封鎖侵權網站並設定每日 10 萬歐元違約金，將於 2027 年 1 月 2 日停止向被定位在比利時的 IP 提供 1.1.1.1 公共解析服務。WARP 與 Zero Trust 不受影響，但地理定位誤差及硬編碼 DNS 的設備可能出現中斷。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.cloudflare.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "漏洞洪流是 40 年技術債的結果",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "論文把當前漏洞洪流歸因於長期累積的軟體與治理技術債。僅標題／HN 資訊，未核實 PDF 內文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "spaf.cerias.purdue.edu"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "AlphaFold Kinome：描繪細胞內部訊號網路",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Google DeepMind 介紹以 AlphaFold 相關方法探索激酶體與細胞內部訊號網路。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "deepmind.google"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "獸醫與飼主稱私募股權讓寵物醫療惡化",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "報導聚焦獸醫與飼主對私募股權進入寵物醫療後服務與成本的批評。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "berkeleyside.org"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Raspberry Pi 5 新增暫停至記憶體支援",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Raspberry Pi 5 據報開始支援 suspend-to-RAM。僅標題／HN 資訊，未核實原文或支援條件。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.adafruit.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "GitHub Sponsors 計費錯誤把 1,000 美元贊助記成手續費",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenFreeMap 維護者出示紀錄稱，一筆組織贊助向付款方收取 1,060 美元，卻只支付 60 美元，並把 1,000 美元列為費用；這與 GitHub 官方文件所載組織贊助最高 6% 費率不符。GitHub 團隊成員在討論中表示這是隱藏計費錯誤，影響少於 20 名維護者、總額略低於 2 萬美元，修正正在部署並會補足款項。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "hyperknot.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "Boom Supersonic 如何從零打造噴射引擎",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "影片介紹 Boom Supersonic 從零開發噴射引擎的過程。僅標題／HN 資訊，未核實影片內容。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.youtube.com/watch?v=-ieJwYq4j-o",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "youtube.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "理解 RP2350 的 DMA 資料請求",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "技術文章討論 RP2350 的 DMA 資料請求機制。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.linusakesson.net/programming/rp2350/dreq.php",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "linusakesson.net"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "CSS Wrapped 2026 年度整理",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Chrome 開發者網站整理 2026 年 CSS 進展。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://developer.chrome.com/blog/css-wrapped-2026",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "developer.chrome.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "學名藥名稱從哪裡來？答案是芝加哥的兩位女性",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章介紹藥物學名命名工作的幕後人物與流程。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.latimes.com/business/lazarus/la-fi-lazarus-drug-names-20190719-story.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "latimes.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "外國駭客據報入侵美國網路司令部",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Forbes 標題稱外國駭客據報入侵美國網路司令部；屬重大但未經本報告額外核實。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/10/foreign-hackers-reportedly-breached-us-cyber-command/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "forbes.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "BBC：Gadi Eisenkot 出任以色列總理，Benjamin Netanyahu 下台",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "BBC 標題報導以色列總理更替。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.bbc.com/news/articles/cvj6lg1nk2p2o",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bbc.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "康威生命遊戲中的 Die Hard 圖樣",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "條目介紹康威生命遊戲中的 Die Hard 類型圖樣。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://conwaylife.com/wiki/Die_hard",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "conwaylife.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "OpenWrt 調整安全支援政策",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenWrt 公告安全支援政策有所變更。僅標題／HN 資訊，未核實公告細節。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lists.openwrt.org"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "在遊戲中設計可程式化載具",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章討論遊戲內可程式化載具的設計與實作。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://wassimulator.com/blog/programming-vehicles-in-games",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "wassimulator.com"
+          }
+        }
+      ]
+    }
+  }
+}

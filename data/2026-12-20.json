@@ -1,0 +1,982 @@
+{
+  "date": "2026-12-20",
+  "title": "每日雷達｜2026-12-20",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-20 07:15（Asia/Taipei）",
+      "highlights": [
+        "風險偏好回升，但利率與出口合規壓力仍在：週末訊息顯示科技與AI需求仍有支撐，但政策利率上升與出口合規事件可能繼續放大市場波動。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-5",
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股連三日上漲，半導體反彈轉為分化",
+          "summary": "道瓊上漲1.29%、S&P 500上漲1.34%、Nasdaq上漲1.55%；11大類股全數上漲，但Micron下跌使半導體表現分化。",
+          "url": "https://in.marketscreener.com/news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-ce7850d2da8ff427",
+          "meta": {
+            "sourceDomain": "in.marketscreener.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "日本銀行升息至約1.5%，12月21日生效",
+          "summary": "日本銀行以7比2決議，把無擔保隔夜拆款利率引導目標提高至約1.5%；補充存款利率為1.5%，基本放款利率為1.75%。",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+          "meta": {
+            "sourceDomain": "boj.or.jp"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Micron創紀錄FY2027 Q1，Q2指引續創高",
+          "summary": "Micron公布FY2027 Q1營收636.1億美元、GAAP每股盈餘41.19美元，並預估Q2營收680億美元上下15億美元。",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
+          "meta": {
+            "sourceDomain": "investors.micron.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台灣央行升息0.125個百分點",
+          "summary": "央行把重貼現率由2%調高至2.125%，12月18日生效；決策理由包括通膨壓力擴散與需求面風險。",
+          "url": "https://www.cbc.gov.tw/tw/cp-971-197348-21d56-1.html",
+          "meta": {
+            "sourceDomain": "cbc.gov.tw"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國12月消費者信心回升",
+          "summary": "密大消費者信心指數12月終值56.4，高於11月的51.5；現況與預期分項同步改善。",
+          "url": "https://www.sca.isr.umich.edu/",
+          "meta": {
+            "sourceDomain": "sca.isr.umich.edu"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國Q3經常帳赤字擴大至3614億美元",
+          "summary": "BEA表示赤字季增39.0%，占名目GDP比重由3.2%升至4.4%，主要反映商品赤字擴大。",
+          "url": "https://bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
+          "meta": {
+            "sourceDomain": "bea.gov"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台股12月18日收高，科技與半導體領漲",
+          "summary": "加權指數收38437.38點、上漲0.44%；科技指數上漲0.92%，半導體類指數上漲0.98%。",
+          "url": "https://www.twse.com.tw/en/exchangeReport/MI_INDEX?response=html&type=ALLBUT0999",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股12月18日上漲，科技漲幅較溫和",
+          "summary": "恒生指數收22006.64點、上漲0.61%；HKEX Tech 100上漲0.46%。",
+          "url": "https://www.hkex.com.hk/?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "風險偏好回升，但利率與出口合規壓力仍在",
+          "summary": "週末訊息顯示科技與AI需求仍有支撐，但政策利率上升與出口合規事件可能繼續放大市場波動。",
+          "url": "https://in.marketscreener.com/news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-ce7850d2da8ff427",
+          "meta": {
+            "sourceDomain": "in.marketscreener.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "無擔保隔夜拆款利率引導目標約 1.5%、補充存款利率 1.5%、基本放款利率 1.75%",
+          "summary": "無擔保隔夜拆款利率引導目標約 1.5%、補充存款利率 1.5%、基本放款利率 1.75%。",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+          "meta": {
+            "time": "12/21 日本銀行新利率正式生效",
+            "sourceDomain": "boj.or.jp"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "截至資料更新時間，未查得未來 24 小時內其他同等重要、具明確官方時點的美國主要總經發布",
+          "summary": "截至資料更新時間，未查得未來 24 小時內其他同等重要、具明確官方時點的美國主要總經發布。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-20 07:31（Asia/Taipei）",
+      "highlights": [
+        "12/20：Xbox Free Play Days 的 NBA 2K27、Palworld、ARK: Survival Ascended 等週末免費期結束。",
+        "12/21 10:00 PT：Call of Duty: Modern Warfare 4 Season 1.5 免費試玩結束。",
+        "來源：https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/?f=1",
+        "12/21：Cast n Chill、SOMBRAS: negative frames 登陸 Xbox。",
+        "12/22：Gold Mining Simulator – Definitive Edition、Sokobear Goo 登陸 Xbox。",
+        "12/23：Infernal Reaper、Merge Match March、Warhounds 登陸 Xbox。",
+        "12/24：Die in the Dungeon、Just a Stupid Room 登陸 Xbox。",
+        "來源：https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰影視與產業",
+          "itemIds": [
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🎁訂閱與免費內容",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5"
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "🎮試玩版",
+          "itemIds": [
+            "game-6"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-7",
+            "game-8",
+            "game-9",
+            "game-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LOL 2027 Season 1 推出 Ranked Rush",
+          "summary": "所有玩家完成一場定位賽後，可見牌位從 Iron IV 起步，但配對仍依技能值；前期勝場將獲得大幅提高的 LP。三個任務合計最多可取得3枚Timeless Token，任務進度要求榮譽等級至少3。",
+          "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-ranked-rush/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "section-2",
+          "sectionTitle": "📰影視與產業",
+          "title": "Halo首部電影、Warcraft電視影集正式開發",
+          "summary": "Xbox與Skydance擴大合作，Halo將改編系列首部院線電影；Warcraft電視影集由Jonathan Nolan、Lisa Joy與Athena Wickham擔任執行製作。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-3",
+          "sectionTitle": "🎁訂閱與免費內容",
+          "title": "六組Bethesda DLC加入Xbox Game Pass",
+          "summary": "內容涵蓋Starfield: Shattered Space、DOOM Eternal: The Ancient Gods、Wolfenstein II: The Freedom Chronicles與Prey: Mooncrash等；適用層級依內容不同。",
+          "url": "https://news.xbox.com/en-us/2026/12/17/bethesda-dlc-xbox-game-pass/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-3",
+          "sectionTitle": "🎁訂閱與免費內容",
+          "title": "Xbox Free Play Days開放多款遊戲",
+          "summary": "NBA 2K27、Palworld與ARK: Survival Ascended等開放至12月20日；Call of Duty: Modern Warfare 4 Season 1.5免費試玩至12月21日10:00 PT。",
+          "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/?f=1",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-3",
+          "sectionTitle": "🎁訂閱與免費內容",
+          "title": "Pokémon Pokopia發送三組新手建造道具",
+          "summary": "活動持續至2027年1月12日03:59 PT，可透過遊戲內Mystery Gifts領取，不需序號或付費Nintendo Switch Online。",
+          "url": "https://www.nintendo.com/us/whatsnew/get-beginners-town-building-item-sets-in-pokemon-pokopia/",
+          "meta": {
+            "sourceDomain": "nintendo.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-4",
+          "sectionTitle": "🎮試玩版",
+          "title": "Fate/Extra Record PS5試玩版上線",
+          "summary": "試玩版可體驗完整第一週故事並自選主角與三名Servant；存檔可繼承至1月28日發售的正式版。",
+          "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Xbox週末免費試玩陸續結束",
+          "summary": "多款Free Play Days遊戲於12月20日結束；Call of Duty: Modern Warfare 4 Season 1.5免費試玩於12月21日10:00 PT結束。",
+          "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/?f=1",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12月21日Xbox新作",
+          "summary": "Cast n Chill與SOMBRAS: negative frames確認於12月21日推出。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12月22日至23日Xbox新作",
+          "summary": "12月22日推出Gold Mining Simulator – Definitive Edition與Sokobear Goo；12月23日推出Infernal Reaper、Merge Match March與Warhounds。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12月24日Xbox新作",
+          "summary": "Die in the Dungeon與Just a Stupid Room確認於12月24日推出。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-20 07:42（Asia/Taipei）",
+      "highlights": [
+        "Anthropic／Claude 研究限制成為首頁主軸：科學自由爭議與 MITNC-1.0 抗議型授權同時衝上高排名。",
+        "1Password 假面試入侵事件凸顯社交工程、遠端端點與發布標籤審核的連鎖風險。",
+        "Wix 網域轉移爭議與 Flock 監控系統濫用指控，分別觸及數位資產保管與內部人監控治理。"
+      ],
+      "sections": [
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-15",
+            "hn-27"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "Claude API 成本效益遭質疑",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者以基準測試成本分析主張，多數 Claude API 模型在固定能力下的每任務成本不具優勢。僅標題／HN 資訊與首頁摘要，未核實全文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lukasschwab.me"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "使用者稱 Opus 5.5 拒絕處理生物研究相鄰程式碼",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "一則 Tell HN 指稱 Opus 5.5 對生物研究相鄰工作觸發安全限制；屬使用者回報，並非已獨立驗證的普遍行為。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50968353",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "盲人開發者如何閱讀與理解程式碼",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章從盲人開發者角度討論程式碼的線性閱讀、輔助科技與結構理解。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://quin.fyi/posts/what-code-looks-like.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "quin.fyi"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "90 歲發明家以 X 光片與手術刀創作畫作",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "報導介紹 Mateo Flórez 以 X 光片和手術刀創作的技法與作品。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://en.ara.cat/sunday/mateo-florez-the-ninety-year-old-inventor-who-has-gone-viral-with-an-x-ray-and-scalpel_130_5935510.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "en.ara.cat"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "城市 Wiki 或能讓地方網路社群重新有趣",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者提議以地方城市 Wiki 重建更具社群感與在地知識的網路空間。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://weirdgloop.org/blog/i-think-city-wikis-could-make-the-internet-kinda-fun-again",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "weirdgloop.org"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "女子逾 30 年在冬季出現類冬眠狀態",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "報導描述一名女子長期在冬季出現類冬眠狀態的罕見醫療案例。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "theguardian.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "從 AI 高峰會現場觀察產業敘事",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者以評論文章記錄 AI 高峰會的產業氛圍與政策敘事。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "idlewords.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "FLAME：經修改的 LAME MP3 編碼器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "開源專案釋出對 LAME MP3 編碼器的修改版本，用於 Forecast 的音訊處理需求。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/marcoarment/flame",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "以 Diné 編織呈現電腦晶片結構",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章介紹以 Diné 編織工藝呈現晶片圖樣的作品及其技術文化交會。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "righto.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "Anthropic 安全限制引發科學自由爭議",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "原始 X 貼文無法直接讀取；HN 討論顯示，爭議核心是 Claude 對生物、逆向工程與其他雙重用途研究的安全限制，是否造成過度拒答與研究門檻。討論同時呈現風險防範與科學開放兩方立場，未能獨立驗證貼文的全部主張。",
+          "deepSummary": "原始 X 貼文無法直接讀取；HN 討論顯示，爭議核心是 Claude 對生物、逆向工程與其他雙重用途研究的安全限制，是否造成過度拒答與研究門檻。討論同時呈現風險防範與科學開放兩方立場，未能獨立驗證貼文的全部主張。",
+          "whyItMatters": "它直接牽動前沿模型的可用性、研究治理與供應商集中風險。",
+          "url": "https://twitter.com/mark_k/status/2134189805395120497",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "MITNC-1.0：對 Anthropic 排除授權的抗議型軟體許可",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "專案提出 MIT 風格條款，但明確排除 Anthropic 及其關聯用途，並保留文字與資料探勘權利。README 表示此舉回應 Anthropic 擴大 AI 研究安全限制；這是專案方立場，法律效力尚未在此核實。",
+          "deepSummary": "專案提出 MIT 風格條款，但明確排除 Anthropic 及其關聯用途，並保留文字與資料探勘權利。README 表示此舉回應 Anthropic 擴大 AI 研究安全限制；這是專案方立場，法律效力尚未在此核實。",
+          "whyItMatters": "若類似許可擴散，開源合規與模型訓練資料治理將更碎片化。",
+          "url": "https://github.com/the-shop/mitnc",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "假面試引發入侵後，1Password 將停止企業 Linux 裝置",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "The Register 摘要稱，假求職面試導致入侵後，1Password 將停止使用企業 Linux 裝置，事件暴露端點安全與軟體發布控制缺口。HN 討論特別指出，遠端連線應以技術手段封鎖，且部署標籤也需要與程式碼合併同等的審核。",
+          "deepSummary": "The Register 摘要稱，假求職面試導致入侵後，1Password 將停止使用企業 Linux 裝置，事件暴露端點安全與軟體發布控制缺口。HN 討論特別指出，遠端連線應以技術手段封鎖，且部署標籤也需要與程式碼合併同等的審核。",
+          "whyItMatters": "這是社交工程、端點管控與供應鏈發布流程交疊的實例。",
+          "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "theregister.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "互動式 ADHD 體驗模擬器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "互動專題嘗試模擬 ADHD 患者可能面對的注意力與感官干擾。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/how-adhd-feels/index.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "straitstimes.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "Precision Clock XL 精密時鐘專案",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "個人硬體專案展示大型精密時鐘的設計與製作。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mitxela.com/projects/precision_clock_xl",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mitxela.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "使用者指控 Wix 退款網域轉移後鎖帳並主張所有權",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "發文者稱把多年持有的 .com 網域轉入 Wix 後，交易被退款、帳號遭鎖，提交身分資料後仍無法取得 EPP 授權碼，並稱 Wix 主張網域歸其所有。此為單一使用者敘述，Wix 回應與最終權屬尚未獨立核實。",
+          "deepSummary": "發文者稱把多年持有的 .com 網域轉入 Wix 後，交易被退款、帳號遭鎖，提交身分資料後仍無法取得 EPP 授權碼，並稱 Wix 主張網域歸其所有。此為單一使用者敘述，Wix 回應與最終權屬尚未獨立核實。",
+          "whyItMatters": "它提醒企業把網域註冊商、付款風控與身分驗證集中在同一平台時的營運風險。",
+          "url": "https://news.ycombinator.com/item?id=50962809",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "研究稱 Signal Desktop 刪除聊天後仍保留聯絡資訊",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "研究文章主張 Signal Desktop 在刪除聊天後仍可能保留部分聯絡資訊。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://resident.ngo/lab/writeups/signals-of-contact-what-signal-desktop-keeps-after-you-delete-a-chat/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "resident.ngo"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "使用者指控 LinkedIn 以誤導方式推銷 Premium",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Tell HN 發文者指控 LinkedIn 的 Premium 推銷流程具誤導性；屬單一使用者經驗，未獨立核實。僅標題／HN 資訊。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50968901",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "漏水抽象定律：抽象層終究會洩漏細節",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "經典文章主張，重要抽象層往往無法完全隱藏底層複雜度。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "joelonsoftware.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "數位水彩明信片作品集",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "網站展示數位水彩風格的明信片作品。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://postcards.olup.me/windward-point",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "postcards.olup.me"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Tektronix TDS3000(B) 旋轉編碼器維修",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "技術文章記錄 Tektronix TDS3000(B) 示波器旋轉編碼器的維修過程。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://tomverbeure.github.io/2026/11/28/TDS3000-Rotary-Encoder-Repair.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tomverbeure.github.io"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "Manifold 開源 Chicane 以延緩 AI 驅動攻擊",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Manifold 宣布開源 Chicane，利用網頁誘餌與延遲機制降低自動化 AI 攻擊效率。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "manifold.security"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "SSHush：具政策感知能力的 SSH Agent",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "SSHush 主打在 SSH 金鑰使用流程加入政策控制。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://sshu.sh/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "sshu.sh"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "HTC：一個 Haskell 型別檢查器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者介紹名為 HTC 的 Haskell 型別檢查器及其設計。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://artingh.com/posts/introducing-htc/index.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "artingh.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "Low Tech Webring 低技術網站目錄",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "網站整理偏低技術、輕量與個人化的 Webring 目錄。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://emreed.net/LowTech_Directory",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "emreed.net"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "Lisperati 1000 DIY 掌上型電腦",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "開源專案提供 Lisperati 1000 掌上型電腦的 DIY 製作說明。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/drcode/lisperati-1000-diy",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "Wii 漏洞研究：Contentbomb",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "技術文章分析名為 Contentbomb 的 Wii 漏洞利用方法。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://layle.me/posts/contentbomb/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "layle.me"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "檢方稱南加州警員用 Flock 攝影機追蹤前妻兩年",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "洛杉磯時報標題與 HN 討論顯示，檢方指控一名南加州警員以 Flock 車牌攝影系統長期追蹤前妻與女兒；案件仍屬指控。討論聚焦於查詢理由稽核、異常頻率偵測與第二人覆核等濫用防線。",
+          "deepSummary": "洛杉磯時報標題與 HN 討論顯示，檢方指控一名南加州警員以 Flock 車牌攝影系統長期追蹤前妻與女兒；案件仍屬指控。討論聚焦於查詢理由稽核、異常頻率偵測與第二人覆核等濫用防線。",
+          "whyItMatters": "它把監控資料庫的內部人風險與可問責性問題具體化。",
+          "url": "https://www.latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "latimes.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "YouTube 被指將自架影音伺服器視為有害內容",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章回顧 YouTube 對自架影音內容的審核爭議，原文標示為 2025 年文章。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jeffgeerling.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "賓州車牌攝影機疑違反反監控法律",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "報導標題指車牌攝影機部署可能與賓州反監控法律衝突。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mcall.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "影片：LLM 時代中的 Linux",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "影片主題為 Linux 在大型語言模型時代的角色與挑戰。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "youtube.com"
+          }
+        }
+      ]
+    }
+  }
+}

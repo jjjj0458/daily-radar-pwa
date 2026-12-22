@@ -4,6 +4,7 @@
  *
  * 使用方式：
  *   node scripts/parse-digests.mjs [輸入檔路徑]
+ *   node scripts/parse-digests.mjs --input <輸入檔路徑> [--date YYYY-MM-DD] [--data-dir <輸出目錄>]
  *
  * 設計原則：
  * 1. 只從公開 [DISCORD]...[/DISCORD] 區塊與明確白名單的非個人公開段落抽取資料。
@@ -90,7 +91,6 @@ function sanitizeText(value) {
     .filter((line) => {
       if (!line) return false;
       if (HEADER_LINE_REGEX.test(line)) return false;
-      if (line.includes('對持股意義')) return false;
       return true;
     });
   return cleanedLines.join(' ').replace(/\s+/g, ' ').trim();
@@ -182,6 +182,10 @@ function parseDiscordBlock(blockText) {
   }
 
   const content = discordMatch[1];
+  const discordViolations = findPrivacyViolations(content);
+  if (discordViolations.length > 0) {
+    throw new Error(`[DISCORD] 公開區塊偵測到禁止敏感資訊：${discordViolations.join('、')}`);
+  }
   const tokenRegex = /\[(SECTION|ITEM)\]([\s\S]*?)\[\/\1\]/g;
   const sections = [];
   let currentSection = null;
@@ -291,9 +295,10 @@ function parseMarketChannel(blockText) {
     const itemIds = [];
 
     for (const rawItem of sec.items) {
-      // 防禦性過濾：跳過任何命中禁止詞的項目
-      if (findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`).length > 0) {
-        continue;
+      // 嚴格隱私防線：若公開區塊項目仍命中禁止詞即中止
+      const itemViolations = findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`);
+      if (itemViolations.length > 0) {
+        throw new Error(`市場頻道項目偵測到禁止敏感資訊：${itemViolations.join('、')}`);
       }
 
       seq += 1;
@@ -417,8 +422,9 @@ function parseGameChannel(blockText) {
     const itemIds = [];
 
     for (const rawItem of sec.items) {
-      if (findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`).length > 0) {
-        continue;
+      const itemViolations = findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`);
+      if (itemViolations.length > 0) {
+        throw new Error(`遊戲頻道項目偵測到禁止敏感資訊：${itemViolations.join('、')}`);
       }
 
       seq += 1;
@@ -674,8 +680,9 @@ function parseHnChannel(blockText) {
 /**
  * 解析整份 digest 原始文字為公開 JSON 物件
  * @param {string} rawText
+ * @param {{ dateOverride?: string }} [options]
  */
-export function parseDigestText(rawText) {
+export function parseDigestText(rawText, options = {}) {
   const blocks = splitChannelBlocks(rawText);
 
   if (!blocks.market || !blocks.game || !blocks.hn) {
@@ -686,7 +693,7 @@ export function parseDigestText(rawText) {
   const marketMeta = extractPublicMeta(blocks.market);
   const gameMeta = extractPublicMeta(blocks.game);
   const hnMeta = extractPublicMeta(blocks.hn);
-  const date = marketMeta.date || gameMeta.date || hnMeta.date;
+  const date = options.dateOverride || marketMeta.date || gameMeta.date || hnMeta.date;
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error(`無法辨識有效的發布日期（解析結果：「${date}」）。`);
@@ -708,30 +715,43 @@ export function parseDigestText(rawText) {
 }
 
 /**
- * 更新 data/index.json（依日期由新到舊排序）
+ * 更新 data/index.json（保留全部歷史日期、依日期由新到舊排序並去重）
  * @param {string} dataDir
  */
-function updateArchiveIndex(dataDir) {
+export function updateArchiveIndex(dataDir) {
   const files = fs
     .readdirSync(dataDir)
     .filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name))
     .sort((a, b) => b.localeCompare(a));
 
-  const dates = [];
+  const byDate = new Map();
   for (const filename of files) {
     const fullPath = path.join(dataDir, filename);
     const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
-    dates.push({
-      date: parsed.date,
-      title: parsed.title,
+    const fileDate = filename.replace(/\.json$/, '');
+    const entryDate = parsed.date || fileDate;
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entryDate)) {
+      throw new Error(`資料檔 ${filename} 缺少有效的 date 欄位（實際：「${entryDate}」）。`);
+    }
+
+    const entry = {
+      date: entryDate,
+      title: parsed.title || `每日雷達｜${entryDate}`,
       file: `./data/${filename}`,
       counts: {
         market: parsed.channels?.market?.items?.length || 0,
         game: parsed.channels?.game?.items?.length || 0,
         hn: parsed.channels?.hn?.items?.length || 0,
       },
-    });
+    };
+
+    if (!byDate.has(entryDate) || fileDate === entryDate) {
+      byDate.set(entryDate, entry);
+    }
   }
+
+  const dates = [...byDate.values()].sort((a, b) => b.date.localeCompare(a.date));
 
   const indexPayload = {
     latest: dates[0]?.date || null,
@@ -748,8 +768,60 @@ function updateArchiveIndex(dataDir) {
   return indexPayload;
 }
 
+/**
+ * 解析命令列參數
+ * @param {string[]} argv
+ */
+function parseCliArgs(argv) {
+  let inputPath = '';
+  let dateOverride = '';
+  let dataDir = DATA_DIR;
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--input') {
+      inputPath = argv[++i] || '';
+      if (!inputPath) throw new Error('參數 --input 缺少路徑值。');
+    } else if (arg.startsWith('--input=')) {
+      inputPath = arg.slice('--input='.length);
+      if (!inputPath) throw new Error('參數 --input 缺少路徑值。');
+    } else if (arg === '--date') {
+      dateOverride = argv[++i] || '';
+      if (!dateOverride) throw new Error('參數 --date 缺少日期值（YYYY-MM-DD）。');
+    } else if (arg.startsWith('--date=')) {
+      dateOverride = arg.slice('--date='.length);
+      if (!dateOverride) throw new Error('參數 --date 缺少日期值（YYYY-MM-DD）。');
+    } else if (arg === '--data-dir') {
+      const val = argv[++i] || '';
+      if (!val) throw new Error('參數 --data-dir 缺少目錄路徑。');
+      dataDir = path.resolve(val);
+    } else if (arg.startsWith('--data-dir=')) {
+      const val = arg.slice('--data-dir='.length);
+      if (!val) throw new Error('參數 --data-dir 缺少目錄路徑。');
+      dataDir = path.resolve(val);
+    } else if (arg.startsWith('-')) {
+      throw new Error(`不支援的參數：${arg}`);
+    } else if (!inputPath) {
+      inputPath = arg;
+    } else {
+      throw new Error(`多餘的位置參數：${arg}`);
+    }
+  }
+
+  return {
+    inputPath: inputPath ? path.resolve(inputPath) : DEFAULT_INPUT_PATH,
+    dateOverride,
+    dataDir,
+  };
+}
+
 function main() {
-  const inputPath = process.argv[2] ? path.resolve(process.argv[2]) : DEFAULT_INPUT_PATH;
+  const { inputPath, dateOverride, dataDir } = parseCliArgs(process.argv.slice(2));
+
+  if (dateOverride && !/^\d{4}-\d{2}-\d{2}$/.test(dateOverride)) {
+    console.error(`❌ 無效的 --date 格式（需為 YYYY-MM-DD）：${dateOverride}`);
+    process.exit(1);
+  }
 
   if (!fs.existsSync(inputPath)) {
     console.error(`❌ 找不到輸入檔案：${inputPath}`);
@@ -757,7 +829,7 @@ function main() {
   }
 
   const rawText = fs.readFileSync(inputPath, 'utf8');
-  const digest = parseDigestText(rawText);
+  const digest = parseDigestText(rawText, { dateOverride: dateOverride || undefined });
   const serialized = `${JSON.stringify(digest, null, 2)}\n`;
 
   // 寫檔前強制執行嚴格隱私驗證
@@ -767,17 +839,23 @@ function main() {
     process.exit(1);
   }
 
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const outPath = path.join(DATA_DIR, `${digest.date}.json`);
+  fs.mkdirSync(dataDir, { recursive: true });
+  const outPath = path.join(dataDir, `${digest.date}.json`);
   fs.writeFileSync(outPath, serialized, 'utf8');
-  const indexData = updateArchiveIndex(DATA_DIR);
+  const indexData = updateArchiveIndex(dataDir);
 
-  console.log(`✅ 成功產生公開日報：${path.relative(REPO_ROOT, outPath)}`);
+  const displayOutPath = outPath.startsWith(REPO_ROOT) ? path.relative(REPO_ROOT, outPath) : outPath;
+  const indexOutPath = path.join(dataDir, 'index.json');
+  const displayIndexPath = indexOutPath.startsWith(REPO_ROOT)
+    ? path.relative(REPO_ROOT, indexOutPath)
+    : indexOutPath;
+
+  console.log(`✅ 成功產生公開日報：${displayOutPath}`);
   console.log(
     `   📊 條目數：市場 ${digest.channels.market.items.length} 則｜遊戲 ${digest.channels.game.items.length} 則｜HN ${digest.channels.hn.items.length} 則`
   );
   console.log(
-    `✅ 已更新索引：data/index.json（共 ${indexData.dates.length} 天，最新：${indexData.latest}）`
+    `✅ 已更新索引：${displayIndexPath}（共 ${indexData.dates.length} 天，最新：${indexData.latest}）`
   );
   console.log('🔒 隱私淨化檢查通過：0 筆個人或敏感資訊殘留。');
 }

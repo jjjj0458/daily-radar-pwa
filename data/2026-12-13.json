@@ -1,0 +1,888 @@
+{
+  "date": "2026-12-13",
+  "title": "每日雷達｜2026-12-13",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-13 07:20（Asia/Taipei）",
+      "highlights": [
+        "美股週五反彈但週線仍重挫，利率與 AI 估值壓力未退",
+        "AI 融資潮開始壓迫信用市場",
+        "台積電 11 月營收年增 63.5%"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-3",
+            "market-4",
+            "market-5",
+            "market-6"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-7"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股週五反彈但週線仍重挫，利率與 AI 估值壓力未退",
+          "summary": "消息：12 月 11 日道瓊跌 0.31%，標普 500 漲 0.28%，那斯達克漲 1.09%，費半反彈 4.2%；但標普、那指、道瓊週線分別約跌 3.2%、2.5%、3.5%。10 年期美債殖利率降至 4.881%，市場仍高度押注 1 月再升息。推論：短線反彈未扭轉高利率與 AI 估值收縮風險，市場風險偏好仍偏審慎。",
+          "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-11/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "AI 融資潮開始壓迫信用市場",
+          "summary": "消息：Reuters 引述 Deutsche Bank 估計，超大規模科技公司 2026 年約發行 3,200 億美元債券為 AI 投資融資，2027 年可能再募相近規模；新增供給已削弱信用市場承接力。推論：AI 基建融資成本與回報門檻正上升，屬需持續追蹤的產業風險。",
+          "url": "https://www.reuters.com/legal/transactional/ai-debt-binge-is-starting-rattle-credit-markets-2026-12-11/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台積電 11 月營收年增 63.5%",
+          "summary": "台積電公布 11 月營收 5,619.07 億元，月減 4.3%、年增 63.5%；前 11 月累計營收 5.048 兆元、年增 45.3%。資料支持先進製程與 AI 需求仍強，但未抵銷市場對估值與資本支出的短期疑慮。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm",
+          "meta": {
+            "sourceDomain": "sec.gov"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "香港與中國股市受 AI 疑慮拖累",
+          "summary": "12 月 11 日恒生指數跌 0.9%至 22,227 點；上海綜指跌 1.02%，深圳成指跌 1.91%，中國 AI 指數與半導體指數分別跌 2.4%與 4%。港股科技指數則小幅上漲約 0.3%，顯示市場內部分化。",
+          "url": "https://news.rthk.hk/rthk/en/component/k2/1881179-20261211.htm",
+          "meta": {
+            "sourceDomain": "news.rthk.hk"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "中國 11 月 CPI 年增 0.6%，內需價格仍偏弱",
+          "summary": "中國國家統計局公布 11 月 CPI 年增 0.6%、月減 0.2%；核心 CPI 年增 0.8%，食品價格年減 3.7%。通膨仍低，對港股與中國成長資產的訊號偏向需求復甦有限。",
+          "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html",
+          "meta": {
+            "sourceDomain": "stats.gov.cn"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "DeepSeek 據報評估 2,500 億美元 IPO 估值",
+          "summary": "Reuters 引述消息人士稱，DeepSeek 考慮以約 2,500 億美元估值在上海上市，最快 2027 年 2 月申報；公司未回應，估值與時程尚未定案。若成案，將成為中國 AI 公司資本市場定價的重要指標。",
+          "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "截至 07:20，未查得未來 24 小時內會改變市場判斷的重大官方經濟數據或公司事件",
+          "summary": "截至 07:20，未查得未來 24 小時內會改變市場判斷的重大官方經濟數據或公司事件。台／港股下次開市在 12 月 14 日上午，已超出本報告 24 小時範圍。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-13 07:37（Asia/Taipei）",
+      "highlights": [
+        "12/15｜Diablo IV 3.3.1（全平台）",
+        "官方 Patch Notes 已列出修正，包括賽季機制、職業技能、任務進度、介面與穩定性問題。",
+        "來源：https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+        "12/15｜Palworld v1.1「Side by Side」",
+        "預告重點為可招募曾交戰的塔主；確切上線時刻依官方平台推送。",
+        "來源：https://store.steampowered.com/news/app/1623730/view/674013973523202364",
+        "12/15 02:00（台北）｜Palworld Steam 免費週末結束",
+        "12/18 00:00（台北）｜Epic《Skull and Bones Deluxe Edition》免費領取結束"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰新作與重大更新",
+          "itemIds": [
+            "game-3",
+            "game-4"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🏆產業與大型發表",
+          "itemIds": [
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "🎁免費內容與玩家活動",
+          "itemIds": [
+            "game-7",
+            "game-8"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-10"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo IV「神聖干預賽季」已上線",
+          "summary": "新賽季加入次級魔王、Divine Gifts、Season Rank、Capstone Dungeons 與 Tower／排行榜 Beta；淬鍊、精鑄及怪物戰鬥亦有永久調整。",
+          "url": "https://news.blizzard.com/en-us/article/24244465/vanquish-the-lesser-evils-in-season-of-divine-intervention",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "League of Legends 今日無重大更新",
+          "summary": "近 24 小時未見新的官方 Patch、Hotfix、新英雄或 Roadmap；最近正式版本仍為 26.24，不以舊聞補量。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "📰新作與重大更新",
+          "title": "Path of Exile 2 正式版 1.0 上線並轉為免費遊玩",
+          "summary": "正式版補齊六章戰役，加入 Duelist、Shadow、新武器類型與 Conquerors of Wraeclast 挑戰聯盟。",
+          "url": "https://steamcommunity.com/app/2694490/allnews/",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "📰新作與重大更新",
+          "title": "Hollow Knight: Silksong「Sea of Sorrow」免費更新上線",
+          "summary": "所有玩家可免費取得，新增海域、島嶼、任務、敵人、工具、祕密與新配樂。",
+          "url": "https://www.teamcherry.com.au/blog/sos-release",
+          "meta": {
+            "sourceDomain": "teamcherry.com.au"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-3",
+          "sectionTitle": "🏆產業與大型發表",
+          "title": "The Game Awards 2026 公布一批 2027–2028 新作",
+          "summary": "PlayStation 官方整理 32 款發表，涵蓋 BioShock、Armored Core、Resident Evil、The Witcher、Kingdom Hearts 與 Injustice 等系列。",
+          "url": "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-3",
+          "sectionTitle": "🏆產業與大型發表",
+          "title": "GTA VI 獲 The Game Awards 2026 年度遊戲",
+          "summary": "Reuters 報導 GTA VI 共獲八項獎，包括年度遊戲、敘事、音樂與遊戲指導。",
+          "url": "https://www.reuters.com/business/media-telecom/grand-theft-auto-vi-caps-record-breaking-run-with-top-game-awards-win-2026-12-11/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-4",
+          "sectionTitle": "🎁免費內容與玩家活動",
+          "title": "Epic 限時免費領取 Skull and Bones Deluxe Edition",
+          "summary": "豪華版含本體與 Legendary Kingpin Boost；免費領取至台北時間 12/18 00:00。",
+          "url": "https://store.epicgames.com/p/skull-and-bones?lang=en-US",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "section-4",
+          "sectionTitle": "🎁免費內容與玩家活動",
+          "title": "Palworld 週末免費試玩，v1.1 將於 12/15 上線",
+          "summary": "Steam 免費試玩至台北時間 12/15 02:00；官方同頁預告 Side by Side 更新將開放招募塔主。",
+          "url": "https://store.steampowered.com/news/app/1623730/view/674013973523202364",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Diablo IV 3.3.1 將於 12/15 推出",
+          "summary": "全平台修正涵蓋賽季機制、職業技能、任務進度、介面及穩定性問題。",
+          "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "Path of Exile 2",
+          "summary": "適合：喜歡深度 Build、刷寶、賽季制 ARPG，且願意研究系統的玩家。 推薦新理由：1.0 正式版剛上線並改為免費遊玩，內容完整度與新手進場時機都比搶先體驗期更好。 主要缺點：系統複雜、學習曲線陡，官方列出的安裝容量約 150 GB。",
+          "url": "https://steamcommunity.com/app/2694490/allnews/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "steamcommunity.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-13 07:43（Asia/Taipei）",
+      "highlights": [
+        "1. OpenAI 公開 abc 猜想證明預印本與形式化素材；目前應視為重大證明主張，等待更完整的獨立審閱。",
+        "來源：https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "2. MediaTek mt_wifi 專有 AP 驅動被公開多項無線攻擊，包括 WPA2／WPA3 驗證繞過與 SAE 金鑰恢復；影響範圍需依路由器廠牌與韌體確認。",
+        "來源：https://www.openwall.com/lists/oss-security/2026/12/12/5",
+        "3. OpenAI 同批公開 Schanuel 猜想證明主張；形式化素材已可檢查，但不等同完成學界最終驗證。",
+        "來源：https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–28",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 稽核發現阿茲海默症論文重複使用影像",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者以 GPU 影像比對稽核高引用研究群組，聲稱在多篇論文找到跨實驗重複影像；文中明確區分可觀察的影像重用與是否構成蓄意造假。（162 Points／69 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://science.caseyhandmer.com/alzheimers/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "science.caseyhandmer.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 OpenAI 公開 abc 猜想證明預印本",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenAI 的數學儲存庫新增主張證明 abc 猜想的預印本及形式化素材；HN 討論聚焦其共同方法、與其他重大猜想的關聯，以及歸屬與獨立驗證。這是重大證明主張，仍須區分形式化檢查與學界完整審閱。（438 Points／430 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 Zinc：在 FPGA 上實作 OCaml 位元組碼 CPU",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：以 FPGA 建構能執行 OCaml 位元組碼的處理器。（50 Points／0 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tunbury.org"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 TableTop-Beamer：為桌遊打造氛圍投影映射",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：開源專案把投影映射帶到實體桌遊桌面。（237 Points／52 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/McFredward/TableTop-Beamer",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 MediaTek AP 驅動爆出 WPA2／WPA3 繞過等多項漏洞",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "研究者表示 MediaTek 專有 mt_wifi AP 驅動可遭未持有 Wi‑Fi 密碼的鄰近攻擊者利用，包含 WPA2／WPA3 驗證繞過、SAE 金鑰恢復與認證前 DoS；測試涵蓋實機與特定版本。披露稱影響多家路由器品牌，實際修補仍需依各廠商型號與韌體公告確認。（245 Points／62 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openwall.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 Acorn Computers 共同創辦人 Chris Curry 逝世，享壽 80 歲",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：BBC 報導英國電腦業先驅 Chris Curry 逝世。（114 Points／28 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.bbc.co.uk/news/articles/cw62p1pevy79o",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bbc.co.uk"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 一名腦瘤患者的治療歷程",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者記錄腦瘤患者的個人醫療歷程。（52 Points／6 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.denizcemonduygu.com/2026/12/a-brain-tumor-patients-journey/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "denizcemonduygu.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 Home Assistant 2026.12.2 緊急修補重大漏洞",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Home Assistant 要求立即升級至 2026.12.2，以替換含重大漏洞的 orjson；公告稱漏洞可能導致任意程式碼執行或竄改 JSON 解析結果，目前沒有已遭利用的證據。Nabu Casa 已暫停舊版遠端存取，Music Assistant 與 ESPHome 使用者也應更新。（128 Points／117 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "home-assistant.io"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 Sony 相機 BootROM 後門研究",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：研究文章探討 Sony 相機 BootROM 中的後門機制。（42 Points／34 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "da.vidbuchanan.co.uk"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 Ask HN：你最喜歡哪些小眾書籍？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：社群交流各自喜愛的小眾書目。（182 Points／234 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50865757",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 Show HN：透過 I²C 解鎖 IKEA 空氣監測器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：以 I²C 寫入感測器並整合 ESPHome，擴充 IKEA 空氣監測器。（43 Points／14 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/tuct/alpstuga-esphome",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 貓咪撫摸模擬器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：一款在瀏覽器中撫摸貓咪的小型互動作品。（47 Points／27 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://pet-the-cat.pages.dev/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "pet-the-cat.pages.dev"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 Ask HN：老舊裝置到底有多不安全？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：社群討論停止更新的舊裝置所帶來的風險。（25 Points／15 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50869932",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 奇數 Zeta 值的代數獨立性預印本",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：OpenAI 數學儲存庫中的相關證明預印本。（5 Points／1 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 外交官如何看世界",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章探討外交官的世界觀與決策視角。（615 Points／159 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "asteriskmag.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 BMDS：在 ESP32-P4 上打造裸機小型作業系統",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：一個面向 ESP32-P4 的 DOS 風格裸機作業系統。（5 Points／2 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/jthwho/bmds",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 反對 STOP CSAM Act 的密碼學觀點",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：密碼學研究者批評法案可能影響加密、隱私與網路服務責任。（861 Points／271 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.cryptographyengineering.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 Show HN：打造點對點「網際網路」",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Rust 專案嘗試建立去中心化、無伺服器的 Web 堆疊。（199 Points／118 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/plainprince/pwb",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 報導稱 OpenAI 營收成長大幅放緩",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：WSJ 報導 OpenAI 財務與新模型推出的營收壓力；原文可能受付費牆限制。（53 Points／23 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "wsj.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 Show HN：No Slop UI 前端設計規範",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：面向 Claude Code 與 Codex 的前端設計規範／技能。（77 Points／57 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://no-slop-ui.dev/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "no-slop-ui.dev"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 Ptolemy：Apple Silicon 上具 3D 加速的 Mac OS 9／X 模擬器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：在 Apple Silicon 上以 ARM64 轉譯與 Metal 執行舊版 PowerPC Mac 系統。（89 Points／27 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/dadanobel/ptolemy",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 人類住在哪裡，又避開哪些地方",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：以地理資料視覺化人口居住與空白區域。（146 Points／57 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://wherewelive.bogachev.fr/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "wherewelive.bogachev.fr"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#24 為何 QEMU 正在浪費你的時間",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者質疑某些 QEMU 使用方式的效率與開發成本。（119 Points／50 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fzakaria.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#25 第一台 Tandy 商用電腦",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：回顧 Tandy 早期商用電腦系統。（51 Points／13 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://tandy10.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tandy10.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#26 可互通的 AI 情境資料",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：倡議讓不同 AI 系統之間的使用者情境可攜與互通。（19 Points／5 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://interoperable-context.org/en/letter",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "interoperable-context.org"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#28 在 2020 iPad Pro（A12Z）上執行 Debian Linux",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：提供在 A12Z iPad Pro 上安裝與啟動 Debian 13 的修補與腳本。（7 Points／0 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/Pauli1Go/a12z-linux",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#29 OpenAI 公開 Schanuel 猜想證明主張",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenAI 儲存庫公開主張證明 Schanuel 猜想的論文與形式化素材；此猜想關係到指數與代數獨立性的核心問題。HN 討論同時強調其潛在影響與人類可理解、獨立驗證仍需時間。（99 Points／53 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#30 Solid PODS：以開放標準檔案系統降低大型資料外洩",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Solid 社群提出以個人資料儲存與開放標準改善資料控制。（10 Points／5 Comments）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://solidcommunity.au/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "solidcommunity.au"
+          }
+        }
+      ]
+    }
+  }
+}

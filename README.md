@@ -32,7 +32,8 @@ daily-radar-pwa/
 │   └── 2026-12-22.json         # 單日公開精選資料
 └── scripts/
     ├── parse-digests.mjs       # 原始日報解析與嚴格隱私淨化腳本
-    └── test-parse.mjs          # JSON 結構與隱私合規自動化驗證腳本
+    ├── test-parse.mjs          # JSON 結構與隱私合規自動化驗證腳本
+    └── update-daily.mjs        # 一鍵每日更新管線（解析、隱私防線、30 天滾動保留、推送與線上驗證）
 ```
 
 ## 本機預覽
@@ -51,20 +52,33 @@ npx serve . -l 8765
 
 ## 每日更新流程
 
-1. 準備當日包含 `===MARKET===`、`===GAME===`、`===HN===` 三區塊的文字檔（**請勿**將原始郵件檔放進 Git 儲存庫）。
-2. 執行解析腳本產生當日公開 JSON 並更新 `data/index.json`：
+### 自動化一鍵更新（推薦：`scripts/update-daily.mjs`）
+
+`scripts/update-daily.mjs` 整合了解析、硬性隱私驗證（失敗立即回滾且絕不提交）、多日歷史保留與 GitHub Pages 部署驗證。預設僅保留最新 **30 天**（`--keep-days 30`）歷史日報，超過上限的舊檔會自動移除並同步更新 `data/index.json`。
+
+1. 準備當日包含 `===MARKET===`、`===GAME===`、`===HN===` 三區塊的文字檔（存放於系統暫存目錄，**請勿**將原始郵件檔放進 Git 儲存庫）。
+2. **Dry-run 試跑（預設，僅解析與驗證，不提交與不推送）**：
 
 ```bash
-node scripts/parse-digests.mjs /path/to/digests-YYYY-MM-DD.txt
+node scripts/update-daily.mjs --input /path/to/digests-YYYY-MM-DD.txt --date YYYY-MM-DD --keep-days 30
 ```
 
-3. 執行結構與隱私驗證（必須通過才可提交）：
+3. **正式更新並推送上線（`--push`）**：
 
 ```bash
+node scripts/update-daily.mjs --input /path/to/digests-YYYY-MM-DD.txt --date YYYY-MM-DD --keep-days 30 --push
+```
+
+- 若 `data/` 無實質異動，會輸出 `NO_CHANGES` 並直接結束（不建立空提交）。
+- 若有異動且通過 `scripts/test-parse.mjs` 硬性隱私防線，將僅 stage `data/YYYY-MM-DD.json`、`data/index.json`（及超過 `--keep-days` 而清理的舊日報檔），提交並推送至 `origin/main`，接著輪詢 GitHub Pages 建置狀態至 `built` 並驗證線上 JSON 回傳 HTTP 200。
+- 隔離測試可搭配 `--data-dir <tempPath>`（與 `node scripts/test-parse.mjs --data-dir <tempPath>`），不會更動正式 `data/` 目錄。
+
+### 手動分步執行
+
+```bash
+node scripts/parse-digests.mjs --input /path/to/digests-YYYY-MM-DD.txt
 node scripts/test-parse.mjs
 ```
-
-4. 提交更新後的 `data/YYYY-MM-DD.json` 與 `data/index.json` 並推送至 `main`，即可自動部署。
 
 ## 部署指南
 

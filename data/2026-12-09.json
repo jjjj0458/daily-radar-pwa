@@ -1,0 +1,999 @@
+{
+  "date": "2026-12-09",
+  "title": "每日雷達｜2026-12-09",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-09 07:18（Asia/Taipei）",
+      "highlights": [
+        "Fed 與合規風險是短線兩大主軸：市場短線由 Fed 決議、殖利率與美元主導；半導體另受出口合規與 AI 支出驗證影響。現有消息不支持保證式方向預測。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11",
+            "market-12",
+            "market-13"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Fed 決議逼近，利率與美元將主導短線風險資產",
+          "summary": "FOMC 將於台北時間 12/10 03:00 公布決議、03:30 舉行記者會。市場焦點不只是否升息 1 碼，也包括後續利率路徑與美元反應。",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "DOJ 新增 NVIDIA 晶片伺服器轉運中國起訴",
+          "summary": "美國司法部指控相關人士透過 Megaspeed 等安排將整合 NVIDIA GPU 的伺服器轉運中國；起訴僅屬指控。事件加深市場對 AI 晶片出口合規與供應鏈追蹤的關注。",
+          "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+          "meta": {
+            "sourceDomain": "justice.gov"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股科技股反彈，AI 與半導體壓力仍在",
+          "summary": "美股主要指數走高，但 NVIDIA 連續第五日走弱，費半亦下跌。市場仍在等待 Fed、AI 資本支出可持續性與出口合規訊號。",
+          "url": "https://www.reuters.com/business/wall-st-futures-edge-up-ai-firms-recover-fed-focus-2026-12-08/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股小漲但量縮，外資續站賣方",
+          "summary": "加權指數收 38,976.81 點、上漲 0.23%，成交值約新台幣 6,299.35 億元；外資賣超與重大事件前觀望，使反彈仍偏審慎。",
+          "url": "https://www.twse.com.tw/en/exchangeReport/MI_INDEX?response=html&type=ALLBUT0999",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "港股受政策維穩與貿易數據支持反彈",
+          "summary": "恒指上漲約 0.9%至 22,552 點，恒生科技指數升約 1.3%。政策維穩表態與貿易順差改善風險情緒，但盈利驗證仍重要。",
+          "url": "https://news.rthk.hk/rthk/en/component/k2/1880743-20261208.htm?archive_date=2026-12-08",
+          "meta": {
+            "sourceDomain": "news.rthk.hk"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國第三季生產力上修至年化 4.9%",
+          "summary": "BLS 將非農生產力上修至 4.9%，為 2020 年第三季以來最高；若改善可持續，有助緩和部分成本壓力，但不能取代 Fed 的完整判斷。",
+          "url": "https://www.bls.gov/news.release/prod2.nr0.htm",
+          "meta": {
+            "sourceDomain": "bls.gov"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "TOPPAN 擴建新加坡先進封裝基板產能",
+          "summary": "TOPPAN 將擴充 AST 新加坡 FC-BGA 基板產線，目標 2031 會計年度產能達 2025 年的 2.75 倍以上，反映 AI／網路晶片高階封裝需求。",
+          "url": "https://www.holdings.toppan.com/ja/news/2026/12/newsrelease261208_1.html",
+          "meta": {
+            "sourceDomain": "holdings.toppan.com"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "油價與美元維持高檔，日圓接近干預敏感區",
+          "summary": "Brent 與 WTI 走高，美元指數維持約 104.73，日圓約 160.75 兌一美元；能源與美元同強提高通膨與亞洲資金面不確定性。",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-08/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "Fed 與合規風險是短線兩大主軸",
+          "summary": "市場短線由 Fed 決議、殖利率與美元主導；半導體另受出口合規與 AI 支出驗證影響。現有消息不支持保證式方向預測。",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "Fed 公布利率決議",
+          "summary": "Fed 公布利率決議。",
+          "url": "",
+          "meta": {
+            "time": "12/10 03:00（台北）",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "Fed 主席記者會",
+          "summary": "Fed 主席記者會。",
+          "url": "",
+          "meta": {
+            "time": "12/10 03:30（台北）",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "Broadcom 公布 2026 會計年度第四季與全年財報並舉行電話會議；重點觀察 AI 網路需求、毛利與展望",
+          "summary": "Broadcom 公布 2026 會計年度第四季與全年財報並舉行電話會議；重點觀察 AI 網路需求、毛利與展望。",
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026",
+          "meta": {
+            "time": "12/10 06:00（台北）",
+            "sourceDomain": "investors.broadcom.com"
+          }
+        },
+        {
+          "id": "market-13",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "持續核對是否在 Rule 12b-25 延展窗口內完成申報，不預設結果",
+          "summary": "持續核對是否在 Rule 12b-25 延展窗口內完成申報，不預設結果。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+          "meta": {
+            "time": "NVIDIA 延遲 Form 10-Q",
+            "sourceDomain": "sec.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-09 07:35（Asia/Taipei）",
+      "highlights": [
+        "12/9：《LOL》Santa Yorick、Snow Day Volibear、Victorious Riven、Winter Wonder Nami 上架。",
+        "來源：https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/",
+        "12/10：《Attack on Titan 3》登陸 Xbox；《STAGE TOUR》亦於 Xbox 推出。",
+        "12/11：《Path of Exile 2》1.0 版於 Xbox 上線，官方列為免費遊玩 ARPG。",
+        "來源：https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+        "12/11 08:30（台北）：The Game Awards 2026 直播，包含獎項、World Premiere 與表演。",
+        "來源：https://thegameawards.com/watch",
+        "12/15：《Helldivers 2 × Dune》Desert Legionnaires Legendary Warbond 推出。",
+        "來源：https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰重大更新",
+          "itemIds": [
+            "game-3",
+            "game-4"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🏭產業與新作",
+          "itemIds": [
+            "game-5",
+            "game-6",
+            "game-7"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-10"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-8",
+            "game-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 今日無重大更新",
+          "summary": "Blizzard 官方 Patch Notes 最新條目仍是 12/1 的 3.3.0；近 24 小時未見新 Patch、Hotfix、PTR、賽季或 Roadmap 公告。",
+          "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LOL 26.24：2026 年最後一次版本更新",
+          "summary": "Riot 公布 26.24，調整多名英雄、Mayhem 與 Classic；Team Voice 先在韓國、巴西、LAN、LAS 上線，台港澳尚未納入。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "📰重大更新",
+          "title": "Helldivers 2「Wings of Annihilation」已上線",
+          "summary": "大型更新加入 Automaton 新戰線、敵人、Combat Belts 與新 Warbond；Dune 合作 Desert Legionnaires Legendary Warbond 將於 12/15 推出。",
+          "url": "https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "📰重大更新",
+          "title": "PlayStation Portal 支援兒童帳號雲端串流",
+          "summary": "PS Plus Premium 兒童帳號可串流支援的 PS5 遊戲；更新亦加入家長控制、重製快速選單與更多無障礙設定。",
+          "url": "https://blog.playstation.com/2026/12/07/playstation-portal-update-brings-cloud-streaming-for-child-accounts-redesigned-quick-menu-more/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-3",
+          "sectionTitle": "🏭產業與新作",
+          "title": "BlizzCon 跳過 2027，下一屆確定 2028 年舉行",
+          "summary": "Blizzard 2027 上半年將改以開發者 Showcase 公布各遊戲消息；BlizzCon 於 2028/11/18–19 回到 Anaheim。",
+          "url": "https://news.blizzard.com/en-us/article/24315747/celebrating-2026-thank-you-for-an-incredible-year",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-3",
+          "sectionTitle": "🏭產業與新作",
+          "title": "《Ananta》確認 2027/1/15 登陸 PS5",
+          "summary": "都市開放世界 RPG 公布新實機影片，展示 Nova City、武術戰鬥、多角色任務與城市活動。",
+          "url": "https://blog.playstation.com/2026/12/07/ananta-launches-on-ps5-january-15-2027-new-gameplay-revealed/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-3",
+          "sectionTitle": "🏭產業與新作",
+          "title": "Bonfire Studios 關閉，《Arkheron》12/31 停服",
+          "summary": "《Arkheron》推出不到兩週後，Bonfire 表示玩家人口與營收不足以維持營運；將退款並於 12/31 關閉伺服器。",
+          "url": "https://www.gamedeveloper.com/pc/blizzard-vet-rob-pardo-s-studio-announces-shutdown-eleven-days-after-game-launch",
+          "meta": {
+            "sourceDomain": "gamedeveloper.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "The Game Awards 2026 將於 12/11 08:30（台北）直播",
+          "summary": "官方確認節目包含獎項、World Premiere 與表演，並透過主要串流平台免費播出。",
+          "url": "https://thegameawards.com/watch",
+          "meta": {
+            "sourceDomain": "thegameawards.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "《Path of Exile 2》1.0 版 12/11 登陸 Xbox",
+          "summary": "Xbox 官方日程列出 1.0 版於 12/11 上線，包含十二職業、六章戰役、跨平台遊玩與跨進度。",
+          "url": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《Helldivers 2》",
+          "summary": "新理由：大型更新「Wings of Annihilation」剛上線，且已納入 PS Plus Extra／Premium 遊戲目錄，適合喜歡四人合作、動態戰局與高壓射擊的玩家。 主要缺點：需要全程連線；PS5 需付費 PS Plus；部分 Warbond 需額外購買 Super Credits 並透過遊戲進度解鎖。",
+          "url": "https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "blog.playstation.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-09 07:53（Asia/Taipei）",
+      "highlights": [
+        "HashiCorp CI 系統遭遇未授權活動：截至 12 月 8 日，官方尚未發現已發布產品或已檢查簽署流程遭破壞，但調查未結束，並建議暫停自動升級。",
+        "Google 發布 Nano Banana 3：把精準影像編輯、圖層化與最高 8K 輸出整合進生成流程，並加入 SynthID 與 C2PA。",
+        "Anthropic 收緊密碼分析政策：禁止以 Claude 開發破解廣泛使用密碼學的新方法，並承認可能誤擋部分合法研究。"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 愛荷華州鉛疊氮化物引爆後的監測結果｜After the Lead Detonation in Iowa",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章題名聚焦愛荷華州一次鉛疊氮化物引爆後的監測結果。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.science.org/content/blog-post/after-lead-detonation-iowa",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "science.org"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 Nano Banana 3：Google 新一代精準影像編輯模型｜Nano Banana 3",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Google 於 12 月 8 日發布 Nano Banana 3，主打精準物件編輯、圖層拆分、指定色碼與字型、透明背景、可編輯 SVG／文字及最高 8K 放大；生成與編輯影像均含 SynthID 與 C2PA。它把影像生成推向可編輯的正式製作流程。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 Vega：Niantic Spatial 推出實體 AI 空間基礎模型｜Vega",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Niantic Spatial 發表 Vega，整合真實世界重建、定位與理解；官方稱重建速度提升 15 倍、城市尺度提升 500 倍，並支援相機、360、LiDAR、無人機與衛星資料。這是空間模型連接機器人、模擬與實體 AI 的重要進展，但效能數字仍屬廠商宣稱。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.nianticspatial.com/blog/vega",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nianticspatial.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 限制 LLM 用於密碼學研究，反而有害｜Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者主張限制 LLM 用於密碼學研究會造成負面後果。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "web.eecs.umich.edu"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 談 Donald Knuth 的「Claude 與電腦程式設計藝術」講座｜On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章討論 Donald Knuth 關於 Claude 與《電腦程式設計藝術》的講座。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lesswrong.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 2026 年 AI 現況｜State of AI, 2026",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenRouter 發布題為「2026 年 AI 現況」的整理。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openrouter.ai/state-of-ai/2026",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openrouter.ai"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 新世代自學者｜The New Autodidacts",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章以「新世代自學者」為題，探討當代自學現象。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://yalereview.org/article/charlie-tyson-new-autodidacts",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "yalereview.org"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 大型藥廠為何放棄抗生素？｜Why did big pharmaceutical companies abandon antibiotics?",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章追問大型藥廠退出抗生素研發的原因。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.construction-physics.com/p/why-did-big-pharmaceutical-companies",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "construction-physics.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 人生有七個祕密，但一次只能記住一個｜Life has seven secrets but I can only remember one at a time",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "一篇以人生祕密與記憶限制為題的個人論述。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.experimental-history.com/p/life-has-seven-secrets-but-i-can",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "experimental-history.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 本地 LLM 開發時代到了嗎？｜Local LLM development is here?",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者討論本地端 LLM 開發是否已進入可實用階段。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.klabbet.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 OnlyFans 創作者真正販售的是什麼？｜What are OnlyFans creators really selling?",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "《衛報》文章探討 OnlyFans 創作者實際販售的價值。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.theguardian.com/news/2026/dec/08/what-are-onlyfans-creators-really-selling",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "theguardian.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 Ask HN：我倦怠了｜Ask HN: I'm burned out",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "HN 使用者發文求助職業倦怠問題。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50808749",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 Tell HN：十年前我曾向 HN 求助｜Tell HN: Ten years ago I asked HN for help",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "發文者回顧十年前向 HN 求助的經歷。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50805617",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 Anthropic 更新密碼分析使用政策與資安防護｜Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Anthropic 自 12 月 8 日起禁止使用 Claude 開發破解廣泛使用密碼學的新方法，並在 Opus 5.5、Fable 5.2、Mythos 5.2 啟用防護；官方估計影響不到 Opus 工作階段的 0.006%。政策仍允許修補弱亂數、過時密碼套件等既有實作缺陷，但承認可能誤擋部分數論與密碼學研究。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "claude.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 Show HN：Agora 2.5D／3D 專案探索器｜Show HN: Agora – The Project Explorer (2.5D/3D Civ style)",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Show HN 專案 Agora 以 2.5D／3D、類《文明帝國》的方式探索專案。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50779728",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 歐盟正以後門方式推動 Chat Control？｜The EU is sneaking Chat Control through the backdoor",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "評論文章聲稱歐盟正以後門方式推動 Chat Control；屬作者觀點。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "thomasfazi.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 HashiCorp CI 系統安全事件更新｜Security Update Regarding HashiCorp CI Systems",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "HashiCorp 表示 12 月 5 日發現 CI 系統惡意活動；截至 12 月 8 日，尚無證據顯示已發布產品、簽署金鑰、Vault 二進位或審查範圍內的儲存庫遭破壞，但調查仍在進行。官方建議檢查異常紀錄、鎖定 Terraform 相依版本、只用官方來源，並暫停自動升級。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "discuss.hashicorp.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 《War Thunder》官方論壇將關閉｜The War Thunder Forum Closure",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "《War Thunder》官方論壇宣布關閉。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://forum.warthunder.com/t/the-war-thunder-forum-closure/370315",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "forum.warthunder.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 漫畫家 Frank Miller 逝世｜Frank Miller has died",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "《Hollywood Reporter》報導漫畫家 Frank Miller 逝世。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.hollywoodreporter.com/movies/movie-news/frank-miller-dead-batman-dark-knight-returns-sin-city-1236771716/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "hollywoodreporter.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 維修還是更換？｜Repair vs. Replace",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章比較維修與直接更換產品的取捨。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://kaverennedy.substack.com/p/repair-vs-replace",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "kaverennedy.substack.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 核融合能源的電漿物理進展｜Plasma physics progress towards fusion energy",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章整理核融合能源相關的電漿物理進展。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.fusionenergybase.com/articles/fusion-physics-part-2-plasma-physics-progress-towards-fusion-energy-lawson-criteria",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fusionenergybase.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 Copilot Fusion：GitHub 新程式代理模型｜Copilot Fusion",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "GitHub 推出已全面供應的 Copilot Fusion，由系統逐回合選擇模型、工作流程與推理強度；GitHub 引述獨立指標稱 Max 在 Coding Agent Index 排名第一，Terminal-Bench 4.1 解題率 71.2%，成本約為 Claude Code Opus 5.5 Max 的三分之一。它代表程式代理從單模型選擇轉向動態多模型協作。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.github.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#23 在筆電上挑戰 10 億並行連線｜Solving the 1B Concurrent Connections (C1B) Problem on My Laptop",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "技術文章描述在筆電上挑戰 10 億並行連線。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "kyle.cascade.family"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#24 每套基礎設施工具最終都會拿來跑 Minecraft｜Every infra tool eventually hosts a Minecraft server",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "技術趣味文章談基礎設施工具最後常被拿來架 Minecraft。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://zydra.sh/articles/every-infra-tool-eventually-hosts-a-minecraft-server/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "zydra.sh"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#25 利用暗光纖高解析監測都市野生動物｜Repurposing dark fiber for high-resolution surveillance of urban wildlife",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "研究題名顯示以既有暗光纖做都市野生動物高解析監測。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.nature.com/articles/s43247-025-02904-y",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nature.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#26 Show HN：FiiO Snowsky Disc 播放器開源韌體｜Show HN: FiiO Snowsky Disc player custom firmware",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Show HN 專案為 FiiO Snowsky Disc 播放器提供自製韌體。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/olegantonyan/discfw",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#27 我為何擔心超人類 AI 的說服能力｜Why I worry about superhuman AI persuasion",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者解釋對超人類 AI 說服能力的擔憂。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://newsletter.forethought.org/p/why-i-worry-about-superhuman-ai-persuasion",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "newsletter.forethought.org"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#28 Show HN：Platen Reader，iOS／Mac 免費開源 EPUB 閱讀器｜Show HN: Platen Reader, a free and OSS EPUB Reader for iOS and Mac",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Show HN 專案 Platen Reader 是 iOS／Mac 的免費開源 EPUB 閱讀器。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://shahidhussain.com/projects/platen-reader/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "shahidhussain.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "#29 QuestDB 招募核心資料庫工程師｜QuestDB (YC S20) Is Hiring a Core Database Engineer",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "QuestDB 刊登核心資料庫工程師職缺；HN 首頁未顯示 Points／Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://questdb.com/careers/core-database-engineer/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "questdb.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "#30 奇點｜The Singularity",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章題為「奇點」，引發大量 HN 討論。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16037",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "math.columbia.edu"
+          }
+        }
+      ]
+    }
+  }
+}

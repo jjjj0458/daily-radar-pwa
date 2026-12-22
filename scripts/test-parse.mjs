@@ -3,7 +3,7 @@
  * 每日雷達（Daily Radar）資料結構與隱私合規驗證腳本
  *
  * 使用方式：
- *   node scripts/test-parse.mjs
+ *   node scripts/test-parse.mjs [--data-dir <path>]
  */
 
 import fs from 'node:fs';
@@ -14,9 +14,40 @@ import { FORBIDDEN_TOKENS, findPrivacyViolations } from './parse-digests.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(REPO_ROOT, 'data');
+const DEFAULT_DATA_DIR = path.join(REPO_ROOT, 'data');
 
 const failures = [];
+
+function parseCliArgs(argv) {
+  let dataDir = DEFAULT_DATA_DIR;
+  let customDataDir = false;
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--data-dir') {
+      const val = argv[++i];
+      if (!val) {
+        console.error('❌ 參數 --data-dir 缺少目錄路徑');
+        process.exit(1);
+      }
+      dataDir = path.resolve(val);
+      customDataDir = true;
+    } else if (arg.startsWith('--data-dir=')) {
+      const val = arg.slice('--data-dir='.length);
+      if (!val) {
+        console.error('❌ 參數 --data-dir 缺少目錄路徑');
+        process.exit(1);
+      }
+      dataDir = path.resolve(val);
+      customDataDir = true;
+    } else {
+      console.error(`❌ 不支援的參數：${arg}`);
+      process.exit(1);
+    }
+  }
+
+  return { dataDir, customDataDir };
+}
 
 function assert(condition, message) {
   if (!condition) {
@@ -38,11 +69,17 @@ function validateUrl(url, context) {
 }
 
 function main() {
-  console.log('🔍 開始驗證每日雷達資料與隱私淨化結果...\n');
+  const { dataDir, customDataDir } = parseCliArgs(process.argv.slice(2));
+  const isDefaultDataDir =
+    process.platform === 'win32'
+      ? path.resolve(dataDir).toLowerCase() === path.resolve(DEFAULT_DATA_DIR).toLowerCase()
+      : path.resolve(dataDir) === path.resolve(DEFAULT_DATA_DIR);
 
-  assert(fs.existsSync(DATA_DIR), '找不到 data/ 目錄');
-  const indexPath = path.join(DATA_DIR, 'index.json');
-  assert(fs.existsSync(indexPath), '找不到 data/index.json');
+  console.log(`🔍 開始驗證每日雷達資料與隱私淨化結果（目標目錄：${dataDir}）...\n`);
+
+  assert(fs.existsSync(dataDir), `找不到資料目錄：${dataDir}`);
+  const indexPath = path.join(dataDir, 'index.json');
+  assert(fs.existsSync(indexPath), `找不到 index.json：${indexPath}`);
 
   if (failures.length > 0) {
     reportAndExit();
@@ -53,18 +90,24 @@ function main() {
     const rawIndex = fs.readFileSync(indexPath, 'utf8');
     indexData = JSON.parse(rawIndex);
   } catch (err) {
-    failures.push(`data/index.json JSON 語法錯誤：${err.message}`);
+    failures.push(`index.json JSON 語法錯誤：${err.message}`);
     reportAndExit();
   }
 
   assert(typeof indexData.latest === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(indexData.latest), 'index.json 缺少有效的 latest 日期');
   assert(Array.isArray(indexData.dates) && indexData.dates.length > 0, 'index.json dates 必須為非空陣列');
+  if (Array.isArray(indexData.dates) && indexData.dates.length > 0) {
+    assert(
+      indexData.latest === indexData.dates[0].date,
+      `index.json latest (${indexData.latest}) 與最新日期 (${indexData.dates[0].date}) 不符`
+    );
+  }
 
-  // 驗證排序為由新到舊
+  // 驗證排序為嚴格由新到舊（同時檢查無重複日期）
   for (let i = 1; i < indexData.dates.length; i++) {
     assert(
-      indexData.dates[i - 1].date >= indexData.dates[i].date,
-      `index.json 日期排序非由新到舊：${indexData.dates[i - 1].date} -> ${indexData.dates[i].date}`
+      indexData.dates[i - 1].date > indexData.dates[i].date,
+      `index.json 日期排序非嚴格由新到舊或出現重複：${indexData.dates[i - 1].date} -> ${indexData.dates[i].date}`
     );
   }
 
@@ -72,28 +115,29 @@ function main() {
 
   for (const entry of indexData.dates) {
     assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.date), `無效的日期項目：${entry.date}`);
-    const dayFilePath = path.join(DATA_DIR, `${entry.date}.json`);
-    assert(fs.existsSync(dayFilePath), `找不到索引列出的資料檔：data/${entry.date}.json`);
+    assert(!checkedDates.has(entry.date), `index.json 出現重複日期：${entry.date}`);
+    const dayFilePath = path.join(dataDir, `${entry.date}.json`);
+    assert(fs.existsSync(dayFilePath), `找不到索引列出的資料檔：${entry.date}.json`);
     if (!fs.existsSync(dayFilePath)) continue;
 
     let dayData;
     try {
       dayData = JSON.parse(fs.readFileSync(dayFilePath, 'utf8'));
     } catch (err) {
-      failures.push(`data/${entry.date}.json JSON 語法錯誤：${err.message}`);
+      failures.push(`${entry.date}.json JSON 語法錯誤：${err.message}`);
       continue;
     }
 
-    assert(dayData.date === entry.date, `data/${entry.date}.json 的 date 欄位不符`);
-    assert(typeof dayData.title === 'string' && dayData.title.length > 0, `data/${entry.date}.json 缺少 title`);
-    assert(dayData.channels && typeof dayData.channels === 'object', `data/${entry.date}.json 缺少 channels`);
+    assert(dayData.date === entry.date, `${entry.date}.json 的 date 欄位不符`);
+    assert(typeof dayData.title === 'string' && dayData.title.length > 0, `${entry.date}.json 缺少 title`);
+    assert(dayData.channels && typeof dayData.channels === 'object', `${entry.date}.json 缺少 channels`);
 
     const requiredChannels = ['market', 'game', 'hn'];
     const counts = {};
 
     for (const chKey of requiredChannels) {
       const ch = dayData.channels?.[chKey];
-      assert(Boolean(ch), `data/${entry.date}.json 缺少頻道 ${chKey}`);
+      assert(Boolean(ch), `${entry.date}.json 缺少頻道 ${chKey}`);
       if (!ch) continue;
 
       assert(typeof ch.name === 'string' && ch.name.length > 0, `${entry.date}.${chKey} 缺少 name`);
@@ -134,18 +178,25 @@ function main() {
     }
   }
 
-  assert(checkedDates.has('2026-12-22'), '索引中缺少 2026-12-22 資料');
+  if (isDefaultDataDir || !customDataDir) {
+    assert(checkedDates.has('2026-12-22'), '索引中缺少 2026-12-22 資料');
+  }
 
-  // 嚴格掃描 data/*.json 內所有檔案，確保零個禁止關鍵字與 email 殘留
-  const allJsonFiles = fs.readdirSync(DATA_DIR).filter((name) => name.endsWith('.json'));
+  // 嚴格掃描目錄內所有 *.json 檔案，確保零個禁止關鍵字與 email 殘留
+  const allJsonFiles = fs.readdirSync(dataDir).filter((name) => name.endsWith('.json')).sort();
   let scannedFiles = 0;
 
   for (const filename of allJsonFiles) {
-    const content = fs.readFileSync(path.join(DATA_DIR, filename), 'utf8');
+    if (/^\d{4}-\d{2}-\d{2}\.json$/.test(filename)) {
+      const dateStr = filename.replace(/\.json$/, '');
+      assert(checkedDates.has(dateStr), `資料檔 ${filename} 未被收錄於 index.json`);
+    }
+
+    const content = fs.readFileSync(path.join(dataDir, filename), 'utf8');
     scannedFiles += 1;
     const violations = findPrivacyViolations(content);
     if (violations.length > 0) {
-      failures.push(`隱私違規（data/${filename}）：${violations.join('、')}`);
+      failures.push(`隱私違規（${filename}）：${violations.join('、')}`);
     }
   }
 
@@ -153,13 +204,14 @@ function main() {
     reportAndExit();
   }
 
-  const sample = checkedDates.get('2026-12-22');
+  const summaryDate = checkedDates.has('2026-12-22') ? '2026-12-22' : indexData.latest;
+  const sample = checkedDates.get(summaryDate);
   const hnCategories = [...new Set(sample.channels.hn.items.map((i) => i.category))];
 
   console.log('✅ JSON 語法與結構驗證通過');
   console.log(`✅ 已檢查 ${allJsonFiles.length} 個資料檔案（${allJsonFiles.join(', ')}）`);
   console.log(
-    `✅ 2026-12-22 頻道條目驗證通過：市場 ${sample.channels.market.items.length} 則｜遊戲 ${sample.channels.game.items.length} 則｜HN ${sample.channels.hn.items.length} 則（含 3 則重大消息、5 則深讀、${hnCategories.length} 種分類）`
+    `✅ ${summaryDate} 頻道條目驗證通過：市場 ${sample.channels.market.items.length} 則｜遊戲 ${sample.channels.game.items.length} 則｜HN ${sample.channels.hn.items.length} 則（含 ${sample.channels.hn.items.filter((i) => i.meta?.isBreaking).length} 則重大消息、${sample.channels.hn.items.filter((i) => i.meta?.isDeepRead).length} 則深讀、${hnCategories.length} 種分類）`
   );
   console.log(
     `✅ 嚴格隱私淨化驗證通過：已掃描 ${scannedFiles} 個檔案、比對 ${FORBIDDEN_TOKENS.length} 組禁止關鍵字與 email 格式，結果 0 筆外洩。`

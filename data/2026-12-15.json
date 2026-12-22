@@ -1,0 +1,980 @@
+{
+  "date": "2026-12-15",
+  "title": "每日雷達｜2026-12-15",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-15 07:20（Asia/Taipei）",
+      "highlights": [
+        "美股三大指數跌逾 1%，AI 交易再度承壓",
+        "Oracle 雲端與 AI 需求強勁，財測高於預期",
+        "NVIDIA 出口合規與下游融資疑慮持續"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-9",
+            "market-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股三大指數跌逾 1%，AI 交易再度承壓",
+          "summary": "道瓊跌 1.01%、S&P 500 跌 1.15%、Nasdaq 跌 1.18%；科技與晶片股領跌，SOX 跌 3.1%。市場焦點仍是 AI 融資與出口合規風險。",
+          "url": "https://www.reuters.com/business/us-stock-futures-muted-ai-stocks-steady-after-selloff-2026-12-14/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Oracle 雲端與 AI 需求強勁，財測高於預期",
+          "summary": "Oracle Q2 FY27 營收 221 億美元、年增 38%；雲端營收年增 80%，IaaS 年增 146%，RPO 達 6,380 億美元，並維持 FY27 營收逾 900 億美元展望。",
+          "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx",
+          "meta": {
+            "sourceDomain": "investor.oracle.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "NVIDIA 出口合規與下游融資疑慮持續",
+          "summary": "NVIDIA 跌 3.1%；市場同時消化出口管制調查與 NVIDIA 首度揭示的 AI 融資風險，Nscale 也因融資壓力暫停西維吉尼亞資料中心。",
+          "url": "https://www.reuters.com/business/us-stock-futures-muted-ai-stocks-steady-after-selloff-2026-12-14/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股收漲 0.58%，半導體與科技股支撐",
+          "summary": "加權指數收 37,028.17 點；半導體類股漲 1.40%、科技類股漲 1.29%，但市場對美國可能收緊 AI 晶片對中出口限制仍保持謹慎。",
+          "url": "https://www.twse.com.tw/en/exchangeReport/MI_INDEX?response=html&type=ALLBUT0999",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "港股科技股領漲，恒生科技指數升約 2%",
+          "summary": "恒指收 22,332 點、升 0.5%；恒生科技指數收 3,632 點、升 2.0%。北京維穩表態與中美峰會預期改善風險偏好。",
+          "url": "https://news.rthk.hk/rthk/en/component/k2/1881465-20261214.htm",
+          "meta": {
+            "sourceDomain": "news.rthk.hk"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美債殖利率回落，但市場仍押注 Fed 偏鷹",
+          "summary": "10 年期美債殖利率回落至約 4.88%，油價走低緩和部分通膨壓力；但市場仍高度關注明年升息風險，利率敏感型成長股估值壓力尚未解除。",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美元兌日圓升至四個月高位附近",
+          "summary": "市場對美國利率維持高檔的預期推升美元，兌日圓約 161.98；強勢美元仍會影響跨市場資金流與非美元資產換算。",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "布蘭特原油自四個月低點小幅反彈",
+          "summary": "布蘭特原油回升約 0.3%至每桶 85 美元附近，但市場仍評估地緣風險降溫與明年供給過剩可能。",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "中國國家統計局發布 11 月工業生產、固定資產投資、房地產與零售等月度數據",
+          "summary": "中國國家統計局發布 11 月工業生產、固定資產投資、房地產與零售等月度數據。 https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+          "url": "",
+          "meta": {
+            "time": "2026-12-15 10:00（台北）",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 BLS 公布 11 月 PPI；同時紐約 Fed 公布 12 月 Empire State Manufacturing Survey",
+          "summary": "美國 BLS 公布 11 月 PPI；同時紐約 Fed 公布 12 月 Empire State Manufacturing Survey。 https://www.bls.gov/schedule/2026/ https://www.newyorkfed.org/regional-economy/calendar",
+          "url": "",
+          "meta": {
+            "time": "2026-12-15 21:30（台北）",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-15 07:31（Asia/Taipei）",
+      "highlights": [
+        "12 月 16 日 02:00｜《Halo: Campaign Evolved》Firefight Winter Update",
+        "來源：https://news.xbox.com/en-us/2026/12/14/halo-campaign-evolved-firefight-release-date/",
+        "12 月 17 日｜《Fortnite Reload》Doomsday Island",
+        "來源：https://www.fortnite.com/news/doomsday-descends-into-fortnite-reload",
+        "12 月 17 日｜《Nioh 3》第二部 DLC「Bloody Insurrection」於 PS5、PC 推出",
+        "來源：https://www.koeitecmoamerica.com/news/koei-tecmo-celebrates-the-10th-anniversary-of-the-nioh-franchise-by-announcing-bloody-insurrection-dlc-and-nioh-3-complete-edition/",
+        "12 月 18 日 02:00｜Steam 冬季特賣開始（官方標示 12 月 17 日 10:00 PT）",
+        "來源：https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "🆕新作與更新",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🔥服務型遊戲",
+          "itemIds": [
+            "game-6",
+            "game-7"
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "📈玩家熱度",
+          "itemIds": [
+            "game-8"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-11"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-9",
+            "game-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《暗黑破壞神 IV》3.3.1 更新檔公布",
+          "summary": "全平台更新集中修正泰瑞爾的險局賽季流程、職業異常、憎恨之王主線卡關，以及穩定性、效能與介面問題。",
+          "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《英雄聯盟》今日無重大更新",
+          "summary": "近 24 小時官方未見新 Patch、Hotfix、新英雄、賽季或 Roadmap 公告；未以舊聞填充。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "🆕新作與更新",
+          "title": "《Silver Palace》正式推出",
+          "summary": "免費開放世界偵探動作 RPG 已於 Android、iOS、PC 與 PS5 上線；官方稱預先註冊超過 3,500 萬。",
+          "url": "https://www.gamespress.com/Silver-Palace-Officially-Launches-Today",
+          "meta": {
+            "sourceDomain": "gamespress.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "🆕新作與更新",
+          "title": "《Halo: Campaign Evolved》公布 Firefight Winter Update",
+          "summary": "免費更新將於台北時間 12 月 16 日 02:00 上線，帶來最多 4 人線上合作、跨平台遊玩、10 張地圖與 27 項成就。",
+          "url": "https://news.xbox.com/en-us/2026/12/14/halo-campaign-evolved-firefight-release-date/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-2",
+          "sectionTitle": "🆕新作與更新",
+          "title": "《Hollow Knight: Silksong》Patch 1.1.33404 上線",
+          "summary": "小型修補集中處理 Sea of Sorrow 的越界、機關、頭目、地圖、傷害判定與音效問題。",
+          "url": "https://store.steampowered.com/news/app/1030300/view/679643473055319888",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-3",
+          "sectionTitle": "🔥服務型遊戲",
+          "title": "《Fortnite Reload》Doomsday Island 12 月 17 日開戰",
+          "summary": "玩家可選擇 Avengers 或 Doctor Doom 陣營，累積分數解鎖裝備，並爭奪 Cauldron 變身 Ultra Doom。",
+          "url": "https://www.fortnite.com/news/doomsday-descends-into-fortnite-reload",
+          "meta": {
+            "sourceDomain": "fortnite.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-3",
+          "sectionTitle": "🔥服務型遊戲",
+          "title": "《Apex Legends》說明 Nemesis／C.A.R. 削弱依據",
+          "summary": "官方表示調整前約 14% 玩家使用這組武器；削弱後兩者依賴度下降，其他武器使用率上升。",
+          "url": "https://store.steampowered.com/news/app/1172470",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "section-4",
+          "sectionTitle": "📈玩家熱度",
+          "title": "《Path of Exile 2》正式版首週末全平台同上達 95.8 萬",
+          "summary": "開發商公布 12 月 14 日跨平台同上人數達 958,000，並表示仍在監看正式版推出後的回饋與問題。",
+          "url": "https://store.steampowered.com/news/app/2694490/view/561424071056688756?l=english",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "《Nioh 3》第二部 DLC「Bloody Insurrection」",
+          "summary": "12 月 17 日於 PS5 與 PC 推出，加入島原舞台、新武技、最高難度與終局戰場內容。",
+          "url": "https://www.koeitecmoamerica.com/news/koei-tecmo-celebrates-the-10th-anniversary-of-the-nioh-franchise-by-announcing-bloody-insurrection-dlc-and-nioh-3-complete-edition/",
+          "meta": {
+            "sourceDomain": "koeitecmoamerica.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Steam 冬季特賣",
+          "summary": "官方排程為 12 月 17 日 10:00 PT 至 2027 年 1 月 4 日 10:00 PT，台北時間 12 月 18 日 02:00 開始。",
+          "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale",
+          "meta": {
+            "sourceDomain": "partner.steamgames.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《Path of Exile 2》",
+          "summary": "適合：喜歡深度配裝、打寶、長線養成與高難度 ARPG 的玩家。 新理由：1.0 正式版已推出，且首週末跨平台同上接近百萬，社群與組隊活躍度高。 主要缺點：系統複雜、學習成本高，正式版初期仍可能遇到待修問題。 《Silver Palace》 適合：想玩免費、跨手機／PC／PS5、帶偵探題材與動作戰鬥的新作玩家。 新理由：剛於 12 月 14 日全球上線，可直接判斷實機體驗。 主要缺點：採免費遊玩與抽取資源模式，長期內容品質與營運節奏仍待觀察。",
+          "url": "https://store.steampowered.com/app/2694490/Path_of_Exile_2/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "store.steampowered.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-15 07:45（Asia/Taipei）",
+      "highlights": [
+        "1. OpenAI 推出 Skydive：在 macOS 上以語音／文字即時操作電腦，官方稱 OSWorld 任務時間約由 11 分鐘降至 2 分鐘。",
+        "來源：https://openai.com/index/meet-skydive/",
+        "HN：https://news.ycombinator.com/item?id=50895017",
+        "2. DeepSeek-V4.1-Flash-1214 上線：主打平行工具呼叫、長程 Agent 與 Computer Use，API 名稱與價格不變；效能數字為官方自報。",
+        "來源：https://api-docs.deepseek.com/zh-cn/updates/",
+        "HN：https://news.ycombinator.com/item?id=50889013",
+        "3. HCP Terraform 未授權存取事件延續：HashiCorp 官方狀態頁在擷取時仍列為進行中，影響 HCP Terraform 與 Waypoint。",
+        "來源：https://status.hashicorp.com/",
+        "HN：https://news.ycombinator.com/item?id=50889233"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 OpenAI 發表即時電腦操作介面 Skydive",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenAI 推出可用語音或文字即時操作 macOS 應用程式的 Skydive，主打更快的電腦操作與隨時人工接管。 分類：AI／LLM／Agent；873 Points／820 Comments。HN 討論：https://news.ycombinator.com/item?id=50895017",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openai.com/index/meet-skydive/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 DeepSeek 更新 V4.1 Flash 1214 版",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "DeepSeek 將網頁、App 與 API 的 Flash 模型更新至 1214 版，強化 Agent、平行工具呼叫與電腦操作。 分類：AI／LLM／Agent；1773 Points／770 Comments。HN 討論：https://news.ycombinator.com/item?id=50889013",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "api-docs.deepseek.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 MacBook 動作感測器可能洩漏鍵盤輸入",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "研究原型利用 Apple Silicon MacBook 的加速度計與陀螺儀震動推測按鍵；結果有潛力但目前僅測一名使用者與一台 M5 MacBook Air。 分類：資安；114 Points／38 Comments。HN 討論：https://news.ycombinator.com/item?id=50896804",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/ds-kimi/keytremor",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 Oxide 如何進行技術審查",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Oxide 分享其技術設計與審查流程。 分類：軟體開發；93 Points／25 Comments。HN 討論：https://news.ycombinator.com/item?id=50895419",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://rfd.shared.oxide.computer/rfd/0801",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "rfd.shared.oxide.computer"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 網站失去「首頁」意味著什麼",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章以「沒有首頁」討論當代網路發布與平台化體驗。 分類：網路及其他；263 Points／97 Comments。HN 討論：https://news.ycombinator.com/item?id=50894248",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ethanmarcotte.com/wrote/no-home/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ethanmarcotte.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 Google 推出 Gemini Agent",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Google 介紹可主動協助處理多步任務的 Gemini Agent。 分類：AI／LLM／Agent；357 Points／190 Comments。HN 討論：https://news.ycombinator.com/item?id=50893169",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://gemini.google/overview/agent/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "gemini.google"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 法國財政部資訊系統遭未授權存取",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：法國財政部公告其資訊系統遭未授權存取。 分類：資安；60 Points／8 Comments。HN 討論：https://news.ycombinator.com/item?id=50897197",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "presse.economie.gouv.fr"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 回顧：如何把 GTA Online 載入時間縮短 70%",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：2021 年技術文章回顧 GTA Online 載入瓶頸與最佳化。 分類：遊戲；222 Points／90 Comments。HN 討論：https://news.ycombinator.com/item?id=50893962",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nee.lv"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 調查：Kryptos Logic 程式碼被用於 Predator 間諜軟體",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：調查報導指稱美國資安公司程式碼成為 Predator 間諜軟體的一部分。 分類：資安；190 Points／20 Comments。HN 討論：https://news.ycombinator.com/item?id=50893491",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lighthousereports.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 非官方 Arm 指令集網站獲准繼續營運",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：站長表示已取得 Arm 許可，可繼續維護其指令集參考網站。 分類：硬體；625 Points／77 Comments。HN 討論：https://news.ycombinator.com/item?id=50894458",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arm.jonpalmisc.com/?date=20261214",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arm.jonpalmisc.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 遭入侵後重新檢視本機安全",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者分享遭入侵後加強本機開發環境安全的經驗。 分類：資安；123 Points／44 Comments。HN 討論：https://news.ycombinator.com/item?id=50895210",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mrlokans.work"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 以模擬方式重現 iOS 與 Android",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Peach 說明其行動裝置模擬方法與設計理由。 分類：軟體開發；127 Points／17 Comments。HN 討論：https://news.ycombinator.com/item?id=50894740",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://peachsim.com/why",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "peachsim.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 HCP Terraform 事件延續至週末後",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "HashiCorp 官方狀態頁仍列出 HCP Terraform 環境遭未授權存取，服務復原工作持續進行。 分類：資安；518 Points／322 Comments。HN 討論：https://news.ycombinator.com/item?id=50889233",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://status.hashicorp.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "status.hashicorp.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 Microsoft 365 發生服務降級",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Microsoft 服務狀態頁顯示 Microsoft 365 服務降級。 分類：科技產業；242 Points／101 Comments。HN 討論：https://news.ycombinator.com/item?id=50891222",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://status.cloud.microsoft/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "status.cloud.microsoft"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 互動式螞蟻群落模擬",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：一個可互動觀察螞蟻群體行為的網頁模擬。 分類：科學；72 Points／22 Comments。HN 討論：https://news.ycombinator.com/item?id=50896194",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://antcolonysimulation.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "antcolonysimulation.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 Show HN：開源模型後訓練工具 Grad",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Grad 提供訓練、評估與部署任務專用模型的開源後訓練堆疊。 分類：AI／LLM／Agent；135 Points／14 Comments。HN 討論：https://news.ycombinator.com/item?id=50893397",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/gradiated/grad",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 Antigravity CLI 小型日誌造成 287GB 寫入",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Issue 指稱背景任務日誌每秒被完整重寫，約 3.5 小時產生 287GB 寫入。 分類：軟體開發；464 Points／193 Comments。HN 討論：https://news.ycombinator.com/item?id=50888073",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 Launch HN：讓網路上的 Agent 互相通訊",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：AgentJam 主打讓不同網站與服務上的 Agent 直接互通。 分類：AI／LLM／Agent；54 Points／33 Comments。HN 討論：https://news.ycombinator.com/item?id=50891739",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://agentjam.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "agentjam.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 如何在 RTF 中使用中繼資料",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章探討 RTF 文件中的中繼資料處理。 分類：軟體開發；6 Points／0 Comments。HN 討論：https://news.ycombinator.com/item?id=50870150",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://eclecticlight.co/2026/12/12/using-metadata-in-rtf/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "eclecticlight.co"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 橙劑暴露與越戰退伍軍人骨髓增生異常症候群風險相關",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：醫學新聞指出橙劑暴露與越戰退伍軍人的骨髓增生異常症候群較高機率相關。 分類：科學；98 Points／69 Comments。HN 討論：https://news.ycombinator.com/item?id=50892628",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.med.miami.edu"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 AI 如何影響哈佛 Math 55",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：WSJ 報導 AI 對哈佛高難度數學課程 Math 55 的影響；原文可能受付費牆限制。 分類：AI／LLM／Agent；64 Points／65 Comments。HN 討論：https://news.ycombinator.com/item?id=50886353",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "wsj.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 GPUI Kit 1.0 發布",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Longbridge 發布 GPUI Kit 1.0。 分類：軟體開發；175 Points／45 Comments。HN 討論：https://news.ycombinator.com/item?id=50890140",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/longbridge/gpui-kit/releases/tag/v1.0.0",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#23 LLM 記憶體需求計算器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：互動工具用來估算不同 LLM 架構與設定的記憶體需求。 分類：AI／LLM／Agent；5 Points／0 Comments。HN 討論：https://news.ycombinator.com/item?id=50891904",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "sebastianraschka.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#24 18 世紀對閱讀小說的道德恐慌",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章回顧 18 世紀歐洲對小說閱讀風潮的社會焦慮。 分類：網路及其他；58 Points／54 Comments。HN 討論：https://news.ycombinator.com/item?id=50830528",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.openculture.com/2026/12/when-a-reading-plague-swept-across-18th-century-europe.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openculture.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#25 不用神經網路生成影像的機率方法",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者提出以機率方法、而非神經網路生成影像。 分類：科學；52 Points／5 Comments。HN 討論：https://news.ycombinator.com/item?id=50855993",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://medium.com/@sofiane.beloucif.contact/generating-images-without-neural-networks-a-probabilistic-approach-3a4ed5771a69",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "medium.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#26 Postgres 資料庫分支的實作思路",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章討論 PostgreSQL 資料庫分支的設計與實作。 分類：軟體開發；21 Points／0 Comments。HN 討論：https://news.ycombinator.com/item?id=50825167",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://boringsql.com/posts/how-postgresql-branching/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "boringsql.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#27 用攝影機資料二極體向離線電腦單向傳輸",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者以攝影機建立單向資料通道，把資訊送入離線電腦。 分類：資安；37 Points／11 Comments。HN 討論：https://news.ycombinator.com/item?id=50867840",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://dataswamp.org/~solene/2026-12-09-offline-computer-data-diode.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "dataswamp.org"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#28 倡議反對對開放模型施加身分查驗",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：倡議網站呼籲美國國會反對對開放模型下載或存取實施身分查驗。 分類：AI／LLM／Agent；383 Points／71 Comments。HN 討論：https://news.ycombinator.com/item?id=50892409",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://osaidefense.org/campaigns/stop-the-trace-act/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "osaidefense.org"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "#29 回顧：科學界的德語傳統",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：2006 年文章回顧德語在科學傳統中的角色。 分類：科學；18 Points／11 Comments。HN 討論：https://news.ycombinator.com/item?id=50851329",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.science.org/content/blog-post/german-anyone",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "science.org"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "#30 開發者指控 GitHub Sponsors 延遲支付開源贊助款",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者指稱 GitHub Sponsors 的人工付款狀態錯誤導致多名開發者款項延遲或未付；這是作者蒐集的個案，尚非 GitHub 官方調查結論。 分類：科技產業；1635 Points／257 Comments。HN 討論：https://news.ycombinator.com/item?id=50888574",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tadhglewis.dev"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,958 @@
+{
+  "date": "2026-12-10",
+  "title": "每日雷達｜2026-12-10",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-10 07:23（Asia/Taipei）",
+      "highlights": [
+        "今日市場結論：AI 資本支出訊號仍強，但 Fed 升息與偏高利率路徑提高估值折現壓力；應區分公司基本面與單日價格波動。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-5",
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11",
+            "market-12"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Fed 升息 1 碼，政策利率升至 4.00%–4.25%",
+          "summary": "消息：FOMC 12/9 一致決議升息 25 個基點，並重申通膨仍偏高、經濟活動維持強勁。推論：利率敏感型估值仍受壓，市場焦點轉向 2027 年是否持續升息。",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Fed 上修成長、通膨與利率路徑",
+          "summary": "消息：Fed 中位預測為 2026 年 GDP +2.9%、PCE +3.7%；2027 年 GDP +2.5%、PCE +2.4%，2027 年底政策利率 4.6%。推論：成長韌性與通膨黏性並存，風險資產可能面臨更久的高利率折現環境。",
+          "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf#page=5",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Google 將 Gemini 企業代理擴大至全球與 Workspace",
+          "summary": "消息：Gemini agent for business 進入 Workspace 與 Gmail AI Inbox，並串接 20 多個夥伴及 300 多個 MCP connectors。",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+          "meta": {
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "中國 CPI 溫和、PPI 高漲，需求與成本訊號分化",
+          "summary": "消息：11 月 CPI 年增 0.6%、月減 0.2%，核心 CPI 年增 0.8%；PPI 年增 5.3%、月減 0.3%。推論：消費端仍偏弱，但上游能源與原料成本壓力明顯，對港股與中國供應鏈不是單一方向訊號。",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "meta": {
+            "sourceDomain": "stats.gov.cn"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美股近乎持平，美債殖利率反而下滑",
+          "summary": "S&P 500 收 7,258.07、日升 0.01%，Nasdaq 升 0.16%；10 年期美債殖利率降約 7.7 個基點至 4.931%。市場對升息本身已有預期，但後續利率路徑仍是主要變數。",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-09/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股與科技股走弱",
+          "summary": "恒生指數 12/9 收 22,443.29、跌 0.49%；恒生科技指數收 3,523.02、跌 0.73%。在中國價格訊號分化與利率環境偏緊下，短線風險偏好仍保守。",
+          "url": "https://www.hkex.com.hk/?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "SEMI：2028 年全球半導體設備銷售額估達 2,790 億美元",
+          "summary": "SEMI 預估 AI 將推動前段與後段設備投資，產業設備銷售額可望連續五年創新高。這是中長期產能與先進封裝需求的正向產業訊號。",
+          "url": "https://www.semi.org/zh/news-media-press/member-press-releases",
+          "meta": {
+            "sourceDomain": "semi.org"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "GlobalFoundries 獲美國 3 億美元矽光子研發獎助",
+          "summary": "美國商務部與 GlobalFoundries 敲定五年期 3 億美元研發獎助，用於矽光子與先進封裝，目標服務 AI、資料中心與先進運算。",
+          "url": "https://gf.com/news-and-events/news/globalfoundries-and-u-s-department-of-commerce-finalize-300-million-rd-award-to-advance-american-silicon-photonics-leadership/",
+          "meta": {
+            "sourceDomain": "gf.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "今日市場結論",
+          "summary": "AI 資本支出訊號仍強，但 Fed 升息與偏高利率路徑提高估值折現壓力；應區分公司基本面與單日價格波動。",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "台積電公布 2026 年 11 月營收",
+          "summary": "台積電公布 2026 年 11 月營收。 https://investor.tsmc.com/english/financial-calendar",
+          "url": "",
+          "meta": {
+            "time": "12/10 13:30（台北）",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國公布 2026 年 11 月 CPI",
+          "summary": "美國公布 2026 年 11 月 CPI。 https://www.bls.gov/schedule/news_release/cpi.htm",
+          "url": "",
+          "meta": {
+            "time": "12/10 21:30（台北）",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "Broadcom 參加 Barclays Global Technology Conference",
+          "summary": "Broadcom 參加 Barclays Global Technology Conference。 https://investors.broadcom.com/",
+          "url": "",
+          "meta": {
+            "time": "12/11 03:40（台北）",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-10 07:30（Asia/Taipei）",
+      "highlights": [
+        "12/11 17:00（台北）：Marvel Rivals 11.5 開始更新，預計維護 2 小時。",
+        "https://www.marvelrivals.com/gameupdate/20261209/41548_1322474.html",
+        "12/11 19:00、12/12 19:00、12/13 17:00（台北）：PUBG UNITED／PMGC 2026 總決賽三日賽程。",
+        "https://pubgesports.com/en/news/11434",
+        "12/17：LOL 2026 Year-in-Review 預定寄送給已確認電子郵件設定的玩家。",
+        "https://www.leagueoflegends.com/en-us/news/game-updates/"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰新內容／更新",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🏆賽事",
+          "itemIds": [
+            "game-7"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-8"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4：今日無重大更新",
+          "summary": "近 24 小時未見 Blizzard 官方新增 Patch、Hotfix、賽季、PTR、DLC 或 Roadmap 公告；不以 12 月 1 日的 3.3.0 舊更新填充。",
+          "url": "https://news.blizzard.com/en-us/feed/diablo-4",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LOL 26.24：2026 年最後一版更新已上線",
+          "summary": "26.24 調整召喚峽谷英雄、ARAM: Mayhem 增幅與 Classic 平衡／錯誤，並在 12 月 9 日推出 Santa Yorick、Snow Day Volibear、Victorious Riven、Winter Wonder Nami。",
+          "url": "https://www.leagueoflegends.com/en-au/news/game-updates/league-of-legends-patch-26-24-notes/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "📰新內容／更新",
+          "title": "Marvel Rivals 11.5 公布 Dracula 與冬季活動",
+          "summary": "11.5 將於 12 月 11 日 17:00（台北）開始更新、預計維護 2 小時；Dracula 加入，Merry Winter Night 活動可取得免費 Gorr 造型，並新增控制器智慧快捷聊天測試。",
+          "url": "https://www.marvelrivals.com/gameupdate/20261209/41548_1322474.html",
+          "meta": {
+            "sourceDomain": "marvelrivals.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "📰新內容／更新",
+          "title": "Pokémon Pokopia DLC Part 2 與免費 3.0.0 更新上線",
+          "summary": "Switch 2 的付費 DLC「Dazzling Decorations」加入配件、家具、拍照玩法與更多寶可夢；所有玩家同步可更新免費 3.0.0 版本。",
+          "url": "https://press.pokemon.com/en/Pokemon-Pokopia-Expansion-PassPart-2-Dazzling-Decorations-Available-No",
+          "meta": {
+            "sourceDomain": "press.pokemon.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-2",
+          "sectionTitle": "📰新內容／更新",
+          "title": "Planet Coaster 2 推出 Mechanical Marvels 與免費 Update 13",
+          "summary": "付費 Ride Pack 新增 7 項遊樂設施；免費 Update 13 同步加入表演者配色、PC 舞台燈、路徑 UI 改善與兩首新音樂。",
+          "url": "https://store.steampowered.com/news/app/2688950/view/668383840418398611",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-2",
+          "sectionTitle": "📰新內容／更新",
+          "title": "Riders Republic 第 21 季上線並登陸 Switch 2",
+          "summary": "第 21 季加入 Snowscoot、冬季限時活動與離線 Nomad Mode；Switch 2 版現為 30 FPS，官方表示本季稍後加入目標 40 FPS 的效能模式。",
+          "url": "https://news.ubisoft.com/en-us/article/1cXc0HTA1h5Om7WA46YdSt/riders-republic-season-21-play-on-switch-2-new-snowscoot-toy-offline-mode-and-more",
+          "meta": {
+            "sourceDomain": "news.ubisoft.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-3",
+          "sectionTitle": "🏆賽事",
+          "title": "PUBG MOBILE 全球總決賽 12 月 11–13 日在伊斯坦堡舉行",
+          "summary": "16 支隊伍爭奪 300 萬美元獎金；活動與 PUBG UNITED 合辦，並安排 IVE、OneRepublic 等演出及 2027 年內容預告。",
+          "url": "https://press.levelinfinite.com/en/2026-PUBG-MOBILE-GLOBAL-CHAMPIONSHIP-HEADS-TO-ISTANBUL-WITH-WORLD-CLAS",
+          "meta": {
+            "sourceDomain": "press.levelinfinite.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "Riders Republic",
+          "summary": "適合：想要開放世界極限運動、單人離線遊玩或 Switch 2 隨身體驗的人。 新理由：第 21 季加入 Nomad 離線模式、Snowscoot 與 Switch 2 版。 主要缺點：Switch 2 目前鎖定 30 FPS；40 FPS 效能模式要等本季稍後更新。 Pokémon Pokopia 適合：偏好輕鬆建設、裝飾、拍照與寶可夢互動的玩家。 新理由：DLC Part 2 與免費 3.0.0 更新同步上線。 主要缺點：配件、家具與新玩法的大部分新增內容屬付費 Expansion Pass。",
+          "url": "https://news.ubisoft.com/en-us/article/1cXc0HTA1h5Om7WA46YdSt/riders-republic-season-21-play-on-switch-2-new-snowscoot-toy-offline-mode-and-more",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "news.ubisoft.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-10 07:44（Asia/Taipei）",
+      "highlights": [
+        "1. HashiCorp 確認 HCP Terraform 遭未授權存取",
+        "HashiCorp 12 月 9 日更新指出，HCP Terraform 環境出現未授權存取，調查與服務暫停仍在進行；自管版 Vault、Terraform 等產品目前不在影響範圍。公司表示尚未發現已發布版本遭竄改，並建議檢查活動紀錄、鎖定 Terraform 相依版本及只用官方來源。為何值得看：Terraform 位於雲端基礎設施供應鏈核心，事件影響風險管理與憑證稽核。",
+        "來源：https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+        "HN：https://news.ycombinator.com/item?id=undefined",
+        "2. Microsoft 修補逾 1,300 個漏洞並警告 Exchange 零時差漏洞",
+        "Krebs 報導 Microsoft 2026 年最後一次 Patch Tuesday 處理至少 1,326 個漏洞，其中 105 個被列為重大；Exchange Outlook Web Access 的 CVE-2026-145693 已遭利用，現階段依賴有副作用的緩解措施。另有已遭利用的 Azure API Management 漏洞，受影響組織可能需要輪替 API 憑證。為何值得看：修補量大且同時涉及在野利用、郵件系統與雲端 API 憑證。",
+        "來源：https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+        "HN：https://news.ycombinator.com/item?id=undefined"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 網際網路需要新的加密鎖，但別只讓 NSA 決定",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章主張 AI 輔助密碼分析已提高既有公鑰系統的風險，業界應加速遷移至後量子密碼，並為演算法選擇保留更大安全餘裕。這是作者的安全政策分析，不等同官方弱點公告；文中援引 NSA、OpenAI、Anthropic 與瀏覽器政策變化。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "soghoian.net"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 奧克蘭教室裝設空氣清淨機後，學生缺課減少",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「奧克蘭教室裝設空氣清淨機後，學生缺課減少」；目前為 175 Points、87 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "oaklandside.org"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 Olo：承襲 BeOS 精神的完整 Linux 桌面環境",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Olo：承襲 BeOS 精神的完整 Linux 桌面環境」；目前為 127 Points、68 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://olo-desktop.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "olo-desktop.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 AI 究竟使用多少水與電力？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「AI 究竟使用多少水與電力？」；目前為 98 Points、129 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 HashiCorp 確認 HCP Terraform 遭未授權存取",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "HashiCorp 12 月 9 日更新指出，HCP Terraform 環境出現未授權存取，調查與服務暫停仍在進行；自管版 Vault、Terraform 等產品目前不在影響範圍。公司表示尚未發現已發布版本遭竄改，並建議檢查活動紀錄、鎖定 Terraform 相依版本及只用官方來源。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "discuss.hashicorp.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 Theta：直接以神經網路權重訓練的基礎模型",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Weight Space Labs 發表 30 億參數 Theta，直接把神經網路權重當作資料模態；團隊稱其以 5 萬個精選開放權重模型訓練，可嵌入、重建與在潛在空間最佳化模型。頁面也揭露目前重建後準確率仍低於原模型，成果屬研究展示而非成熟替代方案。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://weightspacelabs.ai/theta/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "weightspacelabs.ai"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 GPUI 已拆分為獨立程式碼倉庫",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「GPUI 已拆分為獨立程式碼倉庫」；目前為 102 Points、21 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://zed.dev/blog/gpui-own-repository",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "zed.dev"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 歐洲降低對美國科技依賴，LibreOffice 下載與捐款增加",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「歐洲降低對美國科技依賴，LibreOffice 下載與捐款增加」；目前為 296 Points、92 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "theregister.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 Elm 的「免費證明」：從型別取得保證",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Elm 的「免費證明」：從型別取得保證」；目前為 143 Points、41 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://elm-lang.org/news/proofs-for-free",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "elm-lang.org"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 訴訟文件稱 Dario Amodei 曾批准從 LibGen 下載 500 萬本書",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「訴訟文件稱 Dario Amodei 曾批准從 LibGen 下載 500 萬本書」；目前為 468 Points、226 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://twitter.com/i/trending/2130681329087906197",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 .NET Framework 漏洞可讓未驗證攻擊者執行程式碼",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「.NET Framework 漏洞可讓未驗證攻擊者執行程式碼」；目前為 24 Points、7 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "radar.cloudflare.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 依靠真菌生存的植物",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「依靠真菌生存的植物」；目前為 38 Points、2 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.mushroom-appreciation.com/mycoheterotrophic-plants.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mushroom-appreciation.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 Backblaze 客戶發現追蹤像素把使用者檔名傳給 LinkedIn",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Backblaze 客戶發現追蹤像素把使用者檔名傳給 LinkedIn」；目前為 106 Points、24 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arstechnica.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 SwiftCrossUI：以 SwiftUI 風格建立跨平台原生應用",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「SwiftCrossUI：以 SwiftUI 風格建立跨平台原生應用」；目前為 154 Points、43 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://swiftcrossui.dev/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "swiftcrossui.dev"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 Ask HN：有哪些學習優良寫作的資源與範例？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Ask HN：有哪些學習優良寫作的資源與範例？」；目前為 227 Points、166 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50820868",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 NearAuth：手機靠近筆電即可作為第二因素",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「NearAuth：手機靠近筆電即可作為第二因素」；目前為 13 Points、12 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nearauth.ai/continuous-authentication",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nearauth.ai"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 英國 AISI：Kimi K3.1 Pro 在新網路靶場接近 Claude Mythos 5",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "英國 AISI 表示，開放權重的 Kimi K3.1 Pro 在三個隔離網路靶場上的整體表現接近 Claude Mythos 5；Kimi 在較簡單靶場完成 3/10 次，較進階靶場完成 1/10 次。兩者都未攻破最難的 Zero Energy 靶場，且測試不等同真實企業網路。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "aisi.gov.uk"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 Zerostack Client SDK：以 Unix 風格建立 Agent 的函式庫",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Zerostack Client SDK：以 Unix 風格建立 Agent 的函式庫」；目前為 11 Points、2 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://crates.io/crates/zerostack-client-sdk",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "crates.io"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 Microsoft 修補逾 1,300 個漏洞並警告 Exchange 零時差漏洞",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Krebs 報導 Microsoft 2026 年最後一次 Patch Tuesday 處理至少 1,326 個漏洞，其中 105 個被列為重大；Exchange Outlook Web Access 的 CVE-2026-145693 已遭利用，現階段依賴有副作用的緩解措施。另有已遭利用的 Azure API Management 漏洞，受影響組織可能需要輪替 API 憑證。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "krebsonsecurity.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 Nvidia 10-Q 季度申報文件",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Nvidia 10-Q 季度申報文件」；目前為 36 Points、14 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.sec.gov/edgar/browse/?CIK=1045810",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "sec.gov"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 理解 VP ≠ VNP 證明",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「理解 VP ≠ VNP 證明」；目前為 108 Points、30 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.daniellowengrub.com/blog/2026/11/29/vnp",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "daniellowengrub.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 量子攻擊可在多數加密貨幣區塊時間內破解橢圓曲線密碼",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「量子攻擊可在多數加密貨幣區塊時間內破解橢圓曲線密碼」；目前為 134 Points、161 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arxiv.org/abs/2612.13694",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arxiv.org"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#23 著色器數學的十個層級",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「著色器數學的十個層級」；目前為 347 Points、77 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://fragcoord.xyz/t/tf1bv2g5",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fragcoord.xyz"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#24 Google AI Ultra 方案擴及符合資格的程式設計 Agent",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Google AI Ultra 方案擴及符合資格的程式設計 Agent」；目前為 16 Points、5 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#25 Show HN：以紙張曲面為基礎、單人打造的建築建模核心",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Show HN：以紙張曲面為基礎、單人打造的建築建模核心」；目前為 12 Points、0 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://commonplace-technologies.github.io/kernel/testbed/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "commonplace-technologies.github.io"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#26 解決 Kubernetes 百萬物件問題",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「解決 Kubernetes 百萬物件問題」；目前為 72 Points、23 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://kyle.cascade.family/posts/solving-the-k8s-1m-problem/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "kyle.cascade.family"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#27 月球反射電子情報：藉月面監測蘇聯雷達",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「月球反射電子情報：藉月面監測蘇聯雷達」；目前為 93 Points、32 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.cia.gov/resources/csi/static/Moon-Bounce-Elint.pdf",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cia.gov"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#28 Anneal：用 Lean 4 形式驗證 Rust 程式",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Anneal：用 Lean 4 形式驗證 Rust 程式」；目前為 739 Points、206 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/google/anneal",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "#29 我們都是可操控角色",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「我們都是可操控角色」；目前為 99 Points、82 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://asteriskmag.com/issues/16/we-are-all-playable-characters",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "asteriskmag.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "#30 Anthropic 嘗試阻止 Claude 被用於破解安全系統",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：首頁標題顯示「Anthropic 嘗試阻止 Claude 被用於破解安全系統」；目前為 200 Points、191 Comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bbc.com"
+          }
+        }
+      ]
+    }
+  }
+}

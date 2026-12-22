@@ -1,0 +1,977 @@
+{
+  "date": "2026-12-12",
+  "title": "每日雷達｜2026-12-12",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-12 07:16（Asia/Taipei）",
+      "highlights": [
+        "高利率延續，AI 需求與融資風險並存：近 72 小時市場呈現通膨邊際放緩、利率仍高、AI 需求強但基建融資約束上升的分化格局，現階段不宜作保證式方向預測。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "聯準會升息 1 碼至 4.00%–4.25%",
+          "summary": "FOMC 一致決議升息 25 個基點，並指出經濟仍強、通膨仍高；高利率將持續壓抑長久期科技資產估值。",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國 11 月 CPI 月減 0.1%，核心月增 0.2%",
+          "summary": "整體 CPI 年增 3.7%、核心年增 2.9%，汽油價格月減 8.6%；通膨邊際緩和，但尚不足以推翻緊縮基調。",
+          "url": "https://www.bls.gov/news.release/cpi.htm",
+          "meta": {
+            "sourceDomain": "bls.gov"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Nscale AI 園區因融資延後暫停施工",
+          "summary": "Nscale 暫停西維吉尼亞 Monarch Compute Campus 工程，預計融資完成後於 2027 年第一季恢復，凸顯 AI 基建的融資與執行風險。",
+          "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Broadcom AI 半導體營收年增 245%",
+          "summary": "2026 財年第四季 AI 半導體營收達 223 億美元，顯示客製加速器與網路需求仍強，但高速成長也提高供應與集中風險。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+          "meta": {
+            "sourceDomain": "sec.gov"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股一週下跌約 10.13%",
+          "summary": "證交所週報顯示風險偏好急降；單週價格修正不應直接等同企業基本面惡化。",
+          "url": "https://wwwc.twse.com.tw/IIH2/en/announce/",
+          "meta": {
+            "sourceDomain": "wwwc.twse.com.tw"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台積電 11 月營收年增 63.5%",
+          "summary": "11 月合併營收新台幣 5,619.07 億元，前 11 月累計營收年增 45.3%，先進製程與 AI 需求仍具支撐。",
+          "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+          "meta": {
+            "sourceDomain": "investor.tsmc.com"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台灣上市非金融保險公司 11 月營收年增 51.98%",
+          "summary": "證交所統計顯示企業營收動能仍強，但產業分布與基期不同，不能直接推論獲利全面同步成長。",
+          "url": "https://wwwc.twse.com.tw/IIH2/en/announce/",
+          "meta": {
+            "sourceDomain": "wwwc.twse.com.tw"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美股止跌回升，油價與長債殖利率回落",
+          "summary": "科技賣壓暫歇，油價與 10 年期美債殖利率下降，短線金融條件稍有舒緩，但尚未確認趨勢反轉。",
+          "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "高利率延續，AI 需求與融資風險並存",
+          "summary": "近 72 小時市場呈現通膨邊際放緩、利率仍高、AI 需求強但基建融資約束上升的分化格局，現階段不宜作保證式方向預測。",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "12 月 12–13 日為週末，美國、台灣、香港現貨市場均休市",
+          "summary": "12 月 12–13 日為週末，美國、台灣、香港現貨市場均休市。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "未查到未來 24 小時內已排定的美國一級總經數據發布；BLS 下一個主要排程為 12 月 15 日 PPI",
+          "summary": "未查到未來 24 小時內已排定的美國一級總經數據發布；BLS 下一個主要排程為 12 月 15 日 PPI。",
+          "url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "bls.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-12 07:31（Asia/Taipei）",
+      "highlights": [
+        "12 月 15 日：PlayStation Plus Extra／Premium 遊戲目錄加入 Astro Bot、Mass Effect Legendary Edition、Dynasty Warriors: Origins 等；Premium 另加入 Ratchet & Clank、Tetris Forever。",
+        "來源：https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more",
+        "12 月 17 日：Riot 預定寄出 2026 League 年度回顧；這是帳號回顧內容，不是遊戲版本更新。",
+        "來源：https://www.leagueoflegends.com/en-us/news/game-updates/",
+        "未查到 Diablo 4 或 LOL 在未來 7 天內已由官方確認的新賽季、PTR、重大 Patch 或新角色上線日。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "🔥重大發表",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "📰更新與 DLC",
+          "itemIds": [
+            "game-8"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-9",
+            "game-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 今日無重大更新",
+          "summary": "過去 24 小時未見 Blizzard 新增 Patch、Hotfix 或賽季公告；最新可驗證 Hotfix 仍為 12 月 8 日的 3.3.0 Hotfix 1，本日不重複列為新消息。",
+          "url": "https://us.forums.blizzard.com/en/d4/t/hotfix-1-december-8-2026-330/273878",
+          "meta": {
+            "sourceDomain": "us.forums.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LOL 獲選 2026 最佳電競遊戲",
+          "summary": "The Game Awards 官方得獎頁將 League of Legends 列為最佳電競遊戲；過去 24 小時未見新的正式 Patch 或 Hotfix。",
+          "url": "https://thegameawards.com/categories/best-esports-game",
+          "meta": {
+            "sourceDomain": "thegameawards.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "🔥重大發表",
+          "title": "GTA VI 奪得 2026 年度遊戲",
+          "summary": "The Game Awards 官方頁面將 Grand Theft Auto VI 列為 2026 年度遊戲得主。",
+          "url": "https://thegameawards.com/categories/game-of-the-year",
+          "meta": {
+            "sourceDomain": "thegameawards.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "🔥重大發表",
+          "title": "BioShock 公布 Memento Mori 與初代重製版",
+          "summary": "2K 公布全新作 BioShock Memento Mori；初代 BioShock 從零重製並預定 2028 年初推出，現有合輯亦免費升級為 Legacy Collection。",
+          "url": "https://newsroom.2k.com/news/a-new-era-of-bioshock-begins-now",
+          "meta": {
+            "sourceDomain": "newsroom.2k.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-2",
+          "sectionTitle": "🔥重大發表",
+          "title": "The Witcher 4 公開新展示",
+          "summary": "新內容進一步展示 Ciri、Cintra 與 Kovir；官方目前未提供近期上市日。",
+          "url": "https://news.xbox.com/en-us/2026/12/10/the-dark-and-vast-lands-of-the-witcher-4/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-2",
+          "sectionTitle": "🔥重大發表",
+          "title": "Spyro: A Realm Beyond 確定 2027 年 4 月 2 日推出",
+          "summary": "新作採系列首次完整開放世界與自由飛行設計，舞台 Emestria 是 Toys for Bob 至今打造的最大世界。",
+          "url": "https://news.xbox.com/en-us/2026/12/10/spyro-a-realm-beyond-arrives-april-2-2027/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-2",
+          "sectionTitle": "🔥重大發表",
+          "title": "The Simpsons: Hit & Run 重製版回歸",
+          "summary": "Beenox 負責重製，預定 2027 年夏季登上 Xbox Series X|S、PS5、Nintendo Switch 2 與 Steam。",
+          "url": "https://news.xbox.com/en-us/2026/12/10/the-simpsons-hit-run-returns-summer-2027/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "section-3",
+          "sectionTitle": "📰更新與 DLC",
+          "title": "Forza Horizon 6: Racers Paradise 1 月 21 日推出",
+          "summary": "沖繩擴充加入四條競賽路線、新 Knockout 賽事、10 輛新車；同日免費更新會加入車底燈、塗裝與顯示改善。",
+          "url": "https://news.xbox.com/en-us/2026/12/10/forza-horizon-6-dlc-racers-paradise/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "PlayStation Plus 12 月 15 日更新遊戲目錄",
+          "summary": "Extra 與 Premium 將加入 Astro Bot、Mass Effect Legendary Edition、Dynasty Warriors: Origins 等作品。",
+          "url": "https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "LOL 2026 年度回顧預定 12 月 17 日寄出",
+          "summary": "Riot 預定寄送玩家帳號年度回顧；這不是版本更新或新角色上線。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-12 07:53（Asia/Taipei）",
+      "highlights": [
+        "#1 GPT-6.3 Astra 正式發布",
+        "原文：GPT-6.3 Astra",
+        "分類：AI／LLM／Agent｜957 Points｜543 Comments",
+        "摘要：OpenAI 發布 GPT-6.3 Astra，定位為程式設計、視覺與專業工作的旗艦模型；官方列出 Terminal-Bench 4.1 為 67.3%、Code Migration 為 89.6%，並加入原生音訊／影片理解與可長時間持續工作的 persistent mode。Plus、Pro、Business、Edu、Enterprise 與 API 逐步推出，API 價格維持 6.2 水準。",
+        "原文連結：https://openai.com/index/introducing-gpt-6-3-astra/",
+        "HN 討論：https://news.ycombinator.com/item?id=50857431",
+        "#20 DeepSeek 考慮以 2,500 億美元估值 IPO，最快 2 月申報",
+        "原文：DeepSeek weighs $250B IPO, filing by February",
+        "分類：投資｜456 Points｜435 Comments",
+        "摘要：Reuters 引述消息人士稱，DeepSeek 考慮以約 2,500 億美元估值 IPO，最快 2 月 6 日前申報上海上市，可能在 2027 年中登陸科創板。估值與時間表尚未定案，公司未回應，應視為消息人士報導而非已確認上市計畫。",
+        "原文連結：https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+        "HN 討論：https://news.ycombinator.com/item?id=50836838",
+        "#26 全球護照、簽證與移民系統遭入侵的研究揭露",
+        "原文：Compromising Global Passport, Visa and Immigration Systems",
+        "分類：資安｜461 Points｜160 Comments",
+        "摘要：研究者披露奈及利亞、衣索比亞、斐濟、斯里蘭卡、尚比亞與迦納移民系統的重大漏洞，涉及護照、簽證與申請資料；文中稱漏洞均已修復，敏感資料已遮蔽，現無持續威脅。研究於 12 月 10 日 Black Hat Europe 發表，屬已修補後的負責任揭露。",
+        "原文連結：https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+        "HN 討論：https://news.ycombinator.com/item?id=50850084"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 GPT-6.3 Astra 正式發布",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenAI 發布 GPT-6.3 Astra，定位為程式設計、視覺與專業工作的旗艦模型；官方列出 Terminal-Bench 4.1 為 67.3%、Code Migration 為 89.6%，並加入原生音訊／影片理解與可長時間持續工作的 persistent mode。Plus、Pro、Business、Edu、Enterprise 與 API 逐步推出，API 價格維持 6.2 水準。｜957 Points／543 Comments｜分類：AI／LLM／Agent",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 Portable Markdown：PDF 的替代方案",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁條目介紹 Portable Markdown，主張作為 PDF 的替代方案。僅標題／HN 資訊，未核實原文。｜105 Points／49 Comments｜分類：軟體開發",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://portablemarkdown.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "portablemarkdown.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 Cosmopolitan v5.0.0 發布",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁條目指向 Cosmopolitan v5.0.0 發布頁。僅標題／HN 資訊，未核實原文。｜24 Points／3 Comments｜分類：軟體開發",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 Show HN：我為孩子打造了一台復古遊戲機",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者展示為孩子打造的復古遊戲主機。僅標題／HN 資訊，未核實原文。｜40 Points／8 Comments｜分類：遊戲",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://simedw.com/2026/12/10/skiva-retro-console/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "simedw.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 Jank 更名為 ClojureNative",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Jank 專案宣布更名為 ClojureNative。僅標題／HN 資訊，未核實原文。｜242 Points／49 Comments｜分類：軟體開發",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://jank-lang.org/blog/2026/12/11-clojurenative/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jank-lang.org"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 PostHog 遭到攻擊，以及後續處置",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "PostHog 發布遭攻擊及後續處置說明。僅標題／HN 資訊，未核實原文。｜26 Points／10 Comments｜分類：資安",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "posthog.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 OpenFace：開源 AI 模型的永久保存庫",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenFace 提供 MIT 授權、非商業、無中央儲存的開源模型保存方案，使用 BitTorrent v2、HTTP WebSeeds 與 Hugging Face 相容鏡像，並以 SHA-256 驗證內容。其目標是透過志願節點與 endangered tier，降低模型被下架或原始來源消失的風險。｜841 Points／170 Comments｜分類：AI／LLM／Agent",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openface.co/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openface.co"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 GPT-6.3 Astra 每任務成本約低四倍，評分僅落後 Claude Fable 5.2 一分",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁標題比較 GPT-6.3 Astra 與 Claude Fable 5.2 的評分及每任務成本。僅標題／HN 資訊，未核實原文。｜145 Points／53 Comments｜分類：AI／LLM／Agent",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "artificialanalysis.ai"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 揭露 14 個 Windows 零日漏洞的研究員 MSNightmare 據報身亡",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁標題稱，曾揭露 14 個 Windows 零日漏洞的研究員 MSNightmare 據報身亡。僅標題／HN 資訊，未核實原文。｜441 Points／220 Comments｜分類：資安",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.projectnightcrawler.dev"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 更多人應該做的一件善意小事",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "一篇談論值得更多人實踐之善意行為的文章。僅標題／HN 資訊，未核實原文。｜45 Points／11 Comments｜分類：網路及其他",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "unturnedhovel.bearblog.dev"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 大規模演化策略：超越強化學習的 LLM 微調",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "論文提出在十億參數規模進行完整參數演化策略微調，無需降維，並把它定位為不依賴反向傳播的後訓練替代方案。作者報告其在長時程與延遲獎勵上較穩健、較少 reward hacking，但仍需以完整實驗與後續重現評估。｜165 Points／37 Comments｜分類：AI／LLM／Agent",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arxiv.org/abs/2509.24372",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arxiv.org"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 偵測科學論文中未揭露的隨機數生成",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章討論如何偵測科學論文中未揭露的隨機數生成。僅標題／HN 資訊，未核實原文。｜33 Points／4 Comments｜分類：科學",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://moreisdifferent.blog/p/detecting-random-number-generator",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "moreisdifferent.blog"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 Lean 很酷，但你聽過 Dafny 嗎？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章以 Lean 與 Dafny 為題討論形式驗證工具。僅標題／HN 資訊，未核實原文。｜142 Points／48 Comments｜分類：軟體開發",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "gavinray97.github.io"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 Radius",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁條目標題僅為 Radius，未提供足夠資訊判定內容。僅標題／HN 資訊，未核實原文。｜232 Points／173 Comments｜分類：網路及其他",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://earendil.com/posts/radius/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "earendil.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 IBM 禁止討論 HashiCorp 事件",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁標題稱 IBM 禁止就 HashiCorp 事件進行溝通。僅標題／HN 資訊，未核實原文。｜257 Points／68 Comments｜分類：科技產業",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://twitter.com/GergelyOrosz/status/2131474363119800642",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 密碼學研究人員聯合聲明",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁條目指向一份密碼學研究人員聲明。僅標題／HN 資訊，未核實原文。｜322 Points／83 Comments｜分類：資安",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://cryptography-letter.ai/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cryptography-letter.ai"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 RISC-V ISA 手冊獲 ISO／IEC 26791 國際標準認證",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁標題稱 RISC-V ISA 手冊已獲 ISO／IEC 26791 國際標準認證。僅標題／HN 資訊，未核實原文。｜74 Points／22 Comments｜分類：硬體",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "riscv.org"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 Crush v1.0 發布",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁條目指向 Crush v1.0.0 發布頁。僅標題／HN 資訊，未核實原文。｜160 Points／112 Comments｜分類：軟體開發",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 我的自行車被偷後，我追蹤並找回了它",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者敘述自行車失竊後追蹤並找回的經歷。僅標題／HN 資訊，未核實原文。｜61 Points／67 Comments｜分類：網路及其他",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://duggan.ie/posts/my-bike-was-stolen-i-tracked-it-down-and-got-it-back",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "duggan.ie"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 DeepSeek 考慮以 2,500 億美元估值 IPO，最快 2 月申報",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Reuters 引述消息人士稱，DeepSeek 考慮以約 2,500 億美元估值 IPO，最快 2 月 6 日前申報上海上市，可能在 2027 年中登陸科創板。估值與時間表尚未定案，公司未回應，應視為消息人士報導而非已確認上市計畫。｜456 Points／435 Comments｜分類：投資",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 Dario Amodei 是否想透過 TRACE Act 打擊開放 LLM？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章標題質疑 Dario Amodei 與 TRACE Act 對開放 LLM 的影響；標題帶有明顯立場。僅標題／HN 資訊，未核實原文。｜1754 Points／867 Comments｜分類：AI／LLM／Agent",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "impidev.substack.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 工業網路容錯設計：實戰教訓",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章以工業網路容錯設計的實戰教訓為題。僅標題／HN 資訊，未核實原文。｜48 Points／3 Comments｜分類：網路及其他",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://iiotjob.com/blog/designing-fault-tolerant-industrial-networks-lessons-only-senior-engineers-learn",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "iiotjob.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#23 Ask HN：學習 AI 的技術書籍推薦",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "HN 使用者徵詢學習 AI 的技術書籍推薦。僅標題／HN 資訊，未核實原文。｜87 Points／72 Comments｜分類：AI／LLM／Agent",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50854831",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#24 秘密平方：為何二次型支配物理學？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "文章探討二次型在物理學中的重要性。僅標題／HN 資訊，未核實原文。｜70 Points／46 Comments｜分類：科學",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "galileo-unbound.blog"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#25 Show HN：在瀏覽器中計算丹麥大眾運輸等時圈",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "專案展示在瀏覽器端計算丹麥大眾運輸等時圈。僅標題／HN 資訊，未核實原文。｜48 Points／8 Comments｜分類：軟體開發",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.isochrone.dk/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "isochrone.dk"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#26 全球護照、簽證與移民系統遭入侵的研究揭露",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "研究者披露奈及利亞、衣索比亞、斐濟、斯里蘭卡、尚比亞與迦納移民系統的重大漏洞，涉及護照、簽證與申請資料；文中稱漏洞均已修復，敏感資料已遮蔽，現無持續威脅。研究於 12 月 10 日 Black Hat Europe 發表，屬已修補後的負責任揭露。｜461 Points／160 Comments｜分類：資安",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "eaton-works.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#27 Claude 懷疑我在移除自有 Kindle 書籍的 DRM，因而停止操作",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁標題稱 Claude 因懷疑使用者移除自有 Kindle 書籍 DRM 而停止操作。僅標題／HN 資訊，未核實原文。｜293 Points／232 Comments｜分類：AI／LLM／Agent",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://twitter.com/jcenters/status/2131159012800626885",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#28 260 萬年前人類祖先宰割大象的最早證據",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁標題稱研究發現 260 萬年前人類祖先宰割大象的最早證據。僅標題／HN 資訊，未核實原文。｜81 Points／8 Comments｜分類：科學",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.smithsonianmag.com/smart-news/researchers-in-ethiopia-unearthed-the-earliest-evidence-of-human-ancestors-butchering-an-elephant-2-millions-years-ago-180990020/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "smithsonianmag.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "#29 可降落在帶電電線並從磁場充電的無人機",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "首頁標題介紹可降落於帶電電線並利用磁場充電的無人機。僅標題／HN 資訊，未核實原文。｜89 Points／37 Comments｜分類：硬體",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.adafruit.com/2026/11/18/drones-that-land-on-live-power-lines-and-recharge-from-the-magnetic-field/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.adafruit.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "#30 Tell HN：曾任職 Cursor、MongoDB、Rubrik 的業務開放問答",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "一名曾在 Cursor、MongoDB、Rubrik 從事業務的人開放 AMA。僅標題／HN 資訊，未核實原文。｜34 Points／18 Comments｜分類：科技產業",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50840629",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        }
+      ]
+    }
+  }
+}

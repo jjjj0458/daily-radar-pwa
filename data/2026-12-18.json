@@ -1,0 +1,924 @@
+{
+  "date": "2026-12-18",
+  "title": "每日雷達｜2026-12-18",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-18 07:18（Asia/Taipei）",
+      "highlights": [
+        "AI 資本支出續強，利率與出口管制仍是主要風險：半導體需求與產能投資訊號偏正向，但較高殖利率、出口合規與長期建廠執行風險仍需並列觀察。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-9",
+            "market-10"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-8"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股與 AI／晶片股全面反彈，殖利率同步上升",
+          "summary": "12 月 17 日 S&P 500 上漲 3.19%、Nasdaq 上漲 4.14%；美國 10 年期殖利率也升至 4.979%，顯示風險偏好與資金成本同步走高。",
+          "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-17/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台積電宣布德州 2 奈米晶圓廠",
+          "summary": "台積電規劃在德州 Brazos County 投入 226 億美元建置 2 奈米晶圓廠，土地採購與長交期設備準備已展開。",
+          "url": "https://pr.tsmc.com/english/news/3364",
+          "meta": {
+            "sourceDomain": "pr.tsmc.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美光公布創紀錄季度",
+          "summary": "美光 FY2027 第一季營收 636.1 億美元、GAAP EPS 41.19 美元，並預期下一季再創新高。",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
+          "meta": {
+            "sourceDomain": "investors.micron.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國擬要求高階晶片具備位置追蹤能力",
+          "summary": "美國商務部長表示新規預計數週內推出，要求晶片具備位置驗證或追蹤能力，出口合規可能延伸至硬體層級。",
+          "url": "https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美光投入 250 億美元建立美國 HBM 封裝基地",
+          "summary": "美光規劃在紐約州建置美國首座 HBM 先進封裝基地，2031 年開始生產，並目標 2028 年建立試產銜接能力。",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
+          "meta": {
+            "sourceDomain": "investors.micron.com"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股主要指數分化",
+          "summary": "12 月 17 日恒生指數下跌 0.38%，恒生科技 100 上漲 0.22%，國企指數下跌 0.20%。",
+          "url": "https://www.hkex.com.hk/en?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "Google 發布 Gemini Titanium 網路防禦模型",
+          "summary": "Google 於 12 月 16 日公布 Gemini Titanium，主打 7 項前沿網路防禦能力；此則為超出嚴格 24 小時邊界的重大官方補充。",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "meta": {
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "AI 資本支出續強，利率與出口管制仍是主要風險",
+          "summary": "半導體需求與產能投資訊號偏正向，但較高殖利率、出口合規與長期建廠執行風險仍需並列觀察。",
+          "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-17/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "日本銀行 12 月 18 日發布貨幣政策會議聲明，官方日曆未列固定發布時間",
+          "summary": "日本銀行 12 月 18 日發布貨幣政策會議聲明，官方日曆未列固定發布時間。",
+          "url": "https://www.boj.or.jp/en/about/calendar",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "boj.or.jp"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國勞工統計局預定美東時間 12 月 18 日 10:00（台北時間 23:00）公布州別就業與失業資料，以及 2025 年工作經驗摘要",
+          "summary": "美國勞工統計局預定美東時間 12 月 18 日 10:00（台北時間 23:00）公布州別就業與失業資料，以及 2025 年工作經驗摘要。",
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "bls.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-18 07:34（Asia/Taipei）",
+      "highlights": [
+        "12/18：Diablo 4 Goblin Greedings 已開始；商城免費物品連續三天輪替至 12/20。",
+        "12/18 20:00：Marvel Rivals Avengers: Doomsday Twitch Drops 開始。",
+        "12/19 02:00：Call of Duty: Modern Warfare 4 Season 1.5 限時免費內容開始；至 12/22 02:00 結束。",
+        "12/23 02:00：Diablo 4 Midwinter Blight 開始。",
+        "至 12/20：Xbox Free Play Days 本週末遊戲陣容持續開放。",
+        "至 2027/1/5 02:00：《黑神話：悟空》Steam 全數位版本維持 7 折。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2",
+            "game-3"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰重大更新",
+          "itemIds": [
+            "game-4"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🎁免費與折扣",
+          "itemIds": [
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "🏢產業與活動",
+          "itemIds": [
+            "game-7"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 Midwinter Blight 12 月 23 日回歸",
+          "summary": "紅袍恐懼與 Blightfiends 將進入 Helltide、Infernal Hordes 與地下城；活動自台北時間 12 月 23 日 02:00 至 2027 年 1 月 6 日 02:00。",
+          "url": "https://news.blizzard.com/en-us/article/24322563/brave-the-midwinter-blight",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 Goblin Greedings 今日開始",
+          "summary": "12 月 18 日至 2027 年 1 月 6 日可推進哥布林聲望、取得 Resplendent Spark 與額外低語之樹快取，商城另有連續三天免費物品。",
+          "url": "https://news.blizzard.com/en-us/article/24243642/goblins-and-gifts-galore-in-goblin-greedings",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LOL 2026 個人年度回顧上線",
+          "summary": "Riot 已開放 YearIn.lol 查看 2026 年個人數據；近 24 小時未見新的 Patch、Hotfix、新英雄或重大賽事公告。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "📰重大更新",
+          "title": "Marvel Rivals 加入 Avengers: Doomsday 活動",
+          "summary": "12 月 17 日版本加入冬季活動、新模式、免費 Nightcrawler 造型任務與多項修正；Twitch Drops 將於台北時間 12 月 18 日 20:00 開始。",
+          "url": "https://www.marvelrivals.com/gameupdate/20261216/41548_1323098.html",
+          "meta": {
+            "sourceDomain": "marvelrivals.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-3",
+          "sectionTitle": "🎁免費與折扣",
+          "title": "Xbox Free Play Days 擴大本週末陣容",
+          "summary": "12 月 17–20 日開放 NBA 2K27、Palworld 等遊戲；部分作品不需 Game Pass，Call of Duty Modern Warfare 4 另有 Season 1.5 限時免費內容。",
+          "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-3",
+          "sectionTitle": "🎁免費與折扣",
+          "title": "黑神話悟空 Steam 冬季特賣 7 折",
+          "summary": "標準版、豪華版與豪華升級包折扣 30%，活動至台北時間 2027 年 1 月 5 日 02:00；此次沒有伴隨新內容更新。",
+          "url": "https://store.steampowered.com/news/app/2358720/view/686398872497423247",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-4",
+          "sectionTitle": "🏢產業與活動",
+          "title": "暴雪 2027 上半年恢復開發者 Showcase",
+          "summary": "暴雪各遊戲團隊將在 2027 上半年公布後續內容；下一屆 BlizzCon 已訂於 2028 年 11 月 18–19 日舉行。",
+          "url": "https://news.blizzard.com/en-us/article/24315747/celebrating-2026-thank-you-for-an-incredible-year",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-18 07:44（Asia/Taipei）",
+      "highlights": [
+        "Keycloak 身分代理漏洞可造成帳號接管",
+        "CVE-2026-127227 被 Red Hat 評為 CVSS 9.6 Critical：在設定外部身分代理時，具有效代理帳號的攻擊者可能操控工作階段，登入任意本機帳號，包含 realm 管理員，且不需要受害者密碼或 MFA。Red Hat 表示沒有合適的緩解措施，修補已納入 Keycloak 26.8.3。為何值得看：這是可跨越身分邊界的高衝擊漏洞，使用相關設定的組織應優先升級。",
+        "來源：https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+        "HN：https://news.ycombinator.com/item?id=50942394",
+        "OpenMedia 批評加拿大 C-22 法案削弱隱私與資安保障",
+        "加拿大數位權利團體 OpenMedia 表示，眾議院通過 C-22《Lawful Access Act》時否決多項參議院保障；該團體主張，法案可能透過可續期的秘密命令要求服務商建立監控能力，並允許中繼資料保存最長六個月。這是倡議團體的評估；其亦指出仍保留一項讓業者較易拒絕危害安全命令的修正。為何值得看：法案牽動加密、平台合規與執法權限的長期邊界。",
+        "來源：https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+        "HN：https://news.ycombinator.com/item?id=50936183",
+        "1Password 自動填入介面曾洩漏姓名、信箱與部分卡號",
+        "Terra Security 指出，當保險庫解鎖時，任一造訪頁面可利用自動填入選單高度推測姓名、電子郵件與信用卡前後四碼；測試中卡號片段約 15 秒、完整信箱不到 30 秒可被推測。信用卡與姓名問題已在 8.12.48.25、8.12.50.20 修補，但研究者稱預設設定下電子郵件仍可能暴露，可停用顯示信箱與使用者名稱建議。為何值得看：攻擊不需點擊且能在背景執行，密碼管理器的 UI 側通道風險不容忽視。",
+        "來源：https://www.terra.security/blog/1leak-1password-autofill-leak",
+        "HN：https://news.ycombinator.com/item?id=50939439"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 Mistral 發表 Mistral 5 Nano 與 Flash 開放權重模型",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Mistral 於 12 月 17 日發布 Mistral 5 Nano 與 Flash 預覽版，皆為與 NVIDIA／Nemotron 合作開發的開放權重 MoE 模型；Nano 為 95B 總參數、7B 啟用，Flash 為 422B／24B。Flash API 每百萬輸入／輸出 token 定價為 0.21／0.60 美元，Nano 為 0.105／0.30 美元。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mistral.ai"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 Keycloak 身分代理漏洞可造成帳號接管",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "CVE-2026-127227 被 Red Hat 評為 CVSS 9.6 Critical：在設定外部身分代理時，具有效代理帳號的攻擊者可能操控工作階段，登入任意本機帳號，包含 realm 管理員，且不需要受害者密碼或 MFA。Red Hat 表示沒有合適的緩解措施，修補已納入 Keycloak 26.8.3。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nvd.nist.gov"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 OpenMedia 批評加拿大 C-22 法案削弱隱私與資安保障",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "加拿大數位權利團體 OpenMedia 表示，眾議院通過 C-22《Lawful Access Act》時否決多項參議院保障；該團體主張，法案可能透過可續期的秘密命令要求服務商建立監控能力，並允許中繼資料保存最長六個月。這是倡議團體的評估；其亦指出仍保留一項讓業者較易拒絕危害安全命令的修正。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openmedia.org"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 Pangram 公布誤判懸賞已有人成功領取",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Pangram 公布其 AI 文字偵測誤判懸賞的最新結果，並表示懸賞已被成功領取。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.pangram.com/blog/false-positive-bounty-update-2026",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "pangram.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 OpenCode 以 Rust／Rune 取代 Electron 桌面架構",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenCode 2.6.0 在 12 月 17 日把桌面版從 Electron 遷移至 Rust 架構 Rune，並讓桌面與瀏覽器共用同一套應用。官方宣稱啟動可快至 100 倍、記憶體約 40MB CPU／90MB GPU，安裝檔最多縮小 40%，且可從 2.5.1 自動移轉。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://opencode.ai/changelog/v2.6.0",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "opencode.ai"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 Anthropic 發表 Claude Conjectures",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Anthropic 發表名為 Claude Conjectures 的新內容，HN 討論集中在模型推理與研究方向。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.anthropic.com/conjectures",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "anthropic.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 1Password 自動填入介面曾洩漏姓名、信箱與部分卡號",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Terra Security 指出，當保險庫解鎖時，任一造訪頁面可利用自動填入選單高度推測姓名、電子郵件與信用卡前後四碼；測試中卡號片段約 15 秒、完整信箱不到 30 秒可被推測。信用卡與姓名問題已在 8.12.48.25、8.12.50.20 修補，但研究者稱預設設定下電子郵件仍可能暴露，可停用顯示信箱與使用者名稱建議。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "terra.security"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 Google 搜尋在 30 筆結果後要求登入",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "報導稱 Google 搜尋瀏覽約 30 筆結果後會要求使用者登入，可能影響匿名搜尋與資料擷取流程。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.seroundtable.com/google-search-login-30-results-42783.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "seroundtable.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 Kitten Red 壓縮器主打接近 zlib -9 壓縮率與 LZ4 解碼速度",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Show HN 專案 Kitten Red 宣稱壓縮率接近 zlib -9，同時維持類似 LZ4 的解碼速度。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/FedNazar/KittenRed",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 xkcd 新作〈Internet Friends〉",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "xkcd 發表以網路友誼為題的新漫畫，成為首頁互動最高的內容之一。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://xkcd.com/3338/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "xkcd.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 Sprites 在舊金山招募 AI Harness 工程師",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "YC W22 新創 Sprites 刊登舊金山 AI harness 工程師職缺；HN 招聘帖未顯示 Points 與 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.workatastartup.com/jobs/131519",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "workatastartup.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 Magnolia 推出歐洲營運的免費後量子憑證機構",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Magnolia 宣布提供由歐洲營運的免費後量子憑證機構服務。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.magnolia-ca.eu/hello/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.magnolia-ca.eu"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 以程式還原 Epstein 文件的碎紙內容",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者展示以數位方法重組 Epstein 文件碎片的過程。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://thijs.net/posts/epstein-files-unshredded",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "thijs.net"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 高壓氫化物超導在接近冰點溫度獲確認",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "研究機構稱已確認高壓氫化物在接近冰點溫度呈現超導現象。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.mpic.de/6132695/superconductivity-in-high-pressure-hydrides",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mpic.de"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 英國擬以民選參議院取代上議院",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "BBC 即時報導指英國政府提出以民選參議院取代上議院的改革方向。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.bbc.co.uk/news/live/c6n4e8gd77yrt",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bbc.co.uk"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 BX3D：為 NES 打造的 3D 引擎",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "BX3D 專案展示在 Nintendo Entertainment System 上運作的 3D 引擎。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.bxfoundry.com/bx3d/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bxfoundry.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 Mojo 1.3.0 版本發布",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Mojo 語言發布 1.3.0 版本，帶來新一輪語言與工具鏈更新。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mojolang.org/releases/v1.3.0/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mojolang.org"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 DeepSeek Harness 外掛加入看板、交接與 YAML 工作流程",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Show HN 專案提供 DeepSeek Harness 的看板、Handoff、Sidecar 與 YAML 工作流程外掛。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lukstei.com/dsh-plugins/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lukstei.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 Ask HN：Google 突然停用公司帳務信箱",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "發帖者稱 Google 突然停用公司帳務郵件，引發對企業帳號依賴與申訴流程的討論。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50936177",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 Go 1.28 候選版本釋出",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Go 1.28 Release Candidate 已釋出，供開發者在正式版前測試相容性。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://go.dev/doc/go1.28",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "go.dev"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 橢圓曲線離散對數複雜度的新結果",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "數學文章提出橢圓曲線離散對數問題複雜度的新改進結果。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://hexagonmath.org/2612.03048v1",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "hexagonmath.org"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 為散光使用者演化設計程式字型",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者說明如何針對散光閱讀需求反覆調整程式字型。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "healeycodes.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#23 PHP 舊字元集 shell 逸出繞過可導致命令注入",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "PHP 安全公告揭露舊字元集下的 shell 逸出繞過，可能造成命令注入。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#24 Dotplane：內建資料分析的 SQL 編輯器",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Show HN 專案 Dotplane 將 SQL 編輯器與資料分析功能整合在同一介面。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://dotplane.ai/app",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "dotplane.ai"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#25 MIT 授權的 Apple IIe ROM 淨室實作宣稱 99% 相容",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenII 專案宣稱提供 99% 相容、MIT 授權的 Apple IIe ROM 淨室實作。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openii.gs/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openii.gs"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#26 回應 xkcd〈Internet Friends〉的網路友誼反思",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者延伸討論 xkcd〈Internet Friends〉所描寫的線上關係與失落。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "standingpad.org"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#27 USB LiDAR 開源硬體專案",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "GitHub 專案以 VL53L9 打造可透過 USB 使用的 LiDAR 裝置。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/RemiFM/USB-LiDAR-VL53L9",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#28 Tell HN：詢問華為 GPU 與本地模型時觸發 Opus 5.5 防護",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "發帖者稱詢問華為 GPU 與本地模型時觸發 Opus 5.5 防護機制，HN 對模型政策與誤判展開討論。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50933107",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "#29 Whiteboard：面向萬行 PR 的程式碼審查工具",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "YC W26 專案 Whiteboard 主打協助審查約一萬行規模的大型 Pull Request。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://whiteboard.build/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "whiteboard.build"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "#30 給不擅繪畫者的像素美術方法",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者分享即使不擅長傳統繪畫，也能逐步製作像素美術的方法。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.jonashietala.se/blog/2026/12/14/pixel_art_for_an_incompetent_artist/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jonashietala.se"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,923 @@
+{
+  "date": "2026-12-19",
+  "title": "每日雷達｜2026-12-19",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-19 07:23（Asia/Taipei）",
+      "highlights": [
+        "AI 基本面與政策風險並存：市場風險情緒改善，但利率、出口管制與需求分化仍在；單日漲跌不足以代表中期基本面已改變。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台灣央行升息半碼，GDP 預估上修至 13.5%",
+          "summary": "央行將重貼現率提高至 2.125%，並上修 2026 年 GDP 成長預估至 13.5%。政策同時反映 AI／出口景氣強勁與通膨壓力。",
+          "url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html",
+          "meta": {
+            "sourceDomain": "cbc.gov.tw"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "日本銀行將政策利率提高至約 1.5%",
+          "summary": "日銀以 7 比 2 通過升息，新利率 12 月 21 日生效。日本利率正常化可能影響全球殖利率與日圓套利成本。",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+          "meta": {
+            "sourceDomain": "boj.or.jp"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Micron 創紀錄季度，但需求分化與管制風險受關注",
+          "summary": "Micron 公布創紀錄季度與強勁下季指引；市場仍關注消費端疲弱、出口管制及資料中心融資與監管風險。",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/",
+          "meta": {
+            "sourceDomain": "investors.micron.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股連三日反彈，科技股領漲",
+          "summary": "S&P 500、Nasdaq、Dow 週五分別上漲 1.46%、1.92%、1.23%。風險偏好回升，但半導體個股走勢仍分化。",
+          "url": "https://www.reuters.com/business/us-stock-futures-dip-chip-rally-pauses-micron-nike-slide-after-results-2026-12-18/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國新增 47 個實體至出口管制清單",
+          "summary": "新增名單涉及轉移風險與國安疑慮，AI 晶片、設備及跨境供應鏈的合規成本與出貨不確定性升高。",
+          "url": "https://www.reuters.com/world/us-adds-47-entities-including-megaspeed-indonesia-trade-blacklist-2026-12-18/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國消費者信心回升但仍偏弱",
+          "summary": "密西根大學 12 月消費者信心指數升至 56.4；高物價與不確定性仍壓抑家庭看法。",
+          "url": "https://isr.umich.edu/news-events/news-releases/sentiment-improves-while-uncertainty-keeps-consumers-cautious/",
+          "meta": {
+            "sourceDomain": "isr.umich.edu"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台股收高，成交值突破兆元",
+          "summary": "加權指數 12 月 18 日收 38,437.38 點，上漲 170.15 點，成交值約新台幣 1.06 兆元。",
+          "url": "https://www.twse.com.tw/en/exchangeReport/FMTQIK?date=&response=html",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股反彈但全週仍下跌",
+          "summary": "恒生指數上漲 0.61%至 22,006 點，恒生科技指數近乎持平；恒指全週仍跌約 1%。",
+          "url": "https://news.rthk.hk/rthk/en/component/k2/1882050-20261218.htm?archive_date=2026-12-18",
+          "meta": {
+            "sourceDomain": "news.rthk.hk"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "AI 基本面與政策風險並存",
+          "summary": "市場風險情緒改善，但利率、出口管制與需求分化仍在；單日漲跌不足以代表中期基本面已改變。",
+          "url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html",
+          "meta": {
+            "sourceDomain": "cbc.gov.tw"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "截至目前未查得 2026-12-19 07:23 至 2026-12-20 07:23 間，足以列入本報告的已確認重大央行、總經或大型企業事件",
+          "summary": "截至目前未查得 2026-12-19 07:23 至 2026-12-20 07:23 間，足以列入本報告的已確認重大央行、總經或大型企業事件。日銀新利率將於 12 月 21 日生效，超出本區間。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-19 07:26（Asia/Taipei）",
+      "highlights": [
+        "12 月 21 日 10:00 PT（台灣時間 12 月 22 日 02:00）：《Call of Duty: Modern Warfare 4》Season 1.5 免費體驗結束。",
+        "來源：https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
+        "12 月 21 日：Xbox／PC 預定推出休閒釣魚遊戲《Cast n Chill》與敘事攝影遊戲《SOMBRAS: negative frames》；官方註明日期可能調整。",
+        "來源：https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+        "至 12 月 25 日：Xbox 官方「Next Week」清單內的多款作品將依各自頁面陸續推出；購買前仍應核對當地商店的實際日期與平台。",
+        "來源：https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "📰新作與試玩",
+          "itemIds": [
+            "game-3",
+            "game-4"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🎁免費內容與活動",
+          "itemIds": [
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "🔐產業與資安",
+          "itemIds": [
+            "game-7"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LOL 公布 2027 Season 1 Ranked Rush",
+          "summary": "所有玩家完成一場定位賽後從鐵牌 IV 開始顯示牌位，但配對仍依實力；初期勝場 LP 大幅增加，並可透過最多 45 場勝利取得 3 枚 Timeless Token。",
+          "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-ranked-rush/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 今日無重大更新",
+          "summary": "近 24 小時沒有新的重大公告；週末延伸範圍內最新為全平台 3.3.1，重點是賽季任務、詞綴、劇情卡關及穩定性修正，沒有大型平衡重製。",
+          "url": "https://news.blizzard.com/zh-tw/article/24316980/iv",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "📰新作與試玩",
+          "title": "《007 First Light》續作正式確認開發",
+          "summary": "IO Interactive 與 Amazon MGM Studios 將繼續合作，續作會延伸前作的電影式冒險與自由解法；名稱、平台和日期尚未公布。",
+          "url": "https://ioi.dk/de/007firstlightgame/news/2026/007-first-light-sequel-announced",
+          "meta": {
+            "sourceDomain": "ioi.dk"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "📰新作與試玩",
+          "title": "《Fate/Extra Record》PS5 試玩版上架",
+          "summary": "試玩版可體驗故事完整第一週，並可選男女主角及三名從者之一；目前只據官方內容確認試玩範圍。",
+          "url": "https://blog.playstation.com/2026/12/18/fate-extra-record-demo-launches-on-ps5-today/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-3",
+          "sectionTitle": "🎁免費內容與活動",
+          "title": "Xbox Free Play Days 開放 MW4 等作品",
+          "summary": "《Call of Duty: Modern Warfare 4》Season 1.5 免費體驗包含戰役前兩關、部分多人與 DMZ，至 12 月 21 日 10:00 PT；其他作品與資格依地區而異。",
+          "url": "https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-3",
+          "sectionTitle": "🎁免費內容與活動",
+          "title": "《Pokémon Pokopia》發放城鎮建設道具",
+          "summary": "12 月 18 日至 2027 年 1 月 12 日 03:59 PT，可連線領取三組新手城鎮建設道具；需使用 Nintendo Switch 2。",
+          "url": "https://www.nintendo.com/us/whatsnew/get-beginners-town-building-item-sets-in-pokemon-pokopia/",
+          "meta": {
+            "sourceDomain": "nintendo.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-4",
+          "sectionTitle": "🔐產業與資安",
+          "title": "Konami Style 可能外洩會員與配送資料",
+          "summary": "未授權存取可能影響最多約 224 萬筆會員資料及約 600 萬筆配送交易資料；官方表示不含密碼與信用卡資訊，並提醒防範冒名釣魚。",
+          "url": "https://www.konami.com/games/corporate/ja/news/notice/20261217/",
+          "meta": {
+            "sourceDomain": "konami.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-19 07:44（Asia/Taipei）",
+      "highlights": [
+        "#3 Redis 證實 GitHub 帳號遭入侵，套件簽章金鑰環境受波及",
+        "Redis 工程師帳號遭劫持，惡意 GitHub Actions 可接觸含套件簽章金鑰的建置環境；Redis 已輪替 APT／RPM 金鑰，目前未發現套件或映像遭竄改。",
+        "原文：https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+        "HN：https://news.ycombinator.com/item?id=50957204",
+        "#4 CockroachDB 新版本將轉為私有原始碼開發",
+        "Cockroach Labs 將停止公開 CockroachDB 與 Pebble 後續版本原始碼；既有倉庫保留但不再更新，授權、價格及既有客戶權利不變。",
+        "原文：https://www.cockroachlabs.com/blog/source-code-protection/",
+        "HN：https://news.ycombinator.com/item?id=50957123",
+        "#13 英國稅務機關遭駭，850 萬名受影響者未獲通知",
+        "英國 HMRC 未及時修補已知 WebLogic 漏洞，之後遭駭並外洩約 850 萬人的姓名與地址；監管機關已正式譴責其處置。",
+        "原文：https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+        "HN：https://news.ycombinator.com/item?id=50955223"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "#1 Anna’s Archive 種子群分流與檢傷工具",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：專案聚焦 Anna’s Archive 種子群的檔案分流與維護。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://project-elyx.github.io/ATor/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "project-elyx.github.io"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "#2 Meta 發布 Muse Glimmer 1.5",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Meta 公布 Muse Glimmer 1.5 模型資訊。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://dev.meta.ai/models/muse-glimmer",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "dev.meta.ai"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "#3 Redis 證實 GitHub 帳號遭入侵，套件簽章金鑰環境受波及",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Redis 工程師帳號遭劫持，惡意 GitHub Actions 可接觸含套件簽章金鑰的建置環境；Redis 已輪替 APT／RPM 金鑰，目前未發現套件或映像遭竄改。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "knoxcall.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "#4 CockroachDB 新版本將轉為私有原始碼開發",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Cockroach Labs 將停止公開 CockroachDB 與 Pebble 後續版本原始碼；既有倉庫保留但不再更新，授權、價格及既有客戶權利不變。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cockroachlabs.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "#5 Show HN：單張 RTX 3090 跑 Mistral 5 Nano 95B 達 107.9 tok/s",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者展示單張 RTX 3090 上的 95B 模型推論效能。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/V3sr/chonk.cpp",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "#6 《GTA VI》據稱已可在 Linux 以 30 FPS 遊玩",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章宣稱《GTA VI》在 Linux 上已達可玩 30 FPS。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://portwatch-vi.xyz/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "portwatch-vi.xyz"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "#7 Swarmholler：離線搜尋書籍與論文目錄",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：工具以本機 SQLite 索引搜尋 Anna’s Archive 等書籍與論文目錄。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/emberian/swarmholler",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "#8 OpenAI 推出支援全雙工影像的 GPT‑Live‑1.2",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "GPT‑Live‑1.2 可同時聽、說與處理即時影像，已成為 ChatGPT 付費方案預設語音模型，並透過 API 提供影音 Agent 能力。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "#9 Google 發布高吞吐量模型 Gemini Helium",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Google 將 Helium 定位為高速、低成本的多步驟與 Agent 工作模型；官方稱相較 Hydrogen 減少逾 40%輸出 Token，已在 Gemini API、AI Studio 與 Gemini 推出。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "#10 自架相片管理工具 Immich 4.0 發布",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Immich 發布 4.0 版本。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://immich.app/blog/v4.0.0-release",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "immich.app"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "#11 Google 以 LiteRT 加速桌面端 Gemma 4",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Google 介紹桌面端 Gemma 4 的 LiteRT 加速器。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "developers.googleblog.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "#12 Anthropic 公開 Rattle 語言",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Anthropic 公開名為 Rattle 的語言專案。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/anthropics/rattle",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "#13 英國稅務機關遭駭，850 萬名受影響者未獲通知",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "英國 HMRC 未及時修補已知 WebLogic 漏洞，之後遭駭並外洩約 850 萬人的姓名與地址；監管機關已正式譴責其處置。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "therecord.media"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "#14 Libjpeg‑Turbo 的未來方向",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：專案社群討論 Libjpeg‑Turbo 後續維護與發展。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "#15 Bongo Cat 網頁玩具",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：互動式 Bongo Cat 網頁作品。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://bongo.cat/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bongo.cat"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "#16 我喜歡 APL 與隱式程式設計（影片）",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：影片介紹 APL 與 tacit programming。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.youtube.com/watch?v=qE5JRyqj7Ck",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "youtube.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "#17 Meta 研究團隊介紹 Muse Glimmer 1.5",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Meta 研究文章再次介紹 Muse Glimmer 1.5。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "research.meta.ai"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "#18 AI 基準測試如何誤導判斷",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章質疑 AI Benchmark 的設計、解讀與可信度。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://hamel.dev/blog/posts/benchmarks/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "hamel.dev"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "#19 學術會議過載，同行審查制度失靈",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者討論投稿量與審稿資源失衡。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://rohan.padhye.org/posts/peer-review-is-broken.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "rohan.padhye.org"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "#20 美屬薩摩亞珊瑚礁每年出現數百萬海生蠕蟲",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：報導帕洛洛蟲一年一度的大規模繁殖現象。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://apnews.com/article/palolo-worms-american-samoa-spawning-coral-reefs-f05c504c7380094f20bb56196aea64a4",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "apnews.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "#21 PiSKuit：GL.iNet MediaTek 驅動上的 WPA2／WPA3 繞過",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：研究者宣稱在已修正的 MediaTek 驅動上發現多項無線網路繞過。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://subjective.work/blog/piskuit/en.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "subjective.work"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "#22 支持 Anna’s Archive 長期存續",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章討論 Anna’s Archive 的保存與持續運作。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://murugappan.com/long-live-annas-archive/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "murugappan.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "#23 Ask HN：有人故意在留言中打錯字嗎？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅 HN 討論：提問者觀察到奇特錯字，猜測可能與證明真人或 AI 生成內容有關。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50953555",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "#24 日本北海道東方發生規模 7.1 地震",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：USGS 事件頁記錄北海道東方規模 7.1 地震。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/executive",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "earthquake.usgs.gov"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "#25 Ask HN：AI 時代授權條款還有什麼意義？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅 HN 討論：討論生成式 AI 大量使用人類作品後，軟體與內容授權的社會意義。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50954030",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "#26 Ask HN：HN 是否該有自己的／meet 頁面？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅 HN 討論：提議在 HN 內建使用者見面與交流頁面。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50950472",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "#27 Contabo 遭入侵，影響範圍仍待釐清",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章追查 Contabo 資安事件及仍不明確的影響範圍。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://chalmovsky.com/posts/contabo",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "chalmovsky.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "#28 Glasskube 招募芝加哥創始 GTM 成員",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：YC 公司 Glasskube 的職缺公告。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.ycombinator.com/companies/glasskube/jobs/RUjNOvW-founding-gtm",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "#29 樹木出現之前：數十億年植物演化史",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章回顧樹木出現前的植物演化歷程。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lithub.com/trees-before-trees-a-natural-history-of-billions-of-years-of-plant-evolution/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lithub.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "#30 德國通過 ISP 保存 IP 位址制度",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：德國國會通過網路服務商保存 IP 位址的制度。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bundestag.de"
+          }
+        }
+      ]
+    }
+  }
+}

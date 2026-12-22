@@ -1,0 +1,1005 @@
+{
+  "date": "2026-12-14",
+  "title": "每日雷達｜2026-12-14",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-14 07:23（Asia/Taipei）",
+      "highlights": [
+        "短線止跌，結構風險仍在：Fed 偏鷹、AI 基建融資與 NVIDIA 商業模式轉換仍是主要風險；中國穩增長與香港制度、支付改革提供區域性支撐。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-5",
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股週五反彈，但利率與 AI 融資壓力未解",
+          "summary": "Nasdaq 上漲 1.09%、S&P 500 上漲 0.28%，費半反彈 4.2%；不過 Fed 官員仍支持 2027 年進一步升息的可能性，科技股週線壓力未消。",
+          "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "NVIDIA 海外供應轉向租賃",
+          "summary": "NVIDIA 將保有供應海外區域雲端業者之系統所有權，搭配實體檢查與身分、位置驗證；可提升出口合規追蹤，但增加硬體折舊與資產負擔。",
+          "url": "https://www.reuters.com/world/china/nvidia-trades-chip-sales-rentals-taking-risks-aging-hardware-2026-12-11/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "中國要求 2027 政策提前發力",
+          "summary": "中國國務院要求加快既定措施、加強跨年度政策協調，並推進生產要素市場化配置與全國統一大市場。",
+          "url": "https://english.www.gov.cn/news/202612/11/content_WS6b1beb78c6d00ca5f9a0ed75.html",
+          "meta": {
+            "sourceDomain": "english.www.gov.cn"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "OpenAI 推出 GPT‑6.3 Astra",
+          "summary": "OpenAI 發表新旗艦模型 GPT‑6.3 Astra，並在 API 提供面向程式開發、分析與研究的版本，前沿模型競爭持續升溫。",
+          "url": "https://openai.com/news/research/",
+          "meta": {
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "Nasdaq-100 公布年度調整",
+          "summary": "Anthropic、GM 等五家公司將加入，CoreWeave、Microchip 等五家公司將移除，12 月 21 日開盤前生效。",
+          "url": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12",
+          "meta": {
+            "sourceDomain": "nasdaq.com"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "HKEX 擬將 GEM 併入主板",
+          "summary": "HKEX 建議以新第 18D 章整合 GEM，並為部分停牌證券建立限制交易機制；諮詢至 2027 年 2 月 12 日。",
+          "url": "https://www.hkex.com.hk/News/Regulatory-Announcements/2026/261211news?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "香港啟動 FPS x UnionPay QR payment",
+          "summary": "HKMA 與銀聯於 12 月 14 日上線跨境 QR 支付服務，首階段涵蓋逾 40 個市場、逾一億商戶。",
+          "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261211-3",
+          "meta": {
+            "sourceDomain": "hkma.gov.hk"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台灣上市公司 11 月營收明顯成長",
+          "summary": "TWSE 公布，排除金融保險業後，上市公司 11 月營收年增 51.98%，2026 年累計營收年增 41.11%。",
+          "url": "https://wwwc.twse.com.tw/IIH2/en/announce/",
+          "meta": {
+            "sourceDomain": "wwwc.twse.com.tw"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "短線止跌，結構風險仍在",
+          "summary": "Fed 偏鷹、AI 基建融資與 NVIDIA 商業模式轉換仍是主要風險；中國穩增長與香港制度、支付改革提供區域性支撐。",
+          "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "香港「FPS x UnionPay QR payment」正式上線",
+          "summary": "香港「FPS x UnionPay QR payment」正式上線。",
+          "url": "",
+          "meta": {
+            "time": "12/14",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "截至 12/15 07:23（Asia/Taipei）前，官方日程未見美國一線總經數據發布；美國 11 月 PPI 預定 12/15 21:30（Asia/Taipei），已超出本報告 24 小時視窗",
+          "summary": "截至 12/15 07:23（Asia/Taipei）前，官方日程未見美國一線總經數據發布；美國 11 月 PPI 預定 12/15 21:30（Asia/Taipei），已超出本報告 24 小時視窗。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-14 07:28（Asia/Taipei）",
+      "highlights": [
+        "12/15：《Diablo 4》3.3.1 全平台修正檔。",
+        "12/15：《Halo: Campaign Evolved》免費冬季更新。",
+        "12/15：《Marathon》Cryo Archive 加入 Expedition。",
+        "12/15：PlayStation Plus Extra／Premium 新增《Astro Bot》、《Mass Effect Legendary Edition》、《Dynasty Warriors: Origins》等。",
+        "來源：https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more",
+        "12/16 02:00（Asia/Taipei）：LCS 2027 Opening Week 門票開賣。",
+        "12/18（台灣公告日期）：Battle.net 30 週年特賣開跑。",
+        "來源：https://news.blizzard.com/zh-tw/article/24315206/battle-net-30"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "🆕新作與大型內容",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🔄更新與玩家活動",
+          "itemIds": [
+            "game-7",
+            "game-8",
+            "game-9"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-12"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-10",
+            "game-11"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4 3.3.1 全平台修正檔預定 12/15 上線",
+          "summary": "修正賽季任務獎勵、狼人移速詞綴、護符顯示、賽季目標、職業異常與《Lord of Hatred》主線可能卡關等問題。",
+          "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "LCS 2027 將於 1/23 開打",
+          "summary": "Lock-In 擴為八週，前四週採兩組跨組 BO3，後四週為混合 BO3／BO5 的雙敗淘汰階段；Opening Week 門票 12/15 開賣。",
+          "url": "https://lolesports.com/en-US/lolesports/news/lcs-2027-split-1-updates",
+          "meta": {
+            "sourceDomain": "lolesports.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "🆕新作與大型內容",
+          "title": "Path of Exile 2 1.0 正式推出",
+          "summary": "正式版已於 12/11 上線並轉為免費遊玩，提供十二種職業、六幕戰役、完整終局內容與跨平台遊玩。",
+          "url": "https://www.playstation.com/en-us/games/path-of-exile-2/",
+          "meta": {
+            "sourceDomain": "playstation.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "🆕新作與大型內容",
+          "title": "Silksong 免費更新 Sea of Sorrow 上線",
+          "summary": "新增海域、島嶼、徽章、工具、任務、角色、敵人與新配樂；進度至第二幕中段後可開始探索。",
+          "url": "https://www.teamcherry.com.au/blog/sos-release",
+          "meta": {
+            "sourceDomain": "teamcherry.com.au"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-2",
+          "sectionTitle": "🆕新作與大型內容",
+          "title": "全新 BioShock 與原作重製版公開",
+          "summary": "BioShock Memento Mori 已在開發中但尚未定期；原版 BioShock 完全重製版預定 2028 年初推出。",
+          "url": "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-2",
+          "sectionTitle": "🆕新作與大型內容",
+          "title": "Xbox 公布多項 2027 新作與擴充",
+          "summary": "The Simpsons: Hit & Run 重製版預定 2027 年夏季；Spyro: A Realm Beyond 定於 4/2，Forza Horizon 6 擴充定於 1/21。",
+          "url": "https://news.xbox.com/en-us/2026/12/10/new-xbox-announcements-from-the-game-awards-2026/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-3",
+          "sectionTitle": "🔄更新與玩家活動",
+          "title": "Halo 免費冬季更新 12/15 上線",
+          "summary": "加入四人 Firefight、新地圖、挑戰與裝飾獎勵，並帶回 Theater、Campaign Scoring 與大量新成就。",
+          "url": "https://news.xbox.com/en-us/2026/12/12/firefight-returns-in-a-free-update-to-halo-campaign-evolved-official-xbox-podcast/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "section-3",
+          "sectionTitle": "🔄更新與玩家活動",
+          "title": "Marathon Cryo Archive 12/15 開放",
+          "summary": "Cryo Archive 將加入永久 PvE Expedition 模式，Bungie 並預告後續數月持續擴充 Symbiosis。",
+          "url": "https://www.bungie.net/7/en-us/News/Article/symbiosis_to_evolved",
+          "meta": {
+            "sourceDomain": "bungie.net"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "section-3",
+          "sectionTitle": "🔄更新與玩家活動",
+          "title": "Monster Hunter Wilds Ascendance 公開測試至 12/14",
+          "summary": "PS5 玩家可試用為十四種武器加入強化動作的 Boost Bracer；正式擴充預定 2027 年推出。",
+          "url": "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "PlayStation Plus 12 月遊戲目錄 12/15 更新",
+          "summary": "Extra／Premium 將新增 Astro Bot、Mass Effect Legendary Edition、Dynasty Warriors: Origins 等作品。",
+          "url": "https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "Battle.net 30 週年特賣 12/18 開跑",
+          "summary": "台灣官方公告週年特賣於 12/18 開始，並持續提供週年回顧與遊戲內紀念內容。",
+          "url": "https://news.blizzard.com/zh-tw/article/24315206/battle-net-30",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-12",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《Path of Exile 2》",
+          "summary": "適合：喜歡 Diablo 類刷寶、複雜配裝與長期終局養成的玩家；1.0 正式版已免費開放，是現在入坑的明確新理由。 主要缺點：系統深度高、學習成本大，且需要連線遊玩。 《Hollow Knight: Silksong》 適合：喜歡高難度動作、探索與 Metroidvania 的玩家；免費大型更新提供新區域與完整內容線。 主要缺點：難度與路線探索門檻仍高；新內容需推進至第二幕中段後才能接觸。",
+          "url": "https://www.playstation.com/en-us/games/path-of-exile-2/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "playstation.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-14 07:47（Asia/Taipei）",
+      "highlights": [
+        "Azure Storage 多區域事故波及相依服務",
+        "Microsoft 表示事故自 12 月 13 日 17:30 UTC 起影響多區域 Azure Storage，Host Agent（RDAgent）異常終止或無法啟動，並波及 Azure SQL 等相依服務；官方暫未發現資安事件跡象，已暫停部署並逐批套用復原程序，但復原仍不均勻。",
+        "原文：https://azure.status.microsoft/en-us/status",
+        "HN：https://news.ycombinator.com/item?id=50880412",
+        "AI Agent 據稱利用 303 款螢幕金鑰破解 HDMI HDCP 2.x",
+        "原文無法讀取；依 HN 標題，AI Agent 據稱利用 303 款螢幕的私鑰破解 HDCP 2.x。僅補讀一次 HN 討論，討論集中在 HDCP 對合法使用者的相容性成本與防盜版效果；破解方法與影響範圍仍未核實原文。",
+        "原文：https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+        "HN：https://news.ycombinator.com/item?id=50869724",
+        "研究估計：AI 每 15 天產生相當於整個公開網路的文字量",
+        "SID 估計 2026 年全球 LLM 約產生 15Q 輸出 token，而可索引公開網路約有 602T token，換算約每 15 天產生一個公開網路的文字量；這是依營收、供應商揭露與中國用量推估的模型，不是直接量測。",
+        "原文：https://www.sid.ai/research/llm-output-vs-human-text",
+        "HN：https://news.ycombinator.com/item?id=50879862"
+      ],
+      "sections": [
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "Gravity Linux 支援 M4 Mac 與 Vulkan 1.4，M5 Alpha 接近推出",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Gravity Linux 於 12 月 13 日發布支援所有 M4 系列 Mac 與 MacBook Neo 的 Alpha，加入 Vulkan 1.4、D3D12、USB-C 外接螢幕與新安裝器；M5 逆向工程已完成，但擴大支援仍受硬體測試資源限制。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://gravitylinux.org/blog/m4-release/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "gravitylinux.org"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "研究估計：AI 每 15 天產生相當於整個公開網路的文字量",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "SID 估計 2026 年全球 LLM 約產生 15Q 輸出 token，而可索引公開網路約有 602T token，換算約每 15 天產生一個公開網路的文字量；這是依營收、供應商揭露與中國用量推估的模型，不是直接量測。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "sid.ai"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "AI Agent 據稱利用 303 款螢幕金鑰破解 HDMI HDCP 2.x",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "原文無法讀取；依 HN 標題，AI Agent 據稱利用 303 款螢幕的私鑰破解 HDCP 2.x。僅補讀一次 HN 討論，討論集中在 HDCP 對合法使用者的相容性成本與防盜版效果；破解方法與影響範圍仍未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mlq.ai"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "Ask HN：你在做什麼？（2026 年 12 月）",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：社群月度專案分享串，供開發者介紹正在進行的產品、研究與工具。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50880426",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "OnePlus Pad 2 Pro 原生執行 macOS",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：GitHub 專案展示在 OnePlus Pad 2 Pro 上原生執行 macOS。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "SØPHIA Android App 透過 Wi‑Fi 與藍牙辨識便衣警車",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Android App 嘗試利用附近 Wi‑Fi、藍牙訊號辨識可能的便衣警車。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "thedrive.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "Kaiser 護理師擬因 AI 使用爭議罷工",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Kaiser 護理師的罷工議題涉及醫療場域導入 AI 的管理與勞動爭議。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://fox40.com/news/california-connection/kaiser-permanente-nurses-strike-ai/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fox40.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "古代 DNA 顯示現代犬種直到中世紀才出現",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：古代 DNA 研究未在中世紀以前找到現代犬種的明確跡象。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arstechnica.com/science/2026/12/europes-dog-breeds-can-be-traced-back-to-the-middle-ages/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arstechnica.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "Google Fi 新增 Verizon，成為第二個 5G 網路",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Google Fi 宣布加入 Verizon 5G，擴充原有行動網路覆蓋。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "Bild AI 招募創始產品工程師",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：YC W25 新創 Bild AI 招募創始產品工程師；HN 首頁未顯示 points 與 comments。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://jobs.ashbyhq.com/bild-ai/f147abf8-7548-46e4-bf0f-5873fdf16036",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jobs.ashbyhq.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "Checksums 勝出：2026 年末主流檔案系統比較",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章比較 Btrfs、bcachefs、OpenZFS、XFS、NTFS 與 ReFS 的 checksum 與資料完整性能力。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.padoka.org/2026/09/25/checksums-won-btrfs-bcachefs-openzfs-xfs-ntfs-and-refs-in-late-2026/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "padoka.org"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "新伺服器上線後的第一批設定",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者整理新伺服器初始設定與維運步驟。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "david.alvarezrosa.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "用舊 Echo Dot 對話，把家鄉做成 144 平方公里開放世界",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者透過語音與舊 Echo Dot 協作，將家鄉製作成 144 平方公里的 3D 開放世界。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "quesma.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "給自行出庭者的民事法院指南",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Free Law Project 提供給未聘律師、自行出庭者的民事訴訟導引。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://free.law/justice-initiatives/litigant-portal/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "free.law"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "〈Consider the Lobster〉（2004，PDF）",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：David Foster Wallace 於 2004 年發表的經典散文 PDF。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.columbia.edu/~col8/lobsterarticle.pdf",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "columbia.edu"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "為開放權重模型建立可重現的 BitTorrent Infohash",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：專案提出確定性封裝規格，讓開放權重模型能產生可重現的 BitTorrent infohash。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "Rust 生態需要去中心化",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章主張 Rust 專案的治理與基礎設施應降低集中化依賴。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://jyn.dev/rust-needs-to-decentralize/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jyn.dev"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "Ask HN：2026 年最佳 Podcast？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：社群徵集 2026 年值得推薦的 Podcast。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50876124",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "23/5 隔夜交易上線首週觀察",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章回顧每週五天、每天 23 小時交易機制上線第一週的運作情況。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://massive.com/blog/inside-the-first-week-of-23-5-overnight-trading",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "massive.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Ask HN：你對什麼感到樂觀？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：社群分享對科技、生活與未來發展的樂觀理由。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=50872798",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "逐漸消失的白色聖誕",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章探討白色聖誕景象逐漸減少的氣候現象。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.adriankrebs.ch/blog/white-christmas/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "adriankrebs.ch"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "工程織物在極端高溫下可讓皮膚降溫最多 12°C",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：KAUST 介紹一種在極端高溫下可讓皮膚降溫最多 12°C 的工程織物。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "kaust.edu.sa"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "Opus 與 Sonnet 持續違反 Skill 中的書面規則",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：作者描述前沿模型在 Skill 工作流中未穩定遵守明文規則的情況。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ajaychavda.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "Azure Storage 多區域事故波及相依服務",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Microsoft 表示事故自 12 月 13 日 17:30 UTC 起影響多區域 Azure Storage，Host Agent（RDAgent）異常終止或無法啟動，並波及 Azure SQL 等相依服務；官方暫未發現資安事件跡象，已暫停部署並逐批套用復原程序，但復原仍不均勻。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://azure.status.microsoft/en-us/status",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "azure.status.microsoft"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "一門不為任何人而設計的語言",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Armin Ronacher 討論程式語言設計若缺乏明確使用者與問題定位，可能成為「不屬於任何人」的語言。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lucumr.pocoo.org"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "在微型開源晶片上實作 FSK 無線電",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：專案在小型開源晶片上實作 FSK 無線電。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://zerotoasiccourse.com/fsk-radio/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "zerotoasiccourse.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "OpenDNS 對比利時使用者停止服務",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：Cisco 社群公告 OpenDNS 對比利時使用者不可用。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://community.cisco.com/t5/security-knowledge-base/opendns-service-unavailable-to-users-in-belgium/ta-p/5590519",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "community.cisco.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "TldrTLS：用白話解釋 TLS",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：網站以白話方式說明 TLS 的核心概念與運作流程。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://tldrtls.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tldrtls.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "LAP：面向 x86-64 的 Lisp 組合語言程式",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "僅標題／HN 資訊，未核實原文：文章介紹面向 x86-64 的 Lisp Assembly Program。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://funcall.blogspot.com/2026/12/lap-lisp-assembly-program.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "funcall.blogspot.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "AI 稽核發現阿茲海默症論文存在重複影像",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "作者以約 28,000 篇可取得論文、約 86,000 張圖像進行跨論文比對，聲稱在高引用研究群體中發現多起影像重複使用；作者明確表示這不等同判定造假，也不代表論文結論必然錯誤，仍需期刊與機構查核原始資料。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://science.caseyhandmer.com/alzheimers/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "science.caseyhandmer.com"
+          }
+        }
+      ]
+    }
+  }
+}
