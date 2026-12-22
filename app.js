@@ -12,6 +12,8 @@ const INSTALL_DISMISS_KEY = 'daily-radar-install-dismissed';
 const LAST_SEEN_DATE_STORAGE_KEY = 'daily-radar:last-seen-date';
 const INDEX_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const PTR_THRESHOLD_PX = 70;
+const PTR_MAX_VISUAL_PX = 64;
 
 const state = {
   indexData: null,
@@ -22,7 +24,17 @@ const state = {
   lastSeenDate: '',
   dismissedBannerDate: '',
   digest: null,
+  digestDate: '',
   cacheByDate: new Map(),
+  loadSeq: 0,
+  indexLoadSeq: 0,
+  activeFetchController: null,
+  isLoading: false,
+  isRefreshing: false,
+  swUpdateReloadPending: false,
+  loadingMessage: '',
+  errorState: null,
+  swRegistration: null,
   lastIndexFetchedAt: 0,
   indexRefreshPromise: null,
   indexRefreshTimer: null,
@@ -35,10 +47,15 @@ const state = {
 
 // DOM 節點參考
 const els = {
+  skipLink: document.querySelector('.skip-link'),
   siteHeader: document.querySelector('.site-header'),
   appRoot: document.getElementById('app-root'),
   dateSelect: document.getElementById('date-select'),
   dateNewBadge: document.getElementById('date-new-badge'),
+  refreshBtn: document.getElementById('refresh-btn'),
+  ptrIndicator: document.getElementById('ptr-indicator'),
+  ptrIcon: document.getElementById('ptr-icon'),
+  ptrText: document.getElementById('ptr-text'),
   updateBanner: document.getElementById('update-banner'),
   updateBannerMessage: document.getElementById('update-banner-message'),
   updateSwitchBtn: document.getElementById('update-switch-btn'),
@@ -210,10 +227,22 @@ function isInstallDismissed() {
 
 function initPwaInstall() {
   if ('serviceWorker' in navigator) {
+    let reloadingForSwUpdate = false;
+    navigator.serviceWorker.addEventListener?.('controllerchange', () => {
+      if (!state.swUpdateReloadPending || reloadingForSwUpdate) return;
+      reloadingForSwUpdate = true;
+      window.location.reload();
+    });
+
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
-        // 開發或受限環境註冊失敗時不中斷閱讀體驗
-      });
+      navigator.serviceWorker
+        .register('./sw.js', { scope: './', updateViaCache: 'none' })
+        .then((reg) => {
+          state.swRegistration = reg;
+        })
+        .catch(() => {
+          // 開發或受限環境註冊失敗時不中斷閱讀體驗
+        });
     });
   }
 
@@ -319,23 +348,78 @@ async function handleShare() {
  */
 function getTaipeiToday() {
   try {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Taipei',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    }).formatToParts(new Date());
-    const year = parts.find((p) => p.type === 'year')?.value;
-    const month = parts.find((p) => p.type === 'month')?.value;
-    const day = parts.find((p) => p.type === 'day')?.value;
-    if (year && month && day) {
-      return `${year}-${month}-${day}`;
+    if (typeof Intl === 'object' && typeof Intl.DateTimeFormat === 'function') {
+      const formatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      });
+      if (typeof formatter.formatToParts === 'function') {
+        const parts = formatter.formatToParts(new Date());
+        const year = parts.find((p) => p.type === 'year')?.value;
+        const month = parts.find((p) => p.type === 'month')?.value;
+        const day = parts.find((p) => p.type === 'day')?.value;
+        if (year && month && day) {
+          const candidate = `${year.padStart(4, '0')}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+          if (DATE_PATTERN.test(candidate)) {
+            return candidate;
+          }
+        }
+      }
     }
   } catch {
     // 退回 UTC+8 計算（台灣無日光節約時間）
   }
   const taipeiNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
   return taipeiNow.toISOString().slice(0, 10);
+}
+
+/**
+ * 驗證 index.json 結構是否合法
+ * @param {any} data
+ */
+function isValidIndexData(data) {
+  return Boolean(
+    data &&
+      Array.isArray(data.dates) &&
+      data.dates.length > 0 &&
+      data.dates.some((d) => d && typeof d.date === 'string' && DATE_PATTERN.test(d.date))
+  );
+}
+
+/**
+ * 驗證單日日報 JSON 結構是否合法（防止異常回應汙染記憶體快取）
+ * @param {any} data
+ */
+function isValidDigestData(data) {
+  if (!data || typeof data !== 'object' || !data.channels || typeof data.channels !== 'object') {
+    return false;
+  }
+  return ['market', 'game', 'hn'].some((key) => Array.isArray(data.channels[key]?.items));
+}
+
+const CHANNEL_DEFAULTS = {
+  market: { name: '市場雷達', icon: '📈' },
+  game: { name: '遊戲圈雷達', icon: '🎮' },
+  hn: { name: 'HN 每日精選', icon: '📰' },
+};
+
+/**
+ * 正規化單一頻道資料，避免缺欄位導致渲染拋錯
+ * @param {any} rawChannel
+ * @param {'market' | 'game' | 'hn'} key
+ */
+function normalizeChannel(rawChannel, key) {
+  const defaults = CHANNEL_DEFAULTS[key] || { name: key, icon: '' };
+  return {
+    name: typeof rawChannel?.name === 'string' && rawChannel.name ? rawChannel.name : defaults.name,
+    icon: typeof rawChannel?.icon === 'string' && rawChannel.icon ? rawChannel.icon : defaults.icon,
+    updatedAt: typeof rawChannel?.updatedAt === 'string' ? rawChannel.updatedAt : '',
+    highlights: Array.isArray(rawChannel?.highlights) ? rawChannel.highlights : [],
+    sections: Array.isArray(rawChannel?.sections) ? rawChannel.sections : [],
+    items: Array.isArray(rawChannel?.items) ? rawChannel.items : [],
+  };
 }
 
 /**
@@ -516,20 +600,22 @@ function parseRouteFromLocation() {
  */
 function syncUrlWithState() {
   const url = new URL(window.location.href);
-  const isCleanLatest = Boolean(
-    state.currentDate &&
-      ((state.latestDate && state.currentDate === state.latestDate) ||
-        (state.defaultDate && state.currentDate === state.defaultDate))
-  );
-  const isPastDate = Boolean(state.currentDate && !isCleanLatest);
-
-  if (isPastDate) {
-    url.searchParams.set('date', state.currentDate);
-  } else {
-    url.searchParams.delete('date');
+  if (state.currentDate) {
+    const isCleanLatest = Boolean(
+      (state.latestDate && state.currentDate === state.latestDate) ||
+        (state.defaultDate && state.currentDate === state.defaultDate)
+    );
+    if (!isCleanLatest) {
+      url.searchParams.set('date', state.currentDate);
+    } else {
+      url.searchParams.delete('date');
+    }
+  } else if (state.requestedDate && DATE_PATTERN.test(state.requestedDate)) {
+    url.searchParams.set('date', state.requestedDate);
   }
 
-  url.hash = state.activeTab && state.activeTab !== 'overview' ? `#${state.activeTab}` : '';
+  const normalizedTab = VALID_TABS.has(state.activeTab) ? state.activeTab : 'overview';
+  url.hash = normalizedTab !== 'overview' ? `#${normalizedTab}` : '';
 
   const currentRelative = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   const nextRelative = `${url.pathname}${url.search}${url.hash}`;
@@ -538,29 +624,64 @@ function syncUrlWithState() {
   }
 }
 
-async function fetchJson(relativeUrl) {
-  const res = await fetch(relativeUrl, { cache: 'no-cache' });
+async function fetchJson(relativeUrl, options = {}) {
+  const fetchOptions = { cache: 'no-cache' };
+  if (options.signal) {
+    fetchOptions.signal = options.signal;
+  }
+  const res = await fetch(relativeUrl, fetchOptions);
   if (!res.ok) {
     throw new Error(`HTTP ${res.status}`);
   }
-  return res.json();
+  const text = await res.text();
+  if (!text || !text.trim()) {
+    throw new Error('回應內容為空');
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error('資料格式解析失敗');
+  }
+}
+
+function abortActiveDigestFetch() {
+  if (state.activeFetchController) {
+    try {
+      state.activeFetchController.abort();
+    } catch {
+      // 略過
+    }
+    state.activeFetchController = null;
+  }
 }
 
 async function loadArchiveIndex() {
-  renderLoading('正在載入日報索引…');
+  const seq = ++state.indexLoadSeq;
+  abortActiveDigestFetch();
+  state.isLoading = true;
+  state.loadingMessage = '正在載入日報索引…';
+  state.errorState = null;
+  renderLoading(state.loadingMessage);
+
   try {
     const indexData = await fetchJson('./data/index.json');
-    if (!indexData || !Array.isArray(indexData.dates) || indexData.dates.length === 0) {
+    if (seq !== state.indexLoadSeq) return;
+    if (!isValidIndexData(indexData)) {
       throw new Error('索引檔案中沒有可用的日報日期');
     }
 
-    state.indexData = indexData;
-    state.lastIndexFetchedAt = Date.now();
-    state.latestDate = getLatestDate(indexData);
-    state.defaultDate = resolveDefaultDate(indexData);
-    populateDateSelect(indexData.dates);
+    const validDates = indexData.dates.filter(
+      (d) => d && typeof d.date === 'string' && DATE_PATTERN.test(d.date)
+    );
+    const normalizedIndex = { ...indexData, dates: validDates };
 
-    const availableDates = new Set(indexData.dates.map((d) => d.date));
+    state.indexData = normalizedIndex;
+    state.lastIndexFetchedAt = Date.now();
+    state.latestDate = getLatestDate(normalizedIndex);
+    state.defaultDate = resolveDefaultDate(normalizedIndex);
+    populateDateSelect(validDates);
+
+    const availableDates = new Set(validDates.map((d) => d.date));
     const initialDate =
       state.requestedDate && availableDates.has(state.requestedDate)
         ? state.requestedDate
@@ -568,19 +689,34 @@ async function loadArchiveIndex() {
 
     await selectDate(initialDate);
   } catch (err) {
-    renderError('無法載入日報索引', `請確認網路連線或稍後重試（${err.message}）。`, () => {
-      loadArchiveIndex();
-    });
+    if (seq !== state.indexLoadSeq) return;
+    state.isLoading = false;
+    state.errorState = {
+      title: '無法載入日報索引',
+      desc: `請確認網路連線或稍後重試（${err?.message || '未知錯誤'}）。`,
+      onRetry: () => {
+        loadArchiveIndex();
+      },
+    };
+    renderError(state.errorState.title, state.errorState.desc, state.errorState.onRetry);
   }
 }
 
 /**
  * 背景／前景回復或定時檢查最新 ./data/index.json（cache: 'no-cache'）：
+ * - 若初次載入索引失敗，會自動重新嘗試 loadArchiveIndex()
  * - 避免並發重疊請求
  * - 不強制跳離使用者正在閱讀的日報，僅更新選單與浮動提醒橫幅／NEW 標記
  */
 async function refreshIndex() {
-  if (!state.indexData) return null;
+  state.swRegistration?.update?.().catch(() => {});
+
+  if (!state.indexData) {
+    if (!state.isLoading) {
+      await loadArchiveIndex();
+    }
+    return state.indexData;
+  }
   if (state.indexRefreshPromise) {
     return state.indexRefreshPromise;
   }
@@ -588,23 +724,28 @@ async function refreshIndex() {
   const task = (async () => {
     try {
       const freshIndex = await fetchJson('./data/index.json');
-      if (!freshIndex || !Array.isArray(freshIndex.dates) || freshIndex.dates.length === 0) {
+      if (!isValidIndexData(freshIndex)) {
         return null;
       }
 
-      state.indexData = freshIndex;
+      const validDates = freshIndex.dates.filter(
+        (d) => d && typeof d.date === 'string' && DATE_PATTERN.test(d.date)
+      );
+      const normalizedIndex = { ...freshIndex, dates: validDates };
+
+      state.indexData = normalizedIndex;
       state.lastIndexFetchedAt = Date.now();
-      state.latestDate = getLatestDate(freshIndex);
-      state.defaultDate = resolveDefaultDate(freshIndex);
+      state.latestDate = getLatestDate(normalizedIndex);
+      state.defaultDate = resolveDefaultDate(normalizedIndex);
 
       const persistedSeen = readLastSeenDate();
       if (persistedSeen && persistedSeen > state.lastSeenDate) {
         state.lastSeenDate = persistedSeen;
       }
 
-      populateDateSelect(freshIndex.dates);
+      populateDateSelect(validDates);
       updateNewDigestUI();
-      return freshIndex;
+      return normalizedIndex;
     } catch {
       // 離線或暫時無網路時維持目前畫面，不打擾閱讀
       return null;
@@ -633,73 +774,444 @@ function populateDateSelect(dates) {
 }
 
 async function selectDate(dateStr, options = {}) {
-  state.currentDate = dateStr;
-  state.hnCategory = '全部';
-  els.dateSelect.value = dateStr;
-  syncUrlWithState();
-
-  if (els.updateBanner && state.latestDate && dateStr >= state.latestDate) {
-    els.updateBanner.hidden = true;
-  }
-
-  if (!options.forceReload && state.cacheByDate.has(dateStr)) {
-    state.digest = state.cacheByDate.get(dateStr);
-    advanceLastSeenDate(dateStr);
-    updateNewDigestUI();
-    updateFooterMeta();
-    render();
-    if (options.scrollToTop) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  const targetDate =
+    dateStr && DATE_PATTERN.test(dateStr) ? dateStr : state.defaultDate || state.latestDate;
+  if (!targetDate) {
+    await loadArchiveIndex();
     return;
   }
 
-  renderLoading(`正在載入 ${dateStr} 日報…`);
+  const seq = ++state.loadSeq;
+  abortActiveDigestFetch();
+
+  state.currentDate = targetDate;
+  state.hnCategory = '全部';
+  state.errorState = null;
+  if (els.dateSelect) {
+    els.dateSelect.value = targetDate;
+  }
+  syncUrlWithState();
+
+  if (els.updateBanner && state.latestDate && targetDate >= state.latestDate) {
+    els.updateBanner.hidden = true;
+  }
+
+  if (!options.forceReload && state.cacheByDate.has(targetDate)) {
+    const cachedDigest = state.cacheByDate.get(targetDate);
+    if (isValidDigestData(cachedDigest)) {
+      state.digest = cachedDigest;
+      state.digestDate = targetDate;
+      state.isLoading = false;
+      state.errorState = null;
+      advanceLastSeenDate(targetDate);
+      updateNewDigestUI();
+      updateFooterMeta();
+      render();
+      if (options.scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    state.cacheByDate.delete(targetDate);
+  }
+
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const keepExisting = Boolean(
+    options.keepExistingContent && state.digest && state.digestDate === targetDate
+  );
+  state.activeFetchController = controller;
+  state.isLoading = true;
+  state.loadingMessage = `正在載入 ${targetDate} 日報…`;
+  if (!keepExisting) {
+    renderLoading(state.loadingMessage);
+  }
+
   try {
-    const entry = state.indexData?.dates.find((d) => d.date === dateStr);
-    const dataPath = entry?.file || `./data/${dateStr}.json`;
-    const digest = await fetchJson(dataPath);
-    state.cacheByDate.set(dateStr, digest);
+    const entry = state.indexData?.dates.find((d) => d.date === targetDate);
+    const dataPath = entry?.file || `./data/${targetDate}.json`;
+    const digest = await fetchJson(dataPath, { signal: controller?.signal });
+
+    // 過期請求直接忽略，絕不覆寫較新的日期狀態或畫面
+    if (seq !== state.loadSeq) return;
+    if (!isValidDigestData(digest)) {
+      throw new Error('日報資料結構不完整');
+    }
+
+    if (state.activeFetchController === controller) {
+      state.activeFetchController = null;
+    }
+    state.cacheByDate.set(targetDate, digest);
     state.digest = digest;
-    advanceLastSeenDate(dateStr);
+    state.digestDate = targetDate;
+    state.isLoading = false;
+    state.errorState = null;
+    advanceLastSeenDate(targetDate);
     updateNewDigestUI();
     updateFooterMeta();
     render();
     if (options.scrollToTop) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    return true;
   } catch (err) {
+    if (seq !== state.loadSeq || err?.name === 'AbortError') return false;
+    if (state.activeFetchController === controller) {
+      state.activeFetchController = null;
+    }
+    state.isLoading = false;
+    if (keepExisting) {
+      updateNewDigestUI();
+      if (options.rethrowOnError) throw err;
+      return false;
+    }
+    state.digest = null;
+    state.digestDate = '';
+    state.errorState = {
+      title: `無法載入 ${targetDate} 的日報`,
+      desc: `請檢查連線狀態後重試（${err?.message || '未知錯誤'}）。`,
+      onRetry: () => {
+        selectDate(targetDate, { ...options, forceReload: true });
+      },
+    };
     updateNewDigestUI();
-    renderError(`無法載入 ${dateStr} 的日報`, `請檢查連線狀態後重試（${err.message}）。`, () => {
-      selectDate(dateStr, options);
-    });
+    renderError(state.errorState.title, state.errorState.desc, state.errorState.onRetry);
+    if (options.rethrowOnError) throw err;
+    return false;
   }
+}
+
+/* ==========================================================================
+   獨立 PWA 內建重新整理（頂部按鈕 + 觸控下拉共用同一流程）
+   ========================================================================== */
+
+function setPtrVisualState(mode, heightPx = 0) {
+  if (!els.ptrIndicator) return;
+  els.ptrIndicator.classList.remove('is-dragging', 'is-pulling', 'is-ready', 'is-refreshing');
+
+  if (mode === 'idle') {
+    els.ptrIndicator.style.height = '0px';
+    els.ptrIndicator.style.opacity = '0';
+    els.ptrIndicator.setAttribute('aria-hidden', 'true');
+    if (els.ptrIcon) els.ptrIcon.textContent = '↓';
+    if (els.ptrText) els.ptrText.textContent = '下拉重新整理';
+    return;
+  }
+
+  els.ptrIndicator.setAttribute('aria-hidden', 'false');
+  if (mode === 'pulling' || mode === 'ready') {
+    const clamped = Math.max(0, Math.min(PTR_MAX_VISUAL_PX, Math.round(heightPx)));
+    els.ptrIndicator.classList.add('is-dragging', mode === 'ready' ? 'is-ready' : 'is-pulling');
+    els.ptrIndicator.style.height = `${clamped}px`;
+    els.ptrIndicator.style.opacity = String(Math.min(1, clamped / 42));
+    if (els.ptrIcon) els.ptrIcon.textContent = '↓';
+    if (els.ptrText) els.ptrText.textContent = mode === 'ready' ? '放開更新' : '下拉重新整理';
+    return;
+  }
+
+  if (mode === 'refreshing') {
+    els.ptrIndicator.classList.add('is-refreshing');
+    els.ptrIndicator.style.height = '48px';
+    els.ptrIndicator.style.opacity = '1';
+    if (els.ptrIcon) els.ptrIcon.textContent = '↻';
+    if (els.ptrText) els.ptrText.textContent = '更新中…';
+  }
+}
+
+/**
+ * 檢查並啟用新版 Service Worker（僅在使用者主動重整時觸發平滑更新）
+ * @returns {Promise<boolean>} 是否偵測到新版本並已請求啟用
+ */
+async function checkAndActivateServiceWorkerUpdate() {
+  if (!('serviceWorker' in navigator)) return false;
+  try {
+    const reg =
+      state.swRegistration || (await navigator.serviceWorker.getRegistration?.('./')) || null;
+    if (!reg) return false;
+    state.swRegistration = reg;
+
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    await reg.update?.();
+
+    const activateWorker = (worker) => {
+      if (!worker || !hadController) return false;
+      state.swUpdateReloadPending = true;
+      worker.postMessage?.({ type: 'SKIP_WAITING' });
+      return true;
+    };
+
+    if (reg.waiting) {
+      return activateWorker(reg.waiting);
+    }
+
+    if (reg.installing && hadController) {
+      const installing = reg.installing;
+      return await new Promise((resolve) => {
+        let settled = false;
+        const finish = (val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => finish(false), 1800);
+        installing.addEventListener?.('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+            finish(activateWorker(installing));
+          } else if (installing.state === 'redundant') {
+            finish(false);
+          }
+        });
+      });
+    }
+  } catch {
+    // 受限或無 SW 環境下靜默略過
+  }
+  return false;
+}
+
+/**
+ * 手動重新整理（頂部「↻」鈕與觸控下拉共用）：
+ * - 防重複觸發 + 按鈕旋轉動畫
+ * - 以 cache: 'no-cache' 強制重抓 data/index.json 與目前顯示日期 JSON
+ * - 同步呼叫 SW registration.update()（有新版即啟用平滑更新）
+ * - 依結果顯示 toast（已更新至最新 / 已有較新日報）並正常觸發新日報提醒條
+ */
+async function manualRefresh(options = {}) {
+  if (state.isRefreshing) return false;
+  state.isRefreshing = true;
+
+  if (els.refreshBtn) {
+    els.refreshBtn.classList.add('is-refreshing');
+    els.refreshBtn.setAttribute('aria-busy', 'true');
+  }
+  if (options.fromPull) {
+    setPtrVisualState('refreshing');
+  }
+
+  const prevLatestDate = state.latestDate;
+  const swUpdatePromise = checkAndActivateServiceWorkerUpdate();
+
+  try {
+    // 1. 強制抓取最新 data/index.json（cache: 'no-cache'）
+    const freshIndex = await fetchJson('./data/index.json');
+    if (!isValidIndexData(freshIndex)) {
+      throw new Error('索引資料格式異常');
+    }
+
+    const validDates = freshIndex.dates.filter(
+      (d) => d && typeof d.date === 'string' && DATE_PATTERN.test(d.date)
+    );
+    const normalizedIndex = { ...freshIndex, dates: validDates };
+
+    state.indexData = normalizedIndex;
+    state.lastIndexFetchedAt = Date.now();
+    state.latestDate = getLatestDate(normalizedIndex);
+    state.defaultDate = resolveDefaultDate(normalizedIndex);
+
+    const persistedSeen = readLastSeenDate();
+    if (persistedSeen && persistedSeen > state.lastSeenDate) {
+      state.lastSeenDate = persistedSeen;
+    }
+
+    if (prevLatestDate && state.latestDate > prevLatestDate) {
+      state.dismissedBannerDate = '';
+    }
+
+    populateDateSelect(validDates);
+
+    // 2. 強制重抓目前顯示日期 JSON（若尚未選定日期則載入預設日期）
+    const availableDates = new Set(validDates.map((d) => d.date));
+    const targetDate =
+      state.currentDate && availableDates.has(state.currentDate)
+        ? state.currentDate
+        : state.defaultDate;
+
+    await selectDate(targetDate, {
+      forceReload: true,
+      keepExistingContent: true,
+      rethrowOnError: true,
+    });
+
+    updateNewDigestUI();
+
+    const swUpdated = await swUpdatePromise;
+    if (swUpdated) {
+      showToast('發現新版本，正在更新介面…');
+    } else if (state.latestDate && state.currentDate && state.latestDate > state.currentDate) {
+      showToast(`已有較新日報（${state.latestDate}）`);
+    } else {
+      showToast('已更新至最新');
+    }
+    return true;
+  } catch (err) {
+    await swUpdatePromise;
+    if (!state.digest && !state.errorState) {
+      renderError(
+        '重新整理失敗',
+        `目前無法連線取得最新日報，請稍後再試（${err?.message || '網路異常'}）。`,
+        () => {
+          manualRefresh();
+        }
+      );
+    }
+    showToast('目前無法連線，請稍後重試');
+    return false;
+  } finally {
+    state.isRefreshing = false;
+    if (els.refreshBtn) {
+      els.refreshBtn.classList.remove('is-refreshing');
+      els.refreshBtn.removeAttribute('aria-busy');
+    }
+    setPtrVisualState('idle');
+  }
+}
+
+/**
+ * 頂部觸控下拉重新整理：
+ * - 僅於頁面最頂端（scrollY <= 0）且明顯向下垂直拖拉時啟動
+ * - 超過 70px 顯示「放開更新」，放開即執行 manualRefresh()
+ * - 絕不干擾一般上下捲動、輸入框或水平分類列滑動
+ */
+function initPullToRefresh() {
+  if (!els.ptrIndicator) return;
+
+  let tracking = false;
+  let pulling = false;
+  let startX = 0;
+  let startY = 0;
+  let lastDy = 0;
+
+  const getScrollTop = () =>
+    Math.max(
+      window.scrollY || 0,
+      document.documentElement?.scrollTop || 0,
+      document.body?.scrollTop || 0
+    );
+
+  const isIgnoredStartTarget = (target) => {
+    if (!target || typeof target.closest !== 'function') return false;
+    return Boolean(target.closest('input, textarea, select, .chip-row'));
+  };
+
+  document.addEventListener(
+    'touchstart',
+    (evt) => {
+      if (state.isRefreshing) return;
+      if (!evt.touches || evt.touches.length !== 1) return;
+      if (getScrollTop() > 0) return;
+      if (isIgnoredStartTarget(evt.target)) return;
+
+      const touch = evt.touches[0];
+      tracking = true;
+      pulling = false;
+      startX = touch.clientX;
+      startY = touch.clientY;
+      lastDy = 0;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'touchmove',
+    (evt) => {
+      if (!tracking || state.isRefreshing) return;
+      if (!evt.touches || evt.touches.length !== 1) {
+        tracking = false;
+        pulling = false;
+        setPtrVisualState('idle');
+        return;
+      }
+
+      const touch = evt.touches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+
+      if (!pulling) {
+        // 向上捲動、橫向滑動或頁面已不在頂部 -> 立即放棄追蹤，完全不干擾原生滑動
+        if (dy < -6 || Math.abs(dx) > 12 || getScrollTop() > 0) {
+          tracking = false;
+          return;
+        }
+        if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.35) {
+          pulling = true;
+        } else {
+          return;
+        }
+      }
+
+      if (dy <= 0) {
+        lastDy = 0;
+        setPtrVisualState('idle');
+        return;
+      }
+
+      if (evt.cancelable) {
+        evt.preventDefault();
+      }
+      lastDy = dy;
+      const visualHeight = Math.min(PTR_MAX_VISUAL_PX, dy * 0.62);
+      setPtrVisualState(dy >= PTR_THRESHOLD_PX ? 'ready' : 'pulling', visualHeight);
+    },
+    { passive: false }
+  );
+
+  const finishTouch = () => {
+    if (!tracking) return;
+    const shouldTrigger = pulling && lastDy >= PTR_THRESHOLD_PX && !state.isRefreshing;
+    tracking = false;
+    pulling = false;
+    lastDy = 0;
+
+    if (shouldTrigger) {
+      manualRefresh({ fromPull: true });
+    } else {
+      setPtrVisualState('idle');
+    }
+  };
+
+  document.addEventListener('touchend', finishTouch, { passive: true });
+  document.addEventListener('touchcancel', finishTouch, { passive: true });
 }
 
 /**
  * 切換至最新一期日報，清除 ?date=、更新已讀狀態並平滑捲動回頁首
  */
 async function switchToLatestDigest() {
-  if (!state.latestDate) return;
+  if (!state.latestDate) {
+    await loadArchiveIndex();
+    return;
+  }
   state.requestedDate = '';
-  if (state.currentDate === state.latestDate && state.digest) {
+  if (
+    state.currentDate === state.latestDate &&
+    state.digest &&
+    state.digestDate === state.latestDate &&
+    !state.isLoading
+  ) {
     advanceLastSeenDate(state.latestDate);
     syncUrlWithState();
     updateNewDigestUI();
+    render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   await selectDate(state.latestDate, { scrollToTop: true });
 }
 
-function setActiveTab(tab, shouldScrollTop = true) {
-  if (!VALID_TABS.has(tab)) return;
-  state.activeTab = tab;
+function syncTabButtons() {
+  const activeTab = VALID_TABS.has(state.activeTab) ? state.activeTab : 'overview';
+  state.activeTab = activeTab;
   for (const btn of els.tabButtons) {
-    const isActive = btn.dataset.tab === tab;
+    const isActive = btn.dataset.tab === activeTab;
     btn.classList.toggle('is-active', isActive);
     btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
   }
+}
+
+function setActiveTab(tab, shouldScrollTop = true) {
+  const nextTab = VALID_TABS.has(tab) ? tab : 'overview';
+  state.activeTab = nextTab;
+  syncTabButtons();
   syncUrlWithState();
   render();
   if (shouldScrollTop) {
@@ -1094,7 +1606,10 @@ function selectHnOverviewItems(hn, limit = 3) {
 }
 
 function renderOverview(digest, query) {
-  const { market, game, hn } = digest.channels;
+  const market = normalizeChannel(digest?.channels?.market, 'market');
+  const game = normalizeChannel(digest?.channels?.game, 'game');
+  const hn = normalizeChannel(digest?.channels?.hn, 'hn');
+  const digestDate = digest?.date || state.currentDate || '';
 
   // 若正在輸入搜尋關鍵字，直接於總覽彙整跨頻道符合結果
   if (query) {
@@ -1159,8 +1674,8 @@ function renderOverview(digest, query) {
 
   // 1. 總覽頁首卡片
   const hero = el('section', { className: 'hero-card' }, [
-    el('span', { className: 'hero-eyebrow', text: `每日公開日報・${digest.date}` }),
-    el('h1', { className: 'hero-title', text: `${formatDisplayDate(digest.date)} 精選摘要` }),
+    el('span', { className: 'hero-eyebrow', text: `每日公開日報・${digestDate}` }),
+    el('h1', { className: 'hero-title', text: `${formatDisplayDate(digestDate)} 精選摘要` }),
     el('p', {
       className: 'hero-meta',
       text: `匯整今日市場、遊戲與 Hacker News 重點，點擊下方頻道即可深入瀏覽。`,
@@ -1241,13 +1756,15 @@ function renderOverview(digest, query) {
           el('p', { className: 'callout-text', text: marketCleanHighlights[0] }),
         ])
       : null,
-    el(
-      'div',
-      { className: 'card-list' },
-      marketTopItems.map((item, idx) =>
-        createMarketOrGameCard(item, 'market', { indexNumber: idx + 1, showSectionBadge: false })
-      )
-    ),
+    marketTopItems.length > 0
+      ? el(
+          'div',
+          { className: 'card-list' },
+          marketTopItems.map((item, idx) =>
+            createMarketOrGameCard(item, 'market', { indexNumber: idx + 1, showSectionBadge: false })
+          )
+        )
+      : el('p', { className: 'channel-empty-note', text: '本日市場頻道暫無精選條目，可點擊右上角查看完整內容。' }),
   ]);
 
   // 4. 遊戲亮點（優先乾淨 highlights + 2–3 則真正有看點的亮點卡片，跳過無重大更新占位條目）
@@ -1274,13 +1791,15 @@ function renderOverview(digest, query) {
           ),
         ])
       : null,
-    el(
-      'div',
-      { className: 'card-list' },
-      gamePreviewItems.map((item) =>
-        createMarketOrGameCard(item, 'game', { featured: item.section === 'pick' })
-      )
-    ),
+    gamePreviewItems.length > 0
+      ? el(
+          'div',
+          { className: 'card-list' },
+          gamePreviewItems.map((item) =>
+            createMarketOrGameCard(item, 'game', { featured: item.section === 'pick' })
+          )
+        )
+      : el('p', { className: 'channel-empty-note', text: '本日遊戲圈頻道暫無精選條目，可點擊右上角查看完整內容。' }),
   ]);
 
   // 5. HN 深讀／焦點精選（前 3 則，若無深讀標記則自動補上重大／首頁焦點）
@@ -1299,20 +1818,26 @@ function renderOverview(digest, query) {
         onClick: () => setActiveTab('hn'),
       }),
     ]),
-    el(
-      'div',
-      { className: 'card-list' },
-      hnOverviewItems.map((item) => createHnCard(item, { preferDeep: true }))
-    ),
+    hnOverviewItems.length > 0
+      ? el(
+          'div',
+          { className: 'card-list' },
+          hnOverviewItems.map((item) => createHnCard(item, { preferDeep: true }))
+        )
+      : el('p', { className: 'channel-empty-note', text: '本日 HN 頻道暫無精選條目，可點擊右上角查看完整內容。' }),
   ]);
 
   return [hero, hnBreakingCallout, marketBlock, gameBlock, hnBlock].filter(Boolean);
 }
 
-function renderSectionedChannel(channel, channelKey, query) {
+function renderSectionedChannel(rawChannel, channelKey, query) {
+  const channel = normalizeChannel(rawChannel, channelKey);
   const header = el('header', { className: 'channel-header' }, [
     el('h1', { className: 'channel-heading', text: `${channel.icon} ${channel.name}` }),
-    el('p', { className: 'channel-updated', text: `資料更新至：${channel.updatedAt}` }),
+    el('p', {
+      className: 'channel-updated',
+      text: channel.updatedAt ? `資料更新至：${channel.updatedAt}` : '每日公開精選',
+    }),
   ]);
 
   if (query) {
@@ -1398,12 +1923,15 @@ function renderSectionedChannel(channel, channelKey, query) {
   return nodes;
 }
 
-function renderHnChannel(channel, query) {
+function renderHnChannel(rawChannel, query) {
+  const channel = normalizeChannel(rawChannel, 'hn');
   const header = el('header', { className: 'channel-header' }, [
     el('h1', { className: 'channel-heading', text: `${channel.icon} ${channel.name}` }),
     el('p', {
       className: 'channel-updated',
-      text: `資料更新至：${channel.updatedAt}・共 ${channel.items.length} 則首頁焦點`,
+      text: channel.updatedAt
+        ? `資料更新至：${channel.updatedAt}・共 ${channel.items.length} 則首頁焦點`
+        : `共 ${channel.items.length} 則首頁焦點`,
     }),
   ]);
 
@@ -1580,19 +2108,35 @@ function createEmptySearchState(keyword) {
   ]);
 }
 
+function replaceRootContent(nodeOrFragment) {
+  if (!els.appRoot || !nodeOrFragment) return;
+  if (typeof els.appRoot.replaceChildren === 'function') {
+    els.appRoot.replaceChildren(nodeOrFragment);
+  } else {
+    els.appRoot.textContent = '';
+    els.appRoot.appendChild(nodeOrFragment);
+  }
+}
+
 function renderLoading(message) {
-  els.appRoot.textContent = '';
-  els.appRoot.appendChild(
+  const skeletonCards = [0, 1, 2].map(() =>
+    el('div', { className: 'skeleton-card', 'aria-hidden': 'true' }, [
+      el('div', { className: 'skeleton-line is-short' }),
+      el('div', { className: 'skeleton-line is-full' }),
+      el('div', { className: 'skeleton-line is-medium' }),
+    ])
+  );
+  replaceRootContent(
     el('div', { className: 'loading-state' }, [
       el('div', { className: 'loading-spinner', 'aria-hidden': 'true' }),
-      el('p', { text: message }),
+      el('p', { text: message || '正在載入日報…' }),
+      el('div', { className: 'loading-skeleton' }, skeletonCards),
     ])
   );
 }
 
 function renderError(title, desc, onRetry) {
-  els.appRoot.textContent = '';
-  els.appRoot.appendChild(
+  replaceRootContent(
     el('section', { className: 'error-state', role: 'alert' }, [
       el('h2', { className: 'error-state-title', text: title }),
       el('p', { className: 'error-state-desc', text: desc }),
@@ -1606,40 +2150,142 @@ function renderError(title, desc, onRetry) {
   );
 }
 
+function reloadCurrentView() {
+  if (!state.indexData) {
+    loadArchiveIndex();
+    return;
+  }
+  const targetDate = state.currentDate || state.defaultDate || state.latestDate;
+  if (targetDate) {
+    selectDate(targetDate, { forceReload: true });
+  } else {
+    loadArchiveIndex();
+  }
+}
+
 function render() {
-  if (!state.digest) return;
-  const query = state.searchQuery.trim();
-  let contentNodes = [];
+  syncTabButtons();
 
-  switch (state.activeTab) {
-    case 'market':
-      contentNodes = renderSectionedChannel(state.digest.channels.market, 'market', query);
-      break;
-    case 'game':
-      contentNodes = renderSectionedChannel(state.digest.channels.game, 'game', query);
-      break;
-    case 'hn':
-      contentNodes = renderHnChannel(state.digest.channels.hn, query);
-      break;
-    case 'overview':
-    default:
-      contentNodes = renderOverview(state.digest, query);
-      break;
+  // 正在載入目前目標日期時，確保畫面維持載入骨架而非空白
+  if (state.isLoading && (!state.digest || state.digestDate !== state.currentDate)) {
+    if (!els.appRoot?.querySelector('.loading-state')) {
+      renderLoading(state.loadingMessage || '正在載入日報…');
+    }
+    return;
   }
 
-  els.appRoot.textContent = '';
-  const fragment = document.createDocumentFragment();
-  for (const node of contentNodes) {
-    if (node) fragment.appendChild(node);
+  // 尚無對應日期資料時：優先顯示可重試錯誤卡片，絕不靜默留白
+  if (!state.digest || (state.currentDate && state.digestDate && state.digestDate !== state.currentDate)) {
+    if (state.errorState) {
+      renderError(state.errorState.title, state.errorState.desc, state.errorState.onRetry);
+      return;
+    }
+    if (!state.isLoading) {
+      reloadCurrentView();
+    }
+    return;
   }
-  els.appRoot.appendChild(fragment);
+
+  try {
+    const query = state.searchQuery.trim();
+    let contentNodes = [];
+
+    switch (state.activeTab) {
+      case 'market':
+        contentNodes = renderSectionedChannel(state.digest.channels?.market, 'market', query);
+        break;
+      case 'game':
+        contentNodes = renderSectionedChannel(state.digest.channels?.game, 'game', query);
+        break;
+      case 'hn':
+        contentNodes = renderHnChannel(state.digest.channels?.hn, query);
+        break;
+      case 'overview':
+      default:
+        contentNodes = renderOverview(state.digest, query);
+        break;
+    }
+
+    // 原子化組裝 Fragment，確認非空後才替換 DOM，避免任何情況下產生靜默白屏
+    const fragment = document.createDocumentFragment();
+    for (const node of contentNodes) {
+      if (node) fragment.appendChild(node);
+    }
+    if (fragment.childNodes.length === 0) {
+      throw new Error('渲染結果為空');
+    }
+    replaceRootContent(fragment);
+  } catch (err) {
+    console.error('[DailyRadar] Render error:', err);
+    renderError(
+      '畫面渲染發生異常',
+      `目前無法正常顯示此頁面內容，請點擊下方按鈕重新載入（${err?.message || '未知錯誤'}）。`,
+      () => {
+        reloadCurrentView();
+      }
+    );
+  }
 }
 
 /* ==========================================================================
    事件綁定與初始化
    ========================================================================== */
 
+function syncSearchInputFromDom() {
+  if (!els.searchInput) return;
+  const domValue = els.searchInput.value || '';
+  state.searchQuery = domValue;
+  if (els.searchClear) {
+    els.searchClear.hidden = domValue.length === 0;
+  }
+}
+
+/**
+ * 前景切回或 bfcache 還原時的健康檢查：
+ * - 同步表單還原的搜尋欄狀態
+ * - 若初始索引失敗、無有效資料、或 DOM 卡在空白／過期載入畫面則自動修復
+ * - 靜默檢查最新 index.json
+ */
+function ensureHealthyViewOnResume() {
+  const prevQuery = state.searchQuery;
+  syncSearchInputFromDom();
+
+  if (!state.indexData) {
+    if (!state.isLoading) {
+      loadArchiveIndex();
+    }
+    return;
+  }
+
+  if (!state.isLoading) {
+    if (!state.digest || (state.currentDate && state.digestDate !== state.currentDate)) {
+      if (state.errorState) {
+        selectDate(state.currentDate || state.defaultDate || state.latestDate, { forceReload: true });
+      } else {
+        reloadCurrentView();
+      }
+    } else if (
+      prevQuery !== state.searchQuery ||
+      !els.appRoot ||
+      els.appRoot.children.length === 0 ||
+      Boolean(els.appRoot.querySelector('.loading-state'))
+    ) {
+      render();
+    }
+  }
+
+  refreshIndex();
+}
+
 function bindEvents() {
+  els.skipLink?.addEventListener('click', (evt) => {
+    const main = document.getElementById('main-content');
+    if (main) {
+      evt.preventDefault();
+      main.focus();
+    }
+  });
+
   for (const btn of els.tabButtons) {
     btn.addEventListener('click', () => {
       setActiveTab(btn.dataset.tab);
@@ -1653,13 +2299,17 @@ function bindEvents() {
 
   els.dateSelect?.addEventListener('change', (evt) => {
     const nextDate = evt.target.value;
-    if (nextDate && nextDate !== state.currentDate) {
+    if (nextDate && (nextDate !== state.currentDate || !state.digest)) {
       selectDate(nextDate);
     }
   });
 
   els.dateNewBadge?.addEventListener('click', () => {
     switchToLatestDigest();
+  });
+
+  els.refreshBtn?.addEventListener('click', () => {
+    manualRefresh();
   });
 
   els.updateSwitchBtn?.addEventListener('click', () => {
@@ -1673,11 +2323,12 @@ function bindEvents() {
     updateNewDigestUI();
   });
 
-  els.searchInput?.addEventListener('input', (evt) => {
-    state.searchQuery = evt.target.value;
-    els.searchClear.hidden = state.searchQuery.length === 0;
+  const handleSearchChange = () => {
+    syncSearchInputFromDom();
     render();
-  });
+  };
+  els.searchInput?.addEventListener('input', handleSearchChange);
+  els.searchInput?.addEventListener('search', handleSearchChange);
 
   els.searchClear?.addEventListener('click', () => {
     state.searchQuery = '';
@@ -1693,6 +2344,14 @@ function bindEvents() {
     const prevTab = state.activeTab;
     const prevDate = state.currentDate;
     parseRouteFromLocation();
+    syncTabButtons();
+
+    if (!state.indexData) {
+      if (!state.isLoading) {
+        loadArchiveIndex();
+      }
+      return;
+    }
 
     const availableDates = new Set((state.indexData?.dates || []).map((d) => d.date));
     const targetDate =
@@ -1701,16 +2360,14 @@ function bindEvents() {
         : state.defaultDate || prevDate;
 
     if (targetDate && targetDate !== prevDate) {
-      for (const btn of els.tabButtons) {
-        const isActive = btn.dataset.tab === state.activeTab;
-        btn.classList.toggle('is-active', isActive);
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      }
       selectDate(targetDate);
     } else if (state.activeTab !== prevTab) {
       setActiveTab(state.activeTab, false);
     } else {
       syncUrlWithState();
+      if (!els.appRoot || els.appRoot.children.length === 0) {
+        render();
+      }
     }
   };
 
@@ -1719,13 +2376,15 @@ function bindEvents() {
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
-      refreshIndex();
+      ensureHealthyViewOnResume();
     }
   });
 
   window.addEventListener('pageshow', (evt) => {
     if (evt.persisted) {
-      refreshIndex();
+      ensureHealthyViewOnResume();
+    } else {
+      syncSearchInputFromDom();
     }
   });
 
@@ -1744,15 +2403,10 @@ function init() {
   initHeaderHeightObserver();
   initPwaInstall();
   parseRouteFromLocation();
+  syncSearchInputFromDom();
   bindEvents();
-
-  // 同步初始分頁選中樣式
-  for (const btn of els.tabButtons) {
-    const isActive = btn.dataset.tab === state.activeTab;
-    btn.classList.toggle('is-active', isActive);
-    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-  }
-
+  initPullToRefresh();
+  syncTabButtons();
   loadArchiveIndex();
 }
 

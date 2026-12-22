@@ -54,7 +54,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至主要內容</a>
@@ -96,6 +96,13 @@
             title="有未讀的最新日報，點擊切換"
           >NEW</button>
         </div>
+
+        <button type="button" id="refresh-btn" class="icon-btn refresh-btn" aria-label="重新整理" title="重新整理">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
 
         <button type="button" id="share-btn" class="icon-btn share-btn" aria-label="分享今日雷達" title="分享今日雷達">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -141,6 +148,14 @@
       <div id="search-status" class="search-status" aria-live="polite" hidden></div>
     </div>
   </header>
+
+  <!-- 下拉重新整理輕巧指示器（供獨立 PWA 觸控下拉使用） -->
+  <div id="ptr-indicator" class="ptr-indicator" aria-live="polite" aria-hidden="true">
+    <div class="ptr-indicator-pill">
+      <span id="ptr-icon" class="ptr-icon" aria-hidden="true">↓</span>
+      <span id="ptr-text" class="ptr-text">下拉重新整理</span>
+    </div>
+  </div>
 
   <!-- 新日報更新浮動提醒列（不中斷目前閱讀） -->
   <div id="update-banner" class="update-banner" role="status" aria-live="polite" hidden>
@@ -211,6 +226,6 @@
   <!-- 輕量提示吐司 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>

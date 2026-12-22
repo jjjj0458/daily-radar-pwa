@@ -247,6 +247,21 @@ select {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+}
+
+.refresh-btn svg {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.refresh-btn.is-refreshing svg {
+  animation: spin 0.75s linear infinite;
+}
+
+.refresh-btn[aria-busy="true"] {
+  opacity: 0.78;
+  cursor: wait;
 }
 
 .date-select-wrap {
@@ -436,6 +451,65 @@ select {
   font-size: 0.78rem;
   color: var(--text-muted);
   padding-left: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   下拉重新整理指示器（獨立 PWA 觸控下拉）
+   -------------------------------------------------------------------------- */
+.ptr-indicator {
+  height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: height 0.2s ease, opacity 0.18s ease;
+}
+
+.ptr-indicator.is-dragging {
+  transition: none;
+}
+
+.ptr-indicator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+}
+
+.ptr-indicator.is-ready .ptr-indicator-pill {
+  border-color: var(--accent-brand);
+  color: var(--accent-brand);
+  background: var(--accent-brand-soft);
+}
+
+.ptr-indicator.is-refreshing .ptr-indicator-pill {
+  border-color: var(--accent-brand);
+  color: var(--accent-brand);
+}
+
+.ptr-icon {
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.ptr-indicator.is-ready .ptr-icon {
+  transform: rotate(180deg);
+}
+
+.ptr-indicator.is-refreshing .ptr-icon {
+  animation: spin 0.75s linear infinite;
 }
 
 /* --------------------------------------------------------------------------
@@ -1064,6 +1138,63 @@ select {
   animation: spin 0.8s linear infinite;
 }
 
+.loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  text-align: left;
+}
+
+.skeleton-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-line.is-short {
+  width: 42%;
+}
+
+.skeleton-line.is-medium {
+  width: 72%;
+}
+
+.skeleton-line.is-full {
+  width: 100%;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.channel-empty-note {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -1209,27 +1340,51 @@ select {
    -------------------------------------------------------------------------- */
 @media (max-width: 420px) {
   .header-inner {
-    padding: 9px 12px;
+    padding: 9px 10px;
     gap: 6px;
+  }
+
+  .brand-link {
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-title {
+    font-size: 0.94rem;
   }
 
   .brand-subtitle {
     display: none;
   }
 
-  .date-select-wrap {
+  .header-actions {
     gap: 4px;
   }
 
+  .icon-btn {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 7px;
+  }
+
+  .date-select-wrap {
+    gap: 3px;
+  }
+
   .date-select {
-    padding: 5px 22px 5px 9px;
-    font-size: 0.78rem;
-    max-width: 108px;
+    padding: 5px 20px 5px 8px;
+    font-size: 0.76rem;
+    max-width: 100px;
+    background-position: calc(100% - 11px) 52%, calc(100% - 6px) 52%;
   }
 
   .date-new-badge {
-    font-size: 0.62rem;
-    padding: 3px 6px;
+    font-size: 0.6rem;
+    padding: 3px 5px;
     gap: 3px;
   }
 
