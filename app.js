@@ -52,7 +52,6 @@ const els = {
   appRoot: document.getElementById('app-root'),
   dateSelect: document.getElementById('date-select'),
   dateNewBadge: document.getElementById('date-new-badge'),
-  refreshBtn: document.getElementById('refresh-btn'),
   ptrIndicator: document.getElementById('ptr-indicator'),
   ptrIcon: document.getElementById('ptr-icon'),
   ptrText: document.getElementById('ptr-text'),
@@ -881,7 +880,7 @@ async function selectDate(dateStr, options = {}) {
 }
 
 /* ==========================================================================
-   獨立 PWA 內建重新整理（頂部按鈕 + 觸控下拉共用同一流程）
+   獨立 PWA 內建重新整理（觸控下拉重新整理流程）
    ========================================================================== */
 
 function setPtrVisualState(mode, heightPx = 0) {
@@ -970,8 +969,8 @@ async function checkAndActivateServiceWorkerUpdate() {
 }
 
 /**
- * 手動重新整理（頂部「↻」鈕與觸控下拉共用）：
- * - 防重複觸發 + 按鈕旋轉動畫
+ * 手動重新整理（供觸控下拉與錯誤重試使用）：
+ * - 防重複觸發 + 下拉指示器更新動畫
  * - 以 cache: 'no-cache' 強制重抓 data/index.json 與目前顯示日期 JSON
  * - 同步呼叫 SW registration.update()（有新版即啟用平滑更新）
  * - 依結果顯示 toast（已更新至最新 / 已有較新日報）並正常觸發新日報提醒條
@@ -980,10 +979,6 @@ async function manualRefresh(options = {}) {
   if (state.isRefreshing) return false;
   state.isRefreshing = true;
 
-  if (els.refreshBtn) {
-    els.refreshBtn.classList.add('is-refreshing');
-    els.refreshBtn.setAttribute('aria-busy', 'true');
-  }
   if (options.fromPull) {
     setPtrVisualState('refreshing');
   }
@@ -1058,10 +1053,6 @@ async function manualRefresh(options = {}) {
     return false;
   } finally {
     state.isRefreshing = false;
-    if (els.refreshBtn) {
-      els.refreshBtn.classList.remove('is-refreshing');
-      els.refreshBtn.removeAttribute('aria-busy');
-    }
     setPtrVisualState('idle');
   }
 }
@@ -2306,10 +2297,6 @@ function bindEvents() {
 
   els.dateNewBadge?.addEventListener('click', () => {
     switchToLatestDigest();
-  });
-
-  els.refreshBtn?.addEventListener('click', () => {
-    manualRefresh();
   });
 
   els.updateSwitchBtn?.addEventListener('click', () => {

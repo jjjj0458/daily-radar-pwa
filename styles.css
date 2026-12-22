@@ -250,20 +250,6 @@ select {
   min-width: 0;
 }
 
-.refresh-btn svg {
-  display: block;
-  transition: transform 0.2s ease;
-}
-
-.refresh-btn.is-refreshing svg {
-  animation: spin 0.75s linear infinite;
-}
-
-.refresh-btn[aria-busy="true"] {
-  opacity: 0.78;
-  cursor: wait;
-}
-
 .date-select-wrap {
   display: inline-flex;
   align-items: center;
