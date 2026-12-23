@@ -165,6 +165,16 @@ function main() {
       assert(typeof ch.updatedAt === 'string' && ch.updatedAt.length > 0, `${entry.date}.${chKey} 缺少 updatedAt`);
       assert(Array.isArray(ch.items) && ch.items.length > 0, `${entry.date}.${chKey} items 不可為空`);
       validateHighlights(ch.highlights, `${entry.date}.${chKey}`);
+      if (ch.upcomingNote !== undefined) {
+        assert(
+          typeof ch.upcomingNote === 'string' && ch.upcomingNote.trim().length > 0,
+          `${entry.date}.${chKey}.upcomingNote 必須為非空字串`
+        );
+        assert(
+          !FORBIDDEN_HIGHLIGHT_URL_RE.test(ch.upcomingNote),
+          `${entry.date}.${chKey}.upcomingNote 不可殘留網址：${ch.upcomingNote}`
+        );
+      }
 
       counts[chKey] = ch.items.length;
 
@@ -203,8 +213,15 @@ function main() {
     assert(checkedDates.has('2026-12-22'), '索引中缺少 2026-12-22 資料');
   }
 
-  // 針對最新日期（indexData.latest）驗證 HN 分類多樣性與欄位完整度
+  // 針對最新日期（indexData.latest）驗證遊戲亮點與 HN 分類多樣性／欄位完整度
   const latestDay = checkedDates.get(indexData.latest);
+  if (latestDay?.channels?.game) {
+    const latestGame = latestDay.channels.game;
+    assert(
+      Array.isArray(latestGame.highlights) && latestGame.highlights.length >= 1,
+      `${indexData.latest} 遊戲頻道缺少 highlights`
+    );
+  }
   if (latestDay?.channels?.hn?.items) {
     const latestDate = indexData.latest;
     const latestHnItems = latestDay.channels.hn.items;

@@ -181,9 +181,10 @@
       "icon": "🎮",
       "updatedAt": "2026-12-23 07:32（Asia/Taipei）",
       "highlights": [
-        "《薩爾達傳說》真人電影首支正式預告公開：Nintendo 在 12 月 22 日的 Movie Direct 展示真人電影世界觀與主要角色，並確認 2027 年 4 月 30 日院線上映",
-        "Steam Client 修正 Workshop、Overlay 與 Linux Proton 問題：12 月 22 日更新修正 Workshop 項目顯示 0 B／重複下載、Windows 舊遊戲 Overlay 不顯示，以及 Flatpak 環境啟動 Proton 遊戲的 Vulkan 當機",
-        "PS Plus 指定地區追加兩款 12 月遊戲：《LEGO Party!》與《Marvel Cosmic Invasion》已於 12 月 22 日在美國、英國、日本加入 Game Catalog"
+        "《薩爾達傳說》真人電影公開首支正式預告，院線檔期定於 2027 年 4 月 30 日；本次 Direct 明確不含遊戲新消息。",
+        "Steam Client 12 月 22 日更新修正 Workshop 項目顯示 0 B／重複下載、Windows 舊遊戲 Overlay，以及 Linux Flatpak＋Proton 的 Vulkan 當機。",
+        "PS Plus 在美國、英國、日本於 12 月 22 日追加《LEGO Party!》與《Marvel Cosmic Invasion》；其他地區陣容可能不同。",
+        "《Monster Hunter Stories》系列累計銷量突破 500 萬套，顯示回合制衍生系列已建立穩定規模。"
       ],
       "sections": [
         {
@@ -213,7 +214,7 @@
           "section": "watchlist",
           "sectionTitle": "⭐ 關注遊戲",
           "title": "Diablo 4｜今日無重大更新",
-          "summary": "近 24 小時未見新的官方 Patch／Hotfix、賽季、PTR／Beta、DLC 或 Roadmap 公告；最新官方 Patch Notes 仍為 12 月 15 日的 3.3.1。",
+          "summary": "近 24 小時未見新的官方 Patch／Hotfix、賽季、PTR／Beta、DLC 或 Roadmap 公告。官方 Patch Notes 目前最新仍為 12 月 15 日的 3.3.1。",
           "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
           "meta": {
             "sourceDomain": "news.blizzard.com"
@@ -224,7 +225,7 @@
           "section": "watchlist",
           "sectionTitle": "⭐ 關注遊戲",
           "title": "League of Legends｜今日無重大更新",
-          "summary": "近 24 小時未見新的官方 Patch、英雄、賽季或重大平衡公告；官方 Game Updates 最新內容仍早於本次觀察窗。",
+          "summary": "近 24 小時未見新的官方 Patch、英雄、賽季或重大平衡公告；官方 Game Updates 最新可見內容仍早於本次觀察窗。",
           "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
           "meta": {
             "sourceDomain": "leagueoflegends.com"
@@ -235,7 +236,7 @@
           "section": "updates",
           "sectionTitle": "🎬影視／IP",
           "title": "《薩爾達傳說》真人電影首支正式預告公開",
-          "summary": "Nintendo 在 12 月 22 日的 Movie Direct 展示真人電影世界觀與主要角色，並確認 2027 年 4 月 30 日院線上映；官方註明本次沒有遊戲新情報。",
+          "summary": "Nintendo 在 12 月 22 日的 Movie Direct 首度完整展示真人電影世界觀與主要角色，並確認 2027 年 4 月 30 日院線上映。這是電影資訊，官方特別註明沒有遊戲新情報。",
           "url": "https://www.nintendo.com/us/whatsnew/the-legend-of-zelda-movie-direct-12-22-2026/",
           "meta": {
             "sourceDomain": "nintendo.com"
@@ -246,7 +247,7 @@
           "section": "updates",
           "sectionTitle": "🛠️平台更新",
           "title": "Steam Client 修正 Workshop、Overlay 與 Linux Proton 問題",
-          "summary": "12 月 22 日更新修正 Workshop 項目顯示 0 B／重複下載、Windows 舊遊戲 Overlay 不顯示，以及 Flatpak 環境啟動 Proton 遊戲的 Vulkan 當機。",
+          "summary": "12 月 22 日客戶端更新處理 Workshop 項目可能顯示 0 B、重新下載或不被遊戲辨識的問題；另修復非 Library 啟動頁載入失敗、Windows 舊 DirectDraw 啟動器導致 Overlay 不顯示，以及 Flatpak 環境啟動 Proton 遊戲的 Vulkan 當機。",
           "url": "https://store.steampowered.com/oldnews/?appgroupname=Viva+Media&feed=steam_community_announcements",
           "meta": {
             "sourceDomain": "store.steampowered.com"
@@ -257,7 +258,7 @@
           "section": "updates",
           "sectionTitle": "🎁訂閱內容",
           "title": "PS Plus 指定地區追加兩款 12 月遊戲",
-          "summary": "《LEGO Party!》與《Marvel Cosmic Invasion》已於 12 月 22 日在美國、英國、日本加入 Game Catalog；其他地區陣容可能不同。",
+          "summary": "《LEGO Party!》（PS5／PS4）與《Marvel Cosmic Invasion》（PS5／PS4）已於 12 月 22 日在美國、英國與日本加入 Game Catalog。PlayStation 明確提醒各地區 Extra／Premium／Deluxe 陣容可能不同。",
           "url": "https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more/",
           "meta": {
             "sourceDomain": "blog.playstation.com"
@@ -268,7 +269,7 @@
           "section": "updates",
           "sectionTitle": "🎮遊戲內容",
           "title": "《Rainbow Six Siege》×《DOOM》合作造型上線",
-          "summary": "Ubisoft 的 Operation Vital Signal 時程在 12 月 22 日加入 DOOM Slayer Elite Set；這是外觀合作，並非新幹員或大型平衡更新。",
+          "summary": "Ubisoft 公告的 Operation Vital Signal 時程在 12 月 22 日加入 DOOM Slayer Elite Set；這是外觀合作，並非新幹員或大型平衡更新。",
           "url": "https://news.ubisoft.com/en-us/article/28fhVJ6bhKcr6znRfV8eRn/play-rainbow-six-siege-operation-vital-signal-today-doc-remaster-ranked-playlist-update-new-mbz19-and-more",
           "meta": {
             "sourceDomain": "news.ubisoft.com"
@@ -279,7 +280,7 @@
           "section": "updates",
           "sectionTitle": "🆕新作／上市",
           "title": "Xbox 12 月 22 日新增兩款發售",
-          "summary": "《Gold Mining Simulator: Definitive Edition》整合既有擴充與多項改善；益智遊戲《Sokobear Goo》同步上市，含 40 個關卡。",
+          "summary": "《Gold Mining Simulator: Definitive Edition》整合既有擴充並加入畫面、功能與便利性改善；益智遊戲《Sokobear Goo》同步上市，含 40 個關卡。平台與價格以各地 Xbox 商店為準。",
           "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
           "meta": {
             "sourceDomain": "news.xbox.com"
@@ -290,13 +291,14 @@
           "section": "updates",
           "sectionTitle": "📊產業／銷售",
           "title": "《Monster Hunter Stories》系列累計突破 500 萬套",
-          "summary": "Capcom 官方 Steam 公告確認系列全球累計銷量超過 500 萬套；這是目前三部主要作品合計，不等同單一作品銷量。",
+          "summary": "Capcom 透過官方 Steam 公告確認系列全球累計銷量已超過 500 萬套，涵蓋目前三部主要作品；這是系列銷售里程碑，不等同單一作品銷量。",
           "url": "https://store.steampowered.com/app/2852190/",
           "meta": {
             "sourceDomain": "store.steampowered.com"
           }
         }
-      ]
+      ],
+      "upcomingNote": "12 月 23 日至 12 月 29 日：暫無已確認的大型新發售、賽季或活動。"
     },
     "hn": {
       "id": "hn",

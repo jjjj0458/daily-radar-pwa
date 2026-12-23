@@ -854,6 +854,14 @@ select {
   background: linear-gradient(to right, var(--accent-alert-soft), var(--bg-surface) 28%);
 }
 
+.callout-box.is-subtle {
+  border-left: 1px solid var(--border-subtle);
+  border-style: dashed;
+  background: var(--bg-subtle);
+  box-shadow: none;
+  padding: 12px 15px;
+}
+
 .callout-title {
   margin: 0 0 8px;
   font-size: 0.86rem;
@@ -875,6 +883,11 @@ select {
   margin: 0;
   font-size: 0.9rem;
   color: var(--text-secondary);
+}
+
+.callout-text.is-muted {
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 /* HN 分類篩選膠囊列 */

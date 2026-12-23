@@ -416,6 +416,7 @@ function normalizeChannel(rawChannel, key) {
     icon: typeof rawChannel?.icon === 'string' && rawChannel.icon ? rawChannel.icon : defaults.icon,
     updatedAt: typeof rawChannel?.updatedAt === 'string' ? rawChannel.updatedAt : '',
     highlights: Array.isArray(rawChannel?.highlights) ? rawChannel.highlights : [],
+    upcomingNote: typeof rawChannel?.upcomingNote === 'string' ? rawChannel.upcomingNote.trim() : '',
     sections: Array.isArray(rawChannel?.sections) ? rawChannel.sections : [],
     items: Array.isArray(rawChannel?.items) ? rawChannel.items : [],
   };
@@ -1785,8 +1786,8 @@ function renderOverview(digest, query) {
       : el('p', { className: 'channel-empty-note', text: '本日市場頻道暫無精選條目，可點擊右上角查看完整內容。' }),
   ]);
 
-  // 4. 遊戲亮點（優先乾淨 highlights + 2–3 則真正有看點的亮點卡片，跳過無重大更新占位條目）
-  const gameCleanHighlights = formatHighlightLines(game.highlights, 3);
+  // 4. 遊戲亮點（優先乾淨 highlights 最多 4 條 + 2–3 則真正有看點的亮點卡片，跳過無重大更新占位條目）
+  const gameCleanHighlights = formatHighlightLines(game.highlights, 4);
   const gamePreviewItems = selectGameOverviewItems(game, 3);
 
   const gameBlock = el('section', { className: 'section-block' }, [
@@ -1897,6 +1898,25 @@ function renderSectionedChannel(rawChannel, channelKey, query) {
     }
   }
 
+  // 遊戲頻道頂部顯示「✨ 今日最值得關注」速覽卡片（置於關注遊戲與更新活動之前）
+  if (channelKey === 'game') {
+    const gameTopHighlights = formatHighlightLines(channel.highlights, 5);
+    if (gameTopHighlights.length > 0) {
+      nodes.push(
+        el('section', { className: 'callout-box is-game' }, [
+          el('h2', { className: 'callout-title', text: '✨ 今日最值得關注' }),
+          el(
+            'ul',
+            { className: 'callout-list' },
+            gameTopHighlights.map((line) => el('li', { text: line }))
+          ),
+        ])
+      );
+    }
+  }
+
+  const normalizeSectionTitle = (title) => String(title || '').replace(/\s+/g, '');
+
   for (const sec of orderedSections) {
     const secItems = sec.itemIds.map((id) => itemById.get(id)).filter(Boolean);
     if (secItems.length === 0) continue;
@@ -1907,35 +1927,41 @@ function renderSectionedChannel(rawChannel, channelKey, query) {
       ]),
     ];
 
-    const cleanChannelHighlights = formatHighlightLines(channel.highlights);
-    if (channelKey === 'game' && sec.id === 'upcoming' && cleanChannelHighlights.length > 0) {
-      sectionChildren.push(
-        el('div', { className: 'callout-box is-game' }, [
-          el('p', { className: 'callout-title', text: '🗓️ 本週時程速記' }),
-          el(
-            'ul',
-            { className: 'callout-list' },
-            cleanChannelHighlights.map((line) => el('li', { text: line }))
-          ),
-        ])
-      );
-    }
-
+    const secTitleNorm = normalizeSectionTitle(sec.title);
     sectionChildren.push(
       el(
         'div',
         { className: 'card-list' },
-        secItems.map((item, idx) =>
-          createMarketOrGameCard(item, channelKey, {
+        secItems.map((item, idx) => {
+          const itemSecNorm = normalizeSectionTitle(item.sectionTitle);
+          const showSectionBadge = Boolean(itemSecNorm && itemSecNorm !== secTitleNorm);
+          return createMarketOrGameCard(item, channelKey, {
             featured: sec.id === 'pick' || sec.id === 'events',
             indexNumber: sec.id === 'top5' ? idx + 1 : null,
-            showSectionBadge: false,
-          })
-        )
+            showSectionBadge,
+          });
+        })
       )
     );
 
     nodes.push(el('section', { className: 'section-block' }, sectionChildren));
+  }
+
+  // 遊戲頻道若無「未來 7 天」條目但有 upcomingNote，於底部顯示低調狀態提示卡（不無聲消失）
+  const hasUpcomingSection = orderedSections.some(
+    (sec) => sec.id === 'upcoming' && sec.itemIds.some((id) => itemById.has(id))
+  );
+  if (channelKey === 'game' && !hasUpcomingSection && channel.upcomingNote) {
+    nodes.push(
+      el('section', { className: 'section-block' }, [
+        el('div', { className: 'section-header' }, [
+          el('h2', { className: 'section-title', text: '⏰ 未來 7 天' }),
+        ]),
+        el('div', { className: 'callout-box is-subtle' }, [
+          el('p', { className: 'callout-text is-muted', text: channel.upcomingNote }),
+        ]),
+      ])
+    );
   }
 
   return nodes;
