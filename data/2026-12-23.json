@@ -1,0 +1,969 @@
+{
+  "date": "2026-12-23",
+  "title": "每日雷達｜2026-12-23",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-23 07:23（Asia/Taipei）",
+      "highlights": [
+        "政策與利率數據主導科技風險偏好：晶片出口管制提高半導體合規與市場不確定性，今晚PCE將決定利率壓力是否延續；MiniMax的EDA合作是正面產品證據，但仍處驗證階段。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國國會通過更廣泛的先進晶片出口管制法案",
+          "summary": "眾議院以331比0通過S.6088，涵蓋先進晶片授權、位置驗證與盟友設備管制協調；短期提高半導體合規與可服務市場不確定性，實際衝擊仍待簽署與細則。",
+          "url": "https://clerk.house.gov/Votes/2026382",
+          "meta": {
+            "sourceDomain": "clerk.house.gov"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "出口管制疑慮壓低美股科技與半導體",
+          "summary": "S&P 500跌0.42%、Nasdaq跌1.08%、費半跌4.6%；市場同時折價出口管制、AI融資與利率風險，單日跌幅不等同AI需求已反轉。",
+          "url": "https://www.reuters.com/business/sp-500-nasdaq-futures-slip-chip-export-control-bill-rekindles-ai-jitters-2026-12-22/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股下跌2.16%，外資賣超約158.11億元",
+          "summary": "TWSE顯示加權指數收38667.49點、跌853.20點；外資賣超約新台幣158.11億元，科技權值受全球風險偏好拖累。",
+          "url": "https://www.twse.com.tw/en/exchangeReport/MI_INDEX?response=html&type=ALLBUT0999",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國12月消費者信心降至92.2",
+          "summary": "Conference Board指數由102.4降至92.2，現況與預期分項同步轉弱；今晚PCE與所得支出將進一步檢驗利率與景氣方向。",
+          "url": "https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html",
+          "meta": {
+            "sourceDomain": "prnewswire.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "MiniMax把大模型推進EDA實際工作流",
+          "summary": "MiniMax表示M4完成百萬閘級加速器由RTL至實體佈局並在兩個FPGA平台驗證，且與四家EDA公司合作；產業落地訊號轉強，但先進製程與商業化仍待驗證。",
+          "url": "https://www.minimax.io/blog/eda-chip-design",
+          "meta": {
+            "sourceDomain": "minimax.io"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股大盤小漲，科技股逆勢走弱",
+          "summary": "恒生指數升0.35%，恒生科技指數跌1.78%；分化顯示政策與AI競爭疑慮更集中於成長科技。",
+          "url": "https://www.hkex.com.hk/?sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "鴻海與川崎重工擬在台成立AI機器人合資公司",
+          "summary": "合資公司將聚焦標準半人形機器人，先落地製造與醫療，再延伸資料中心與半導體；MOU顯示Physical AI商業化加速，但仍需觀察產品與訂單。",
+          "url": "https://global.kawasaki.com/news_261222-2e.pdf",
+          "meta": {
+            "sourceDomain": "global.kawasaki.com"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "Longsys推出可更換式LPDIMM邊緣AI記憶體",
+          "summary": "新產品結合LPDDR5/5X與SODIMM相容外形，公司測試宣稱低功耗與高頻寬；平台採用與第三方驗證是後續關鍵。",
+          "url": "https://www.longsys.com/about-longsys/news/7763.html",
+          "meta": {
+            "sourceDomain": "longsys.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "政策與利率數據主導科技風險偏好",
+          "summary": "晶片出口管制提高半導體合規與市場不確定性，今晚PCE將決定利率壓力是否延續；MiniMax的EDA合作是正面產品證據，但仍處驗證階段。",
+          "url": "https://www.bea.gov/news/schedule",
+          "meta": {
+            "sourceDomain": "bea.gov"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 BEA 公布 11 月 Personal Income and Outlays（含 PCE）、第三季 GDP 第三次估值、產業與企業利潤",
+          "summary": "美國 BEA 公布 11 月 Personal Income and Outlays（含 PCE）、第三季 GDP 第三次估值、產業與企業利潤。",
+          "url": "https://www.bea.gov/news/schedule",
+          "meta": {
+            "time": "12/23 21:30",
+            "sourceDomain": "bea.gov"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "Federal Reserve 公布 H.15 Selected Interest Rates",
+          "summary": "Federal Reserve 公布 H.15 Selected Interest Rates。",
+          "url": "https://www.federalreserve.gov/data/releaseschedule.htm",
+          "meta": {
+            "time": "12/24 05:15",
+            "sourceDomain": "federalreserve.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-23 07:32（Asia/Taipei）",
+      "highlights": [
+        "《薩爾達傳說》真人電影首支正式預告公開：Nintendo 在 12 月 22 日的 Movie Direct 展示真人電影世界觀與主要角色，並確認 2027 年 4 月 30 日院線上映",
+        "Steam Client 修正 Workshop、Overlay 與 Linux Proton 問題：12 月 22 日更新修正 Workshop 項目顯示 0 B／重複下載、Windows 舊遊戲 Overlay 不顯示，以及 Flatpak 環境啟動 Proton 遊戲的 Vulkan 當機",
+        "PS Plus 指定地區追加兩款 12 月遊戲：《LEGO Party!》與《Marvel Cosmic Invasion》已於 12 月 22 日在美國、英國、日本加入 Game Catalog",
+        "12 月 23 日至 12 月 29 日：在本次已核實來源中，沒有值得列入且具官方確定日期的新發售、賽季或大型活動；不以未確認消息或舊聞補位。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "🎬影視／IP",
+          "itemIds": [
+            "game-3"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "🛠️平台更新",
+          "itemIds": [
+            "game-4"
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "🎁訂閱內容",
+          "itemIds": [
+            "game-5"
+          ]
+        },
+        {
+          "id": "section-5",
+          "title": "🎮遊戲內容",
+          "itemIds": [
+            "game-6"
+          ]
+        },
+        {
+          "id": "section-6",
+          "title": "🆕新作／上市",
+          "itemIds": [
+            "game-7"
+          ]
+        },
+        {
+          "id": "section-7",
+          "title": "📊產業／銷售",
+          "itemIds": [
+            "game-8"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "Diablo 4｜今日無重大更新",
+          "summary": "近 24 小時未見新的官方 Patch／Hotfix、賽季、PTR／Beta、DLC 或 Roadmap 公告；最新官方 Patch Notes 仍為 12 月 15 日的 3.3.1。",
+          "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "League of Legends｜今日無重大更新",
+          "summary": "近 24 小時未見新的官方 Patch、英雄、賽季或重大平衡公告；官方 Game Updates 最新內容仍早於本次觀察窗。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "🎬影視／IP",
+          "title": "《薩爾達傳說》真人電影首支正式預告公開",
+          "summary": "Nintendo 在 12 月 22 日的 Movie Direct 展示真人電影世界觀與主要角色，並確認 2027 年 4 月 30 日院線上映；官方註明本次沒有遊戲新情報。",
+          "url": "https://www.nintendo.com/us/whatsnew/the-legend-of-zelda-movie-direct-12-22-2026/",
+          "meta": {
+            "sourceDomain": "nintendo.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-3",
+          "sectionTitle": "🛠️平台更新",
+          "title": "Steam Client 修正 Workshop、Overlay 與 Linux Proton 問題",
+          "summary": "12 月 22 日更新修正 Workshop 項目顯示 0 B／重複下載、Windows 舊遊戲 Overlay 不顯示，以及 Flatpak 環境啟動 Proton 遊戲的 Vulkan 當機。",
+          "url": "https://store.steampowered.com/oldnews/?appgroupname=Viva+Media&feed=steam_community_announcements",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-4",
+          "sectionTitle": "🎁訂閱內容",
+          "title": "PS Plus 指定地區追加兩款 12 月遊戲",
+          "summary": "《LEGO Party!》與《Marvel Cosmic Invasion》已於 12 月 22 日在美國、英國、日本加入 Game Catalog；其他地區陣容可能不同。",
+          "url": "https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "section-5",
+          "sectionTitle": "🎮遊戲內容",
+          "title": "《Rainbow Six Siege》×《DOOM》合作造型上線",
+          "summary": "Ubisoft 的 Operation Vital Signal 時程在 12 月 22 日加入 DOOM Slayer Elite Set；這是外觀合作，並非新幹員或大型平衡更新。",
+          "url": "https://news.ubisoft.com/en-us/article/28fhVJ6bhKcr6znRfV8eRn/play-rainbow-six-siege-operation-vital-signal-today-doc-remaster-ranked-playlist-update-new-mbz19-and-more",
+          "meta": {
+            "sourceDomain": "news.ubisoft.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "section-6",
+          "sectionTitle": "🆕新作／上市",
+          "title": "Xbox 12 月 22 日新增兩款發售",
+          "summary": "《Gold Mining Simulator: Definitive Edition》整合既有擴充與多項改善；益智遊戲《Sokobear Goo》同步上市，含 40 個關卡。",
+          "url": "https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
+          "meta": {
+            "sourceDomain": "news.xbox.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "section-7",
+          "sectionTitle": "📊產業／銷售",
+          "title": "《Monster Hunter Stories》系列累計突破 500 萬套",
+          "summary": "Capcom 官方 Steam 公告確認系列全球累計銷量超過 500 萬套；這是目前三部主要作品合計，不等同單一作品銷量。",
+          "url": "https://store.steampowered.com/app/2852190/",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-23 07:47（Asia/Taipei）",
+      "highlights": [
+        "1. Starship Flight 16 完成助推器與上級飛船雙重回收，Space.com 稱為首次完整回收一枚進入軌道的火箭。",
+        "HN：https://news.ycombinator.com/item?id=51012156",
+        "2. OpenRouter 推出 Verified ZDR，把零資料保留提升到季度獨立稽核／指定安全評估與持續 canary 測試。",
+        "HN：https://news.ycombinator.com/item?id=51012951",
+        "3. Mistral 成立 Discovery 科學研究團隊，將前沿模型延伸到材料、量子、蛋白質與物理模擬。",
+        "HN：https://news.ycombinator.com/item?id=51008586"
+      ],
+      "sections": [
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-4",
+            "hn-7",
+            "hn-10"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "Starship 成功被發射塔捕捉",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "SpaceX 的 Starship Flight 16 完成 Super Heavy 與上級飛船雙重回收，Space.com 稱這是首次完整回收一枚進入軌道的火箭；任務也部署了 24 顆 Starlink V3 衛星。這是重複使用火箭工程的重要里程碑，但成本、翻修週期與可靠度仍需後續任務驗證。",
+          "deepSummary": "SpaceX 的 Starship Flight 16 完成 Super Heavy 與上級飛船雙重回收，Space.com 稱這是首次完整回收一枚進入軌道的火箭；任務也部署了 24 顆 Starlink V3 衛星。這是重複使用火箭工程的重要里程碑，但成本、翻修週期與可靠度仍需後續任務驗證。",
+          "whyItMatters": "若完整回收能穩定重複，可能改變大型酬載與太空運輸的成本結構。",
+          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "space.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "OpenRouter 推出「Verified ZDR」零資料保留驗證",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "OpenRouter 推出 Verified ZDR，首日涵蓋 127 個模型；供應商須通過季度獨立稽核或符合指定大型平台安全評估，並接受持續 canary 測試。其定義禁止將提示、輸出、工具資料寫入持久儲存、日誌或訓練流程，但仍須留意各端點明列的法規或濫用防護例外。",
+          "deepSummary": "OpenRouter 推出 Verified ZDR，首日涵蓋 127 個模型；供應商須通過季度獨立稽核或符合指定大型平台安全評估，並接受持續 canary 測試。其定義禁止將提示、輸出、工具資料寫入持久儲存、日誌或訓練流程，但仍須留意各端點明列的法規或濫用防護例外。",
+          "whyItMatters": "它把「不保留資料」從合約承諾推進到可稽核、可比較的供應鏈控制。",
+          "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "openrouter.ai"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "Tell HN：請到 /newest 為有趣文章投票",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 338,
+          "comments": null,
+          "summary": "Tell HN: Upvote interesting stories on /newest｜網路及其他｜39 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51008888",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "Mistral Discovery：把前沿 AI 交到科學家手中",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Mistral 成立 Discovery 科學研究團隊，聚焦材料、量子系統、蛋白質與物理模擬，並與 CNRS、INRIA、CERN、ASML、Samsung 等合作。官方也主張以開放資料集與較低推論成本讓研究者使用模型；其中若干性能與成本數據來自 Mistral 自述，仍應視為待外部複核。",
+          "deepSummary": "Mistral 成立 Discovery 科學研究團隊，聚焦材料、量子系統、蛋白質與物理模擬，並與 CNRS、INRIA、CERN、ASML、Samsung 等合作。官方也主張以開放資料集與較低推論成本讓研究者使用模型；其中若干性能與成本數據來自 Mistral 自述，仍應視為待外部複核。",
+          "whyItMatters": "這顯示前沿模型競爭正從聊天與程式碼延伸到科學模擬和研究基礎設施。",
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "mistral.ai"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "我不同意由 AI 企業治理",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 268,
+          "comments": null,
+          "summary": "I do not consent to be governed by AI corporations｜AI／LLM／Agent｜78 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "humanparadox.org"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "紐約州長否決被指威脅開放網路的法案",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 229,
+          "comments": null,
+          "summary": "New York governor vetoes threat to the open web｜網路及其他｜47 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "eff.org"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "Google 如何讓 Gemini 重回前沿",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Google DeepMind 表示，團隊重建程式碼與 Agent 資料、後訓練配方及評測管線，並以逾 10 萬名 Google 工程師的日常盲測形成快速回饋。文章稱 Gemini Helium 在預設思考設定以少 40% 以上輸出 token 達到 Hydrogen 的最高智能分數，相關數據屬 Google 內部評測，需保留廠商自述性質。",
+          "deepSummary": "Google DeepMind 表示，團隊重建程式碼與 Agent 資料、後訓練配方及評測管線，並以逾 10 萬名 Google 工程師的日常盲測形成快速回饋。文章稱 Gemini Helium 在預設思考設定以少 40% 以上輸出 token 達到 Hydrogen 的最高智能分數，相關數據屬 Google 內部評測，需保留廠商自述性質。",
+          "whyItMatters": "它揭露大型模型迭代如何把資料、後訓練、內部部署與硬體協同成一條工程閉環。",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "Mistral 推出新 Max 方案：含 1,800 美元 Vibe 用量",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 62,
+          "comments": null,
+          "summary": "Mistral launching new Max-Tier: $1.8k in Vibe usage｜AI／LLM／Agent｜10 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mistral.ai/pricing/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mistral.ai"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "VioletOS：以 seL4 微核心打造的手機作業系統",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 25,
+          "comments": null,
+          "summary": "VioletOS: Smartphone operating system built on the seL4 microkernel｜軟體開發｜6 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://tellviolet.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tellviolet.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "Apple Silicon M1–M6 上的 Linux",
+          "originalTitle": "",
+          "category": "其他",
+          "points": null,
+          "comments": null,
+          "summary": "Aurora Silicon 宣布 Linux beta，目標涵蓋 Apple Silicon M1 到 M6 與 MacBook Neo，提供 Fedora、Arch Linux ARM、Debian、NixOS 及 Ubuntu 系選項，並持續適配核心與驅動。官方頁面列出顯示、GPU、Vulkan 1.4、Touch ID、音訊、相機、Wi‑Fi 與藍牙等支援；Windows 原生啟動驅動仍在開發。",
+          "deepSummary": "Aurora Silicon 宣布 Linux beta，目標涵蓋 Apple Silicon M1 到 M6 與 MacBook Neo，提供 Fedora、Arch Linux ARM、Debian、NixOS 及 Ubuntu 系選項，並持續適配核心與驅動。官方頁面列出顯示、GPU、Vulkan 1.4、Touch ID、音訊、相機、Wi‑Fi 與藍牙等支援；Windows 原生啟動驅動仍在開發。",
+          "whyItMatters": "它把 Asahi Linux 的底層成果包裝成更廣泛的安裝與裝置支援層，可能降低 Apple Silicon 非 macOS 使用門檻。",
+          "url": "https://aurorasilicon.org/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "aurorasilicon.org"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "OpenAI 更新安全案例處理方式",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 23,
+          "comments": null,
+          "summary": "An update on OpenAI's approach to safety cases｜AI／LLM／Agent｜1 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://openai.com/index/openai-safety-cases-update/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "openai.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "Anthropic 的密碼學筆記",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 129,
+          "comments": null,
+          "summary": "Anthropic's Crypto-Notes｜資安｜49 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/anthropics/crypto-notes",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "Ask HN：你在 2026 年讀過最好的書？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 162,
+          "comments": null,
+          "summary": "Ask HN: Best book you read in 2026?｜網路及其他｜252 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51008021",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "研究稱 AI 的氣候影響比先前認知更大",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 199,
+          "comments": null,
+          "summary": "AI is worse for the climate than previously known｜科學｜118 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://skepticalscience.com/ai-worse-for-climate.html",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "skepticalscience.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "一站一站探索墨爾本電車",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 30,
+          "comments": null,
+          "summary": "Melbourne, One Tram Stop at a Time｜網路及其他｜1 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://teddyaryono.dev/melbourne-one-tram-stop-at-a-time/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "teddyaryono.dev"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "子宮內膜異位症：類癌現象",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 474,
+          "comments": null,
+          "summary": "Endometriosis: A cancer-like phenomenon｜科學｜150 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.intechopen.com/chapters/1241764",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "intechopen.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "Forgejo 原始碼倉庫遭不滿的貢獻者破壞",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 18,
+          "comments": null,
+          "summary": "Forgejo source repository compromised by disgruntled contributor｜資安｜2 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "social.anoxinon.de"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "給所有 TLA+ 模型檢查器開發者的挑戰",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 66,
+          "comments": null,
+          "summary": "My challenge to everyone making TLA+ model checkers｜軟體開發｜8 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "buttondown.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "Blood 程式語言",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 245,
+          "comments": null,
+          "summary": "Blood – Programming Language｜軟體開發｜122 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/anomalyco/blood",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "騎單車環遊紐約",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 126,
+          "comments": null,
+          "summary": "Bike Around NYC｜網路及其他｜37 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://bikenyc.netlify.app/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bikenyc.netlify.app"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "Bosch 推出熱泵本機與遠端官方 API",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 452,
+          "comments": null,
+          "summary": "Bosch launches official heat pump APIs for local and remote access｜軟體開發｜239 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://developer.bosch-homecomfortgroup.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "developer.bosch-homecomfortgroup.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "BOOX Picco 卡片尺寸電子紙裝置",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 40,
+          "comments": null,
+          "summary": "BOOX Picco｜硬體｜28 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://shop.boox.com/products/picco",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "shop.boox.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "用更少空間讓 AI 更準確表示知識",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 42,
+          "comments": null,
+          "summary": "Making AI represent knowledge more accurately using less space｜AI／LLM／Agent｜5 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arxiv.org/abs/2612.32595",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arxiv.org"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "後千禧年數學難題",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 26,
+          "comments": null,
+          "summary": "Post-Millennium Problems｜科學｜11 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://johncarlosbaez.wordpress.com/2026/12/21/post-millennium-problems/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "johncarlosbaez.wordpress.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "Show HN：BreadPilot v0.6.1，Pico／Arduino Uno 3D 電子實驗室",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 9,
+          "comments": null,
+          "summary": "Show HN: BreadPilot Update v0.6.1 – 3D electronics lab for Pico and Arduino Uno｜軟體開發｜0 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/Prestical/BreadPilot",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "室內天線能聽見流星嗎？",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 57,
+          "comments": null,
+          "summary": "Can an indoor antenna hear shooting stars?｜科學｜6 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://eirvane.com/meteores/en/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "eirvane.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "BookedOS：社群驅動的 Android 電子紙體驗",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 35,
+          "comments": null,
+          "summary": "BookedOS: Community Driven Android E-Ink Experience｜硬體｜9 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://bookedos.dev/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bookedos.dev"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "Anthropic 正快速累積「信任」問題",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 250,
+          "comments": null,
+          "summary": "Anthropic is speedrunning the \"trust\" problem｜AI／LLM／Agent｜137 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51010557",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "你可能應該訓練自己的決策模型",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 148,
+          "comments": null,
+          "summary": "You probably want to train your own decision model｜AI／LLM／Agent｜35 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.gradiated.com/library/train-your-own-decision-model/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "gradiated.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "CIA 1970 年代的微型機器昆蟲 Insectothopter",
+          "originalTitle": "",
+          "category": "其他",
+          "points": 6,
+          "comments": null,
+          "summary": "Insectothopter, a tiny robot from the 70s by the CIA｜硬體｜0 Comments。僅標題／HN 資訊，未核實原文。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.cia.gov/legacy/museum/artifact/insectothopter/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cia.gov"
+          }
+        }
+      ]
+    }
+  }
+}
