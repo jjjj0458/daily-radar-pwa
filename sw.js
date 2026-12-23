@@ -1,21 +1,21 @@
 /**
  * 每日雷達（Daily Radar）Service Worker
  *
- * 快取策略（v8 — 確保 HTML / CSS / JS 永遠版本一致，絕不快取空或異常回應）：
+ * 快取策略（v9 — 確保 HTML / CSS / JS 永遠版本一致，絕不快取空或異常回應）：
  * - ./data/*.json：Network-First（強制 cache: 'no-cache'，驗證 ok + JSON + 非空後才快取，失敗或異常自動回退 DATA_CACHE）
  * - 頁面導覽（navigate）與核心殼層程式碼（index.html / styles.css / app.js）：
  *   Network-First（強制 cache: 'no-cache'），杜絕跨版混載舊 JS / 新 HTML，離線時自動回退 SHELL_CACHE
  * - 靜態圖示與 manifest：Cache-First（限定 SHELL_CACHE，未命中再走網路）
  */
 
-const SHELL_CACHE = 'daily-radar-shell-v8';
+const SHELL_CACHE = 'daily-radar-shell-v9';
 const DATA_CACHE = 'daily-radar-data-v3';
 
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=8',
-  './app.js?v=8',
+  './styles.css?v=9',
+  './app.js?v=9',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-maskable.svg',

@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1227,6 +1228,116 @@ export function parseDigestText(rawText, options = {}) {
   };
 }
 
+const TIMESTAMP_SORT_KEY_REGEX = /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})/;
+
+/**
+ * 格式化台北時間（Asia/Taipei）為 YYYY-MM-DD HH:MM（Asia/Taipei）
+ * @param {Date | string | number} [date]
+ * @returns {string}
+ */
+export function formatTaipeiTimestamp(date = new Date()) {
+  const target = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(target.getTime())) {
+    throw new Error(`無效的時間值：${date}`);
+  }
+
+  try {
+    const formatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+    const parts = formatter.formatToParts(target);
+    const getPart = (type) => parts.find((p) => p.type === type)?.value || '';
+    const year = getPart('year').padStart(4, '0');
+    const month = getPart('month').padStart(2, '0');
+    const day = getPart('day').padStart(2, '0');
+    const rawHour = getPart('hour').padStart(2, '0');
+    const hour = rawHour === '24' ? '00' : rawHour;
+    const minute = getPart('minute').padStart(2, '0');
+
+    if (
+      /^\d{4}$/.test(year) &&
+      /^\d{2}$/.test(month) &&
+      /^\d{2}$/.test(day) &&
+      /^\d{2}$/.test(hour) &&
+      /^\d{2}$/.test(minute)
+    ) {
+      return `${year}-${month}-${day} ${hour}:${minute}（Asia/Taipei）`;
+    }
+  } catch {
+    // 退回 UTC+8 計算（台灣無日光節約時間）
+  }
+
+  const taipei = new Date(target.getTime() + 8 * 60 * 60 * 1000);
+  const iso = taipei.toISOString();
+  return `${iso.slice(0, 10)} ${iso.slice(11, 16)}（Asia/Taipei）`;
+}
+
+/**
+ * 擷取時間字串的可排序鍵值（YYYY-MM-DD HH:MM），若無法解析則回傳空字串
+ * @param {string} raw
+ * @returns {string}
+ */
+function extractTimestampSortKey(raw) {
+  if (typeof raw !== 'string') return '';
+  const match = raw.match(TIMESTAMP_SORT_KEY_REGEX);
+  if (!match) return '';
+  return `${match[1]}-${match[2]}-${match[3]} ${match[4]}:${match[5]}`;
+}
+
+/**
+ * 移除頂層 publishedAt 欄位，供實質內容冪等比對使用
+ * @param {Record<string, any> | null | undefined} digestObj
+ */
+function stripPublishedAt(digestObj) {
+  if (!digestObj || typeof digestObj !== 'object') return null;
+  const { publishedAt: _ignored, ...rest } = digestObj;
+  return rest;
+}
+
+/**
+ * 依據既有檔案內容決定最終要寫入的 digest（含冪等 publishedAt 處理）：
+ * - 若既有檔存在且去除 publishedAt 後與新資料完全相同：保留既有檔的 publishedAt（不刷新時間戳）
+ * - 若為新檔或實質內容有變更：寫入新的 formatTaipeiTimestamp(now)
+ * @param {Record<string, any>} digest
+ * @param {string} outPath
+ * @param {Date | string | number} [now]
+ */
+export function applyIdempotentPublishedAt(digest, outPath, now = new Date()) {
+  let existingDigest = null;
+  if (outPath && fs.existsSync(outPath)) {
+    try {
+      existingDigest = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    } catch {
+      existingDigest = null;
+    }
+  }
+
+  let resolvedPublishedAt = '';
+  if (existingDigest && isDeepStrictEqual(stripPublishedAt(existingDigest), stripPublishedAt(digest))) {
+    if (typeof existingDigest.publishedAt === 'string' && existingDigest.publishedAt.trim()) {
+      resolvedPublishedAt = existingDigest.publishedAt.trim();
+    }
+  } else {
+    resolvedPublishedAt = formatTaipeiTimestamp(now);
+  }
+
+  const output = {
+    date: digest.date,
+    title: digest.title,
+  };
+  if (resolvedPublishedAt) {
+    output.publishedAt = resolvedPublishedAt;
+  }
+  output.channels = digest.channels;
+  return output;
+}
+
 /**
  * 更新 data/index.json（保留全部歷史日期、依日期由新到舊排序並去重）
  * @param {string} dataDir
@@ -1248,6 +1359,11 @@ export function updateArchiveIndex(dataDir) {
       throw new Error(`資料檔 ${filename} 缺少有效的 date 欄位（實際：「${entryDate}」）。`);
     }
 
+    const publishedAt =
+      typeof parsed.publishedAt === 'string' && parsed.publishedAt.trim()
+        ? parsed.publishedAt.trim()
+        : '';
+
     const entry = {
       date: entryDate,
       title: parsed.title || `每日雷達｜${entryDate}`,
@@ -1258,6 +1374,9 @@ export function updateArchiveIndex(dataDir) {
         hn: parsed.channels?.hn?.items?.length || 0,
       },
     };
+    if (publishedAt) {
+      entry.publishedAt = publishedAt;
+    }
 
     if (!byDate.has(entryDate) || fileDate === entryDate) {
       byDate.set(entryDate, entry);
@@ -1266,10 +1385,24 @@ export function updateArchiveIndex(dataDir) {
 
   const dates = [...byDate.values()].sort((a, b) => b.date.localeCompare(a.date));
 
+  let latestPublishedAt = '';
+  let latestPublishedSortKey = '';
+  for (const entry of dates) {
+    if (!entry.publishedAt) continue;
+    const sortKey = extractTimestampSortKey(entry.publishedAt) || entry.publishedAt;
+    if (!latestPublishedAt || sortKey > latestPublishedSortKey) {
+      latestPublishedAt = entry.publishedAt;
+      latestPublishedSortKey = sortKey;
+    }
+  }
+
   const indexPayload = {
     latest: dates[0]?.date || null,
-    dates,
   };
+  if (latestPublishedAt) {
+    indexPayload.publishedAt = latestPublishedAt;
+  }
+  indexPayload.dates = dates;
 
   const indexJson = `${JSON.stringify(indexPayload, null, 2)}\n`;
   const violations = findPrivacyViolations(indexJson);
@@ -1342,7 +1475,9 @@ function main() {
   }
 
   const rawText = fs.readFileSync(inputPath, 'utf8');
-  const digest = parseDigestText(rawText, { dateOverride: dateOverride || undefined });
+  const parsedDigest = parseDigestText(rawText, { dateOverride: dateOverride || undefined });
+  const outPath = path.join(dataDir, `${parsedDigest.date}.json`);
+  const digest = applyIdempotentPublishedAt(parsedDigest, outPath);
   const serialized = `${JSON.stringify(digest, null, 2)}\n`;
 
   // 寫檔前強制執行嚴格隱私驗證
@@ -1353,7 +1488,6 @@ function main() {
   }
 
   fs.mkdirSync(dataDir, { recursive: true });
-  const outPath = path.join(dataDir, `${digest.date}.json`);
   fs.writeFileSync(outPath, serialized, 'utf8');
   const indexData = updateArchiveIndex(dataDir);
 

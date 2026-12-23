@@ -714,9 +714,11 @@ select {
   margin: 0 0 8px;
   font-size: 0.8rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
 }
 
 .hero-meta {
@@ -1412,6 +1414,7 @@ select {
 
   .hero-updated {
     font-size: 0.78rem;
+    letter-spacing: 0;
     margin-bottom: 7px;
   }
 

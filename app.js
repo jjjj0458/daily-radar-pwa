@@ -1633,87 +1633,127 @@ const UPDATED_AT_PATTERN =
   /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})(?::\d{2})?(?:\s*[（(][^）)]*[）)])?/;
 
 /**
- * 從 market / game / hn 三頻道的 updatedAt 抽取最晚更新時間與各頻道明細（純函式）
- * 相容全形／半形括號與不同時區標記；若無任何有效時間則回傳 null
+ * 解析單一時間字串中的 YYYY-MM-DD 與 HH:MM（相容全形／半形括號與不同時區標記）
+ * @param {any} raw
+ * @returns {{ date: string, monthDay: string, time: string, timestamp: string } | null}
+ */
+function parseUpdatedTimestamp(raw) {
+  if (typeof raw !== 'string' || !raw.trim()) return null;
+  const match = raw.match(UPDATED_AT_PATTERN);
+  if (!match) return null;
+
+  const [, year, month, day, hour, minute] = match;
+  const monthNum = Number(month);
+  const dayNum = Number(day);
+  const hourNum = Number(hour);
+  const minuteNum = Number(minute);
+  if (
+    monthNum < 1 ||
+    monthNum > 12 ||
+    dayNum < 1 ||
+    dayNum > 31 ||
+    hourNum > 23 ||
+    minuteNum > 59
+  ) {
+    return null;
+  }
+
+  const date = `${year}-${month}-${day}`;
+  const time = `${hour}:${minute}`;
+  return {
+    date,
+    monthDay: `${month}/${day}`,
+    time,
+    timestamp: `${date} ${time}`,
+  };
+}
+
+/**
+ * 同時解析 market / game / hn 三頻道最晚資料時間與 digest.publishedAt（純函式）
+ * 相容全形／半形括號與不同時區標記；若兩者皆無有效時間則回傳 null
  * @param {any} digest
  * @param {string} [digestDate]
- * @returns {{ date: string, time: string, timestamp: string, text: string, title: string } | null}
+ * @returns {{ date: string, time: string, timestamp: string, dataTimestamp: string, publishedAt: string, text: string, title: string } | null}
  */
 function extractOverviewUpdatedInfo(digest, digestDate) {
-  const channels = digest?.channels;
-  if (!channels || typeof channels !== 'object') return null;
+  if (!digest || typeof digest !== 'object') return null;
 
+  const channels = digest.channels && typeof digest.channels === 'object' ? digest.channels : {};
   const parsedEntries = [];
   for (const { key, label } of OVERVIEW_UPDATED_CHANNELS) {
-    const raw = channels[key]?.updatedAt;
-    if (typeof raw !== 'string' || !raw.trim()) continue;
-    const match = raw.match(UPDATED_AT_PATTERN);
-    if (!match) continue;
-
-    const [, year, month, day, hour, minute] = match;
-    const monthNum = Number(month);
-    const dayNum = Number(day);
-    const hourNum = Number(hour);
-    const minuteNum = Number(minute);
-    if (
-      monthNum < 1 ||
-      monthNum > 12 ||
-      dayNum < 1 ||
-      dayNum > 31 ||
-      hourNum > 23 ||
-      minuteNum > 59
-    ) {
-      continue;
-    }
-
-    const date = `${year}-${month}-${day}`;
-    const time = `${hour}:${minute}`;
+    const parsed = parseUpdatedTimestamp(channels[key]?.updatedAt);
+    if (!parsed) continue;
     parsedEntries.push({
       key,
       label,
-      date,
-      time,
-      timestamp: `${date} ${time}`,
+      ...parsed,
     });
   }
 
-  if (parsedEntries.length === 0) return null;
-
-  let latest = parsedEntries[0];
-  for (let i = 1; i < parsedEntries.length; i += 1) {
-    if (parsedEntries[i].timestamp > latest.timestamp) {
-      latest = parsedEntries[i];
+  let dataLatest = null;
+  for (const entry of parsedEntries) {
+    if (!dataLatest || entry.timestamp > dataLatest.timestamp) {
+      dataLatest = entry;
     }
   }
+
+  const published = parseUpdatedTimestamp(digest.publishedAt);
+  if (!dataLatest && !published) return null;
 
   const referenceDate =
     typeof digestDate === 'string' && DATE_PATTERN.test(digestDate.trim())
       ? digestDate.trim()
-      : typeof digest?.date === 'string' && DATE_PATTERN.test(digest.date.trim())
+      : typeof digest.date === 'string' && DATE_PATTERN.test(digest.date.trim())
         ? digest.date.trim()
         : '';
 
-  const isSameDay = Boolean(referenceDate && latest.date === referenceDate);
-  const text = isSameDay
-    ? `資料更新至 ${latest.time}（台北時間）`
-    : `資料更新至 ${latest.date} ${latest.time}（台北時間）`;
+  const isDataSameDay = Boolean(dataLatest && referenceDate && dataLatest.date === referenceDate);
+  const isPublishedSameDay = Boolean(published && referenceDate && published.date === referenceDate);
 
-  const title = parsedEntries
-    .map((entry) => {
-      const display =
-        referenceDate && entry.date === referenceDate
-          ? entry.time
-          : `${entry.date} ${entry.time}`;
-      return `${entry.label} ${display}`;
-    })
-    .join('・');
+  let text = '';
+  if (dataLatest && published) {
+    const dataDisplay = isDataSameDay
+      ? dataLatest.time
+      : `${dataLatest.monthDay} ${dataLatest.time}`;
+    const publishedDisplay = isPublishedSameDay
+      ? published.time
+      : `${published.monthDay} ${published.time}`;
+    text = `資料 ${dataDisplay} · 發布 ${publishedDisplay}（台北時間）`;
+  } else if (dataLatest) {
+    text = isDataSameDay
+      ? `資料更新至 ${dataLatest.time}（台北時間）`
+      : `資料更新至 ${dataLatest.date} ${dataLatest.time}（台北時間）`;
+  } else if (published) {
+    text = isPublishedSameDay
+      ? `網站發布於 ${published.time}（台北時間）`
+      : `網站發布於 ${published.monthDay} ${published.time}（台北時間）`;
+  }
+
+  const titleParts = [];
+  if (parsedEntries.length > 0) {
+    const channelSummary = parsedEntries
+      .map((entry) => {
+        const display =
+          referenceDate && entry.date === referenceDate
+            ? entry.time
+            : `${entry.date} ${entry.time}`;
+        return `${entry.label} ${display}`;
+      })
+      .join('・');
+    titleParts.push(channelSummary);
+  }
+  if (published) {
+    titleParts.push(`發布 ${published.timestamp}（台北時間）`);
+  }
 
   return {
-    date: latest.date,
-    time: latest.time,
-    timestamp: latest.timestamp,
+    date: dataLatest?.date || published?.date || '',
+    time: dataLatest?.time || published?.time || '',
+    timestamp: dataLatest?.timestamp || published?.timestamp || '',
+    dataTimestamp: dataLatest?.timestamp || '',
+    publishedAt: published?.timestamp || '',
     text,
-    title,
+    title: titleParts.join('｜'),
   };
 }
 

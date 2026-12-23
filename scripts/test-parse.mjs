@@ -59,6 +59,34 @@ const FORBIDDEN_HIGHLIGHT_PREFIX_RE = /^(?:HN(?:\s*討論)?|來源|原文(?:連�
 const FORBIDDEN_HIGHLIGHT_NUMBERING_RE = /^(?:[•・\-]\s*|\d+[\.、\)]\s*|#\d+\s*)/;
 const FORBIDDEN_HIGHLIGHT_URL_RE = /https?:\/\//i;
 const FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE = /(?:沒有值得列入|不以未確認消息|今日無重大更新|暫無重大更新)/;
+const PUBLISHED_AT_RE = /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})/;
+
+function validatePublishedAt(value, context) {
+  assert(
+    typeof value === 'string' && value.trim().length > 0,
+    `${context}.publishedAt 必須為非空字串`
+  );
+  if (typeof value !== 'string' || !value.trim()) return;
+  const trimmed = value.trim();
+  const match = trimmed.match(PUBLISHED_AT_RE);
+  assert(Boolean(match), `${context}.publishedAt 格式無效（需含 YYYY-MM-DD HH:MM）：${trimmed}`);
+  if (match) {
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const hour = Number(match[4]);
+    const minute = Number(match[5]);
+    assert(
+      month >= 1 && month <= 12 && day >= 1 && day <= 31 && hour <= 23 && minute <= 59,
+      `${context}.publishedAt 日期時間數值超出合法範圍：${trimmed}`
+    );
+  }
+  assert(!FORBIDDEN_HIGHLIGHT_URL_RE.test(trimmed), `${context}.publishedAt 不可包含網址：${trimmed}`);
+  const violations = findPrivacyViolations(trimmed);
+  assert(
+    violations.length === 0,
+    `${context}.publishedAt 觸發隱私違規（${violations.join('、')}）：${trimmed}`
+  );
+}
 
 function validateHighlights(highlights, context) {
   if (!Array.isArray(highlights)) return;
@@ -115,6 +143,9 @@ function main() {
   }
 
   assert(typeof indexData.latest === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(indexData.latest), 'index.json 缺少有效的 latest 日期');
+  if (indexData.publishedAt !== undefined) {
+    validatePublishedAt(indexData.publishedAt, 'index.json');
+  }
   assert(Array.isArray(indexData.dates) && indexData.dates.length > 0, 'index.json dates 必須為非空陣列');
   if (Array.isArray(indexData.dates) && indexData.dates.length > 0) {
     assert(
@@ -150,6 +181,16 @@ function main() {
 
     assert(dayData.date === entry.date, `${entry.date}.json 的 date 欄位不符`);
     assert(typeof dayData.title === 'string' && dayData.title.length > 0, `${entry.date}.json 缺少 title`);
+    if (entry.publishedAt !== undefined) {
+      validatePublishedAt(entry.publishedAt, `index.json.dates[${entry.date}]`);
+    }
+    if (dayData.publishedAt !== undefined) {
+      validatePublishedAt(dayData.publishedAt, `${entry.date}.json`);
+      assert(
+        entry.publishedAt === dayData.publishedAt,
+        `index.json.dates[${entry.date}].publishedAt (${entry.publishedAt}) 與 ${entry.date}.json (${dayData.publishedAt}) 不符`
+      );
+    }
     assert(dayData.channels && typeof dayData.channels === 'object', `${entry.date}.json 缺少 channels`);
 
     const requiredChannels = ['market', 'game', 'hn'];
