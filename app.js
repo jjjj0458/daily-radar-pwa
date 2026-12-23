@@ -1624,6 +1624,99 @@ function selectHnOverviewItems(hn, limit = 3) {
   return picked;
 }
 
+const OVERVIEW_UPDATED_CHANNELS = [
+  { key: 'market', label: '市場' },
+  { key: 'game', label: '遊戲' },
+  { key: 'hn', label: 'HN' },
+];
+const UPDATED_AT_PATTERN =
+  /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})(?::\d{2})?(?:\s*[（(][^）)]*[）)])?/;
+
+/**
+ * 從 market / game / hn 三頻道的 updatedAt 抽取最晚更新時間與各頻道明細（純函式）
+ * 相容全形／半形括號與不同時區標記；若無任何有效時間則回傳 null
+ * @param {any} digest
+ * @param {string} [digestDate]
+ * @returns {{ date: string, time: string, timestamp: string, text: string, title: string } | null}
+ */
+function extractOverviewUpdatedInfo(digest, digestDate) {
+  const channels = digest?.channels;
+  if (!channels || typeof channels !== 'object') return null;
+
+  const parsedEntries = [];
+  for (const { key, label } of OVERVIEW_UPDATED_CHANNELS) {
+    const raw = channels[key]?.updatedAt;
+    if (typeof raw !== 'string' || !raw.trim()) continue;
+    const match = raw.match(UPDATED_AT_PATTERN);
+    if (!match) continue;
+
+    const [, year, month, day, hour, minute] = match;
+    const monthNum = Number(month);
+    const dayNum = Number(day);
+    const hourNum = Number(hour);
+    const minuteNum = Number(minute);
+    if (
+      monthNum < 1 ||
+      monthNum > 12 ||
+      dayNum < 1 ||
+      dayNum > 31 ||
+      hourNum > 23 ||
+      minuteNum > 59
+    ) {
+      continue;
+    }
+
+    const date = `${year}-${month}-${day}`;
+    const time = `${hour}:${minute}`;
+    parsedEntries.push({
+      key,
+      label,
+      date,
+      time,
+      timestamp: `${date} ${time}`,
+    });
+  }
+
+  if (parsedEntries.length === 0) return null;
+
+  let latest = parsedEntries[0];
+  for (let i = 1; i < parsedEntries.length; i += 1) {
+    if (parsedEntries[i].timestamp > latest.timestamp) {
+      latest = parsedEntries[i];
+    }
+  }
+
+  const referenceDate =
+    typeof digestDate === 'string' && DATE_PATTERN.test(digestDate.trim())
+      ? digestDate.trim()
+      : typeof digest?.date === 'string' && DATE_PATTERN.test(digest.date.trim())
+        ? digest.date.trim()
+        : '';
+
+  const isSameDay = Boolean(referenceDate && latest.date === referenceDate);
+  const text = isSameDay
+    ? `資料更新至 ${latest.time}（台北時間）`
+    : `資料更新至 ${latest.date} ${latest.time}（台北時間）`;
+
+  const title = parsedEntries
+    .map((entry) => {
+      const display =
+        referenceDate && entry.date === referenceDate
+          ? entry.time
+          : `${entry.date} ${entry.time}`;
+      return `${entry.label} ${display}`;
+    })
+    .join('・');
+
+  return {
+    date: latest.date,
+    time: latest.time,
+    timestamp: latest.timestamp,
+    text,
+    title,
+  };
+}
+
 function renderOverview(digest, query) {
   const market = normalizeChannel(digest?.channels?.market, 'market');
   const game = normalizeChannel(digest?.channels?.game, 'game');
@@ -1692,9 +1785,17 @@ function renderOverview(digest, query) {
   updateSearchStatus('');
 
   // 1. 總覽頁首卡片
+  const overviewUpdatedInfo = extractOverviewUpdatedInfo(digest, digestDate);
   const hero = el('section', { className: 'hero-card' }, [
     el('span', { className: 'hero-eyebrow', text: `每日公開日報・${digestDate}` }),
     el('h1', { className: 'hero-title', text: `${formatDisplayDate(digestDate)} 精選摘要` }),
+    overviewUpdatedInfo
+      ? el('p', {
+          className: 'hero-updated',
+          text: overviewUpdatedInfo.text,
+          title: overviewUpdatedInfo.title || undefined,
+        })
+      : null,
     el('p', {
       className: 'hero-meta',
       text: `匯整今日市場、遊戲與 Hacker News 重點，點擊下方頻道即可深入瀏覽。`,
