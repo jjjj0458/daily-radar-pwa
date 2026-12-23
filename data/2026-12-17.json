@@ -221,13 +221,10 @@
       "highlights": [
         "12/17｜League of Legends 2026 年度回顧",
         "已選擇參與的玩家可收到個人化年度資料；這不是 Patch 或賽季更新。",
-        "來源：https://www.leagueoflegends.com/en-us/news/game-updates/",
         "12/17｜Xbox Game Pass 新增內容",
         "《Echo Generation 2》加入服務；同日亦加入多款 Bethesda DLC／季票內容，包括《Starfield: Shattered Space》、《DOOM Eternal: The Ancient Gods》與《Prey: Mooncrash》等。",
-        "來源：https://news.xbox.com/en-us/2026/12/01/xbox-game-pass-december-2026-wave-1/",
         "12/19 06:00（UTC+8）｜原神 7.3 補償領取期限",
-        "符合資格者請依遊戲內郵件與官方公告確認領取；郵件本身另有保存期限。",
-        "來源：https://genshin.hoyoverse.com/en/news/detail/168359"
+        "符合資格者請依遊戲內郵件與官方公告確認領取；郵件本身另有保存期限。"
       ],
       "sections": [
         {
@@ -368,18 +365,12 @@
       "icon": "📰",
       "updatedAt": "2026-12-17 07:44（Asia/Taipei）",
       "highlights": [
-        "#1 Anna’s Archive 宣布可能走向終結",
+        "Anna’s Archive 宣布可能走向終結",
         "Anna’s Archive 表示疑似因執法行動而失去伺服器與資料存取權，團隊安全但服務恐無法繼續；資料多數已有志工與少數公司備份，後續將探索長期保存方式。",
-        "原文：https://annas-archive.gl/",
-        "HN：https://news.ycombinator.com/item?id=50924202",
-        "#5 Redis 證實入侵：26 個客戶資料庫備份遭取走",
+        "Redis 證實入侵：26 個客戶資料庫備份遭取走",
         "Redis 證實攻擊者利用受損 GitHub 權杖在開發與測試系統執行惡意工作流程，並取得 26 個入門級資料庫共 8.4 MB 備份。官方稱目前未確認套件或容器映像遭竄改，已撤銷權杖、隔離系統並更換開源套件簽章金鑰。",
-        "原文：https://redis.io/blog/security-incident-redis-development-systems-122026/",
-        "HN：https://news.ycombinator.com/item?id=50923985",
-        "#26 Google 與 FTC 和解：支付 10 億美元並允許學校停用 AI 模式",
-        "路透報導，Google 同意支付 10 億美元，並允許家長與學校限制兒童帳戶的 AI 功能、使用不含 AI 模式的搜尋，以解決美國 FTC 指控。法院文件顯示，這將是兒童隱私法下迄今規模最大的和解。",
-        "原文：https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-        "HN：https://news.ycombinator.com/item?id=50921426"
+        "Google 與 FTC 和解：支付 10 億美元並允許學校停用 AI 模式",
+        "路透報導，Google 同意支付 10 億美元，並允許家長與學校限制兒童帳戶的 AI 功能、使用不含 AI 模式的搜尋，以解決美國 FTC 指控。法院文件顯示，這將是兒童隱私法下迄今規模最大的和解。"
       ],
       "sections": [
         {

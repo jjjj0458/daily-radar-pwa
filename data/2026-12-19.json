@@ -169,11 +169,8 @@
       "updatedAt": "2026-12-19 07:26（Asia/Taipei）",
       "highlights": [
         "12 月 21 日 10:00 PT（台灣時間 12 月 22 日 02:00）：《Call of Duty: Modern Warfare 4》Season 1.5 免費體驗結束。",
-        "來源：https://news.xbox.com/en-us/2026/12/17/free-play-days-12-16-2026/",
         "12 月 21 日：Xbox／PC 預定推出休閒釣魚遊戲《Cast n Chill》與敘事攝影遊戲《SOMBRAS: negative frames》；官方註明日期可能調整。",
-        "來源：https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/",
-        "至 12 月 25 日：Xbox 官方「Next Week」清單內的多款作品將依各自頁面陸續推出；購買前仍應核對當地商店的實際日期與平台。",
-        "來源：https://news.xbox.com/en-us/2026/12/18/next-week-on-xbox-new-games-for-december-21-to-25/"
+        "至 12 月 25 日：Xbox 官方「Next Week」清單內的多款作品將依各自頁面陸續推出；購買前仍應核對當地商店的實際日期與平台。"
       ],
       "sections": [
         {
@@ -295,18 +292,12 @@
       "icon": "📰",
       "updatedAt": "2026-12-19 07:44（Asia/Taipei）",
       "highlights": [
-        "#3 Redis 證實 GitHub 帳號遭入侵，套件簽章金鑰環境受波及",
+        "Redis 證實 GitHub 帳號遭入侵，套件簽章金鑰環境受波及",
         "Redis 工程師帳號遭劫持，惡意 GitHub Actions 可接觸含套件簽章金鑰的建置環境；Redis 已輪替 APT／RPM 金鑰，目前未發現套件或映像遭竄改。",
-        "原文：https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
-        "HN：https://news.ycombinator.com/item?id=50957204",
-        "#4 CockroachDB 新版本將轉為私有原始碼開發",
+        "CockroachDB 新版本將轉為私有原始碼開發",
         "Cockroach Labs 將停止公開 CockroachDB 與 Pebble 後續版本原始碼；既有倉庫保留但不再更新，授權、價格及既有客戶權利不變。",
-        "原文：https://www.cockroachlabs.com/blog/source-code-protection/",
-        "HN：https://news.ycombinator.com/item?id=50957123",
-        "#13 英國稅務機關遭駭，850 萬名受影響者未獲通知",
-        "英國 HMRC 未及時修補已知 WebLogic 漏洞，之後遭駭並外洩約 850 萬人的姓名與地址；監管機關已正式譴責其處置。",
-        "原文：https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
-        "HN：https://news.ycombinator.com/item?id=50955223"
+        "英國稅務機關遭駭，850 萬名受影響者未獲通知",
+        "英國 HMRC 未及時修補已知 WebLogic 漏洞，之後遭駭並外洩約 850 萬人的姓名與地址；監管機關已正式譴責其處置。"
       ],
       "sections": [
         {

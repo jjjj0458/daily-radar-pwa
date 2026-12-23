@@ -185,10 +185,8 @@
         "12/15：《Halo: Campaign Evolved》免費冬季更新。",
         "12/15：《Marathon》Cryo Archive 加入 Expedition。",
         "12/15：PlayStation Plus Extra／Premium 新增《Astro Bot》、《Mass Effect Legendary Edition》、《Dynasty Warriors: Origins》等。",
-        "來源：https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more",
         "12/16 02:00（Asia/Taipei）：LCS 2027 Opening Week 門票開賣。",
-        "12/18（台灣公告日期）：Battle.net 30 週年特賣開跑。",
-        "來源：https://news.blizzard.com/zh-tw/article/24315206/battle-net-30"
+        "12/18（台灣公告日期）：Battle.net 30 週年特賣開跑。"
       ],
       "sections": [
         {
@@ -379,16 +377,10 @@
       "highlights": [
         "Azure Storage 多區域事故波及相依服務",
         "Microsoft 表示事故自 12 月 13 日 17:30 UTC 起影響多區域 Azure Storage，Host Agent（RDAgent）異常終止或無法啟動，並波及 Azure SQL 等相依服務；官方暫未發現資安事件跡象，已暫停部署並逐批套用復原程序，但復原仍不均勻。",
-        "原文：https://azure.status.microsoft/en-us/status",
-        "HN：https://news.ycombinator.com/item?id=50880412",
         "AI Agent 據稱利用 303 款螢幕金鑰破解 HDMI HDCP 2.x",
         "原文無法讀取；依 HN 標題，AI Agent 據稱利用 303 款螢幕的私鑰破解 HDCP 2.x。僅補讀一次 HN 討論，討論集中在 HDCP 對合法使用者的相容性成本與防盜版效果；破解方法與影響範圍仍未核實原文。",
-        "原文：https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-        "HN：https://news.ycombinator.com/item?id=50869724",
         "研究估計：AI 每 15 天產生相當於整個公開網路的文字量",
-        "SID 估計 2026 年全球 LLM 約產生 15Q 輸出 token，而可索引公開網路約有 602T token，換算約每 15 天產生一個公開網路的文字量；這是依營收、供應商揭露與中國用量推估的模型，不是直接量測。",
-        "原文：https://www.sid.ai/research/llm-output-vs-human-text",
-        "HN：https://news.ycombinator.com/item?id=50879862"
+        "SID 估計 2026 年全球 LLM 約產生 15Q 輸出 token，而可索引公開網路約有 602T token，換算約每 15 天產生一個公開網路的文字量；這是依營收、供應商揭露與中國用量推估的模型，不是直接量測。"
       ],
       "sections": [
         {

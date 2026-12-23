@@ -166,13 +166,9 @@
       "updatedAt": "2026-12-15 07:31（Asia/Taipei）",
       "highlights": [
         "12 月 16 日 02:00｜《Halo: Campaign Evolved》Firefight Winter Update",
-        "來源：https://news.xbox.com/en-us/2026/12/14/halo-campaign-evolved-firefight-release-date/",
         "12 月 17 日｜《Fortnite Reload》Doomsday Island",
-        "來源：https://www.fortnite.com/news/doomsday-descends-into-fortnite-reload",
         "12 月 17 日｜《Nioh 3》第二部 DLC「Bloody Insurrection」於 PS5、PC 推出",
-        "來源：https://www.koeitecmoamerica.com/news/koei-tecmo-celebrates-the-10th-anniversary-of-the-nioh-franchise-by-announcing-bloody-insurrection-dlc-and-nioh-3-complete-edition/",
-        "12 月 18 日 02:00｜Steam 冬季特賣開始（官方標示 12 月 17 日 10:00 PT）",
-        "來源：https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale"
+        "12 月 18 日 02:00｜Steam 冬季特賣開始（官方標示 12 月 17 日 10:00 PT）"
       ],
       "sections": [
         {
@@ -355,15 +351,9 @@
       "icon": "📰",
       "updatedAt": "2026-12-15 07:45（Asia/Taipei）",
       "highlights": [
-        "1. OpenAI 推出 Skydive：在 macOS 上以語音／文字即時操作電腦，官方稱 OSWorld 任務時間約由 11 分鐘降至 2 分鐘。",
-        "來源：https://openai.com/index/meet-skydive/",
-        "HN：https://news.ycombinator.com/item?id=50895017",
-        "2. DeepSeek-V4.1-Flash-1214 上線：主打平行工具呼叫、長程 Agent 與 Computer Use，API 名稱與價格不變；效能數字為官方自報。",
-        "來源：https://api-docs.deepseek.com/zh-cn/updates/",
-        "HN：https://news.ycombinator.com/item?id=50889013",
-        "3. HCP Terraform 未授權存取事件延續：HashiCorp 官方狀態頁在擷取時仍列為進行中，影響 HCP Terraform 與 Waypoint。",
-        "來源：https://status.hashicorp.com/",
-        "HN：https://news.ycombinator.com/item?id=50889233"
+        "OpenAI 推出 Skydive：在 macOS 上以語音／文字即時操作電腦，官方稱 OSWorld 任務時間約由 11 分鐘降至 2 分鐘。",
+        "DeepSeek-V4.1-Flash-1214 上線：主打平行工具呼叫、長程 Agent 與 Computer Use，API 名稱與價格不變；效能數字為官方自報。",
+        "HCP Terraform 未授權存取事件延續：HashiCorp 官方狀態頁在擷取時仍列為進行中，影響 HCP Terraform 與 Waypoint。"
       ],
       "sections": [
         {

@@ -182,10 +182,7 @@
       "updatedAt": "2026-12-12 07:31（Asia/Taipei）",
       "highlights": [
         "12 月 15 日：PlayStation Plus Extra／Premium 遊戲目錄加入 Astro Bot、Mass Effect Legendary Edition、Dynasty Warriors: Origins 等；Premium 另加入 Ratchet & Clank、Tetris Forever。",
-        "來源：https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more",
-        "12 月 17 日：Riot 預定寄出 2026 League 年度回顧；這是帳號回顧內容，不是遊戲版本更新。",
-        "來源：https://www.leagueoflegends.com/en-us/news/game-updates/",
-        "未查到 Diablo 4 或 LOL 在未來 7 天內已由官方確認的新賽季、PTR、重大 Patch 或新角色上線日。"
+        "12 月 17 日：Riot 預定寄出 2026 League 年度回顧；這是帳號回顧內容，不是遊戲版本更新。"
       ],
       "sections": [
         {
@@ -343,24 +340,15 @@
       "icon": "📰",
       "updatedAt": "2026-12-12 07:53（Asia/Taipei）",
       "highlights": [
-        "#1 GPT-6.3 Astra 正式發布",
-        "原文：GPT-6.3 Astra",
+        "GPT-6.3 Astra 正式發布",
         "分類：AI／LLM／Agent｜957 Points｜543 Comments",
         "摘要：OpenAI 發布 GPT-6.3 Astra，定位為程式設計、視覺與專業工作的旗艦模型；官方列出 Terminal-Bench 4.1 為 67.3%、Code Migration 為 89.6%，並加入原生音訊／影片理解與可長時間持續工作的 persistent mode。Plus、Pro、Business、Edu、Enterprise 與 API 逐步推出，API 價格維持 6.2 水準。",
-        "原文連結：https://openai.com/index/introducing-gpt-6-3-astra/",
-        "HN 討論：https://news.ycombinator.com/item?id=50857431",
-        "#20 DeepSeek 考慮以 2,500 億美元估值 IPO，最快 2 月申報",
-        "原文：DeepSeek weighs $250B IPO, filing by February",
+        "DeepSeek 考慮以 2,500 億美元估值 IPO，最快 2 月申報",
         "分類：投資｜456 Points｜435 Comments",
         "摘要：Reuters 引述消息人士稱，DeepSeek 考慮以約 2,500 億美元估值 IPO，最快 2 月 6 日前申報上海上市，可能在 2027 年中登陸科創板。估值與時間表尚未定案，公司未回應，應視為消息人士報導而非已確認上市計畫。",
-        "原文連結：https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
-        "HN 討論：https://news.ycombinator.com/item?id=50836838",
-        "#26 全球護照、簽證與移民系統遭入侵的研究揭露",
-        "原文：Compromising Global Passport, Visa and Immigration Systems",
+        "全球護照、簽證與移民系統遭入侵的研究揭露",
         "分類：資安｜461 Points｜160 Comments",
-        "摘要：研究者披露奈及利亞、衣索比亞、斐濟、斯里蘭卡、尚比亞與迦納移民系統的重大漏洞，涉及護照、簽證與申請資料；文中稱漏洞均已修復，敏感資料已遮蔽，現無持續威脅。研究於 12 月 10 日 Black Hat Europe 發表，屬已修補後的負責任揭露。",
-        "原文連結：https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
-        "HN 討論：https://news.ycombinator.com/item?id=50850084"
+        "摘要：研究者披露奈及利亞、衣索比亞、斐濟、斯里蘭卡、尚比亞與迦納移民系統的重大漏洞，涉及護照、簽證與申請資料；文中稱漏洞均已修復，敏感資料已遮蔽，現無持續威脅。研究於 12 月 10 日 Black Hat Europe 發表，屬已修補後的負責任揭露。"
       ],
       "sections": [
         {

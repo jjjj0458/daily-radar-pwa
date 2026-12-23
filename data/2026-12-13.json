@@ -130,10 +130,8 @@
       "highlights": [
         "12/15｜Diablo IV 3.3.1（全平台）",
         "官方 Patch Notes 已列出修正，包括賽季機制、職業技能、任務進度、介面與穩定性問題。",
-        "來源：https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
         "12/15｜Palworld v1.1「Side by Side」",
         "預告重點為可招募曾交戰的塔主；確切上線時刻依官方平台推送。",
-        "來源：https://store.steampowered.com/news/app/1623730/view/674013973523202364",
         "12/15 02:00（台北）｜Palworld Steam 免費週末結束",
         "12/18 00:00（台北）｜Epic《Skull and Bones Deluxe Edition》免費領取結束"
       ],
@@ -306,12 +304,9 @@
       "icon": "📰",
       "updatedAt": "2026-12-13 07:43（Asia/Taipei）",
       "highlights": [
-        "1. OpenAI 公開 abc 猜想證明預印本與形式化素材；目前應視為重大證明主張，等待更完整的獨立審閱。",
-        "來源：https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
-        "2. MediaTek mt_wifi 專有 AP 驅動被公開多項無線攻擊，包括 WPA2／WPA3 驗證繞過與 SAE 金鑰恢復；影響範圍需依路由器廠牌與韌體確認。",
-        "來源：https://www.openwall.com/lists/oss-security/2026/12/12/5",
-        "3. OpenAI 同批公開 Schanuel 猜想證明主張；形式化素材已可檢查，但不等同完成學界最終驗證。",
-        "來源：https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+        "OpenAI 公開 abc 猜想證明預印本與形式化素材；目前應視為重大證明主張，等待更完整的獨立審閱。",
+        "MediaTek mt_wifi 專有 AP 驅動被公開多項無線攻擊，包括 WPA2／WPA3 驗證繞過與 SAE 金鑰恢復；影響範圍需依路由器廠牌與韌體確認。",
+        "OpenAI 同批公開 Schanuel 猜想證明主張；形式化素材已可檢查，但不等同完成學界最終驗證。"
       ],
       "sections": [
         {

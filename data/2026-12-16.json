@@ -195,15 +195,10 @@
       "updatedAt": "2026-12-16 07:33（Asia/Taipei）",
       "highlights": [
         "12/17：LOL 2026 年度回顧預定寄送給已完成郵件設定的玩家。",
-        "來源：https://www.leagueoflegends.com/en-us/news/?page=1",
         "12/17：Xbox 平台《Quasimorph》《Animal Shelter 2》《Fireworks Mania》等預定推出。",
-        "來源：https://news.xbox.com/en-us/2026/12/11/next-week-on-xbox-new-games-for-december-14-to-18/",
         "12/17 17:00 UTC（台北 12/18 01:00）：Pokémon TCG Live Trainer Trials 從 Darkness Duel 輪替為 Water-Type Wallop。",
-        "來源：https://community.pokemon.com/en-us/categories/tcg-live-news-announcements?sort=new",
         "12/17 11:00 ET（台北 12/18 00:00）：Epic 限免《Skull and Bones Deluxe Edition》結束，下一款神秘遊戲解鎖。",
-        "來源：https://store.epicgames.com/free-games?lang=en-US",
-        "12/18：Xbox 平台《Dimensionals》《E.S.D.E.》《Legend of Hand》等預定推出。",
-        "來源：https://news.xbox.com/en-us/2026/12/11/next-week-on-xbox-new-games-for-december-14-to-18/"
+        "12/18：Xbox 平台《Dimensionals》《E.S.D.E.》《Legend of Hand》等預定推出。"
       ],
       "sections": [
         {
@@ -373,18 +368,12 @@
       "icon": "📰",
       "updatedAt": "2026-12-16 07:49（Asia/Taipei）",
       "highlights": [
-        "1. iOS 零日漏洞被公開",
+        "iOS 零日漏洞被公開",
         "研究員公開 hotd0g，聲稱可在 iOS 15.0 至 27.3 RC 逃離沙盒；目前未取得 Apple 回應或獨立驗證。",
-        "原文：https://github.com/lostfnm/hotd0g",
-        "HN：https://news.ycombinator.com/item?id=50906571",
-        "2. openpilot 1.0 進入端到端駕駛階段",
+        "openpilot 1.0 進入端到端駕駛階段",
         "comma.ai 將轉向、油門與煞車整合進單一模型，官方稱支援 335 款車、累積超過 4.2 億英里。",
-        "原文：https://blog.comma.ai/openpilot1.0/",
-        "HN：https://news.ycombinator.com/item?id=50909348",
-        "3. Google 推出 Gemini Decision 2",
-        "這款模型專注機率式決策而非文字生成，主打低成本、低延遲的分類與評分工作。",
-        "原文：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-        "HN：https://news.ycombinator.com/item?id=50911482"
+        "Google 推出 Gemini Decision 2",
+        "這款模型專注機率式決策而非文字生成，主打低成本、低延遲的分類與評分工作。"
       ],
       "sections": [
         {

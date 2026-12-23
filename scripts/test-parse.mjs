@@ -55,6 +55,26 @@ function assert(condition, message) {
   }
 }
 
+const FORBIDDEN_HIGHLIGHT_PREFIX_RE = /^(?:HN(?:\s*討論)?|來源|原文(?:連結)?)\s*[:：]/i;
+const FORBIDDEN_HIGHLIGHT_NUMBERING_RE = /^(?:[•・\-]\s*|\d+[\.、\)]\s*|#\d+\s*)/;
+const FORBIDDEN_HIGHLIGHT_URL_RE = /https?:\/\//i;
+const FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE = /(?:沒有值得列入|不以未確認消息|今日無重大更新|暫無重大更新)/;
+
+function validateHighlights(highlights, context) {
+  if (!Array.isArray(highlights)) return;
+  for (let i = 0; i < highlights.length; i += 1) {
+    const raw = highlights[i];
+    const line = String(raw || '').trim();
+    const label = `${context}.highlights[${i}]`;
+    assert(line.length > 0, `${label} 不可為空白字串`);
+    if (!line) continue;
+    assert(!FORBIDDEN_HIGHLIGHT_URL_RE.test(line), `${label} 殘留網址：${line}`);
+    assert(!FORBIDDEN_HIGHLIGHT_PREFIX_RE.test(line), `${label} 殘留禁止前綴（HN／來源／原文）：${line}`);
+    assert(!FORBIDDEN_HIGHLIGHT_NUMBERING_RE.test(line), `${label} 殘留行首項目符號或重複編號：${line}`);
+    assert(!FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE.test(line), `${label} 殘留無實質內容占位句：${line}`);
+  }
+}
+
 function validateUrl(url, context) {
   if (!url) return;
   try {
@@ -144,6 +164,7 @@ function main() {
       assert(typeof ch.icon === 'string' && ch.icon.length > 0, `${entry.date}.${chKey} 缺少 icon`);
       assert(typeof ch.updatedAt === 'string' && ch.updatedAt.length > 0, `${entry.date}.${chKey} 缺少 updatedAt`);
       assert(Array.isArray(ch.items) && ch.items.length > 0, `${entry.date}.${chKey} items 不可為空`);
+      validateHighlights(ch.highlights, `${entry.date}.${chKey}`);
 
       counts[chKey] = ch.items.length;
 
@@ -180,6 +201,53 @@ function main() {
 
   if (isDefaultDataDir || !customDataDir) {
     assert(checkedDates.has('2026-12-22'), '索引中缺少 2026-12-22 資料');
+  }
+
+  // 針對最新日期（indexData.latest）驗證 HN 分類多樣性與欄位完整度
+  const latestDay = checkedDates.get(indexData.latest);
+  if (latestDay?.channels?.hn?.items) {
+    const latestDate = indexData.latest;
+    const latestHnItems = latestDay.channels.hn.items;
+    const minPopulated = Math.ceil(latestHnItems.length * 0.8);
+    const latestCategories = new Set(latestHnItems.map((i) => i.category).filter(Boolean));
+    const nonOtherCategories = [...latestCategories].filter((c) => c !== '其他');
+    const withOriginalTitle = latestHnItems.filter((i) => Boolean(i.originalTitle)).length;
+    const withPoints = latestHnItems.filter((i) => typeof i.points === 'number').length;
+    const withComments = latestHnItems.filter((i) => typeof i.comments === 'number').length;
+
+    assert(
+      latestCategories.size >= 3 && nonOtherCategories.length >= 2,
+      `${latestDate} HN 分類異常（共 ${latestCategories.size} 種：${[...latestCategories].join('、')}），不可全數退化為「其他」`
+    );
+    assert(
+      withOriginalTitle >= minPopulated,
+      `${latestDate} HN originalTitle 完整度不足：${withOriginalTitle}/${latestHnItems.length}`
+    );
+    assert(
+      withPoints >= minPopulated,
+      `${latestDate} HN points 完整度不足：${withPoints}/${latestHnItems.length}`
+    );
+    assert(
+      withComments >= minPopulated,
+      `${latestDate} HN comments 完整度不足：${withComments}/${latestHnItems.length}`
+    );
+
+    for (const item of latestHnItems) {
+      assert(
+        !/(?:｜.*\bComments?\b|\b\d+\s*Comments?[。\.])/i.test(item.summary || ''),
+        `${latestDate}.hn (${item.id}) summary 殘留未解析之分隔符或 Comments 資訊：${item.summary}`
+      );
+      if (item.meta?.isDeepRead) {
+        assert(
+          typeof item.deepSummary === 'string' && item.deepSummary.length > 0,
+          `${latestDate}.hn (${item.id}) 深讀項目缺少 deepSummary`
+        );
+        assert(
+          typeof item.points === 'number',
+          `${latestDate}.hn (${item.id}) 深讀項目缺少 points`
+        );
+      }
+    }
   }
 
   // 嚴格掃描目錄內所有 *.json 檔案，確保零個禁止關鍵字與 email 殘留

@@ -1403,7 +1403,10 @@ function createHnCard(item, options = {}) {
    ========================================================================== */
 
 const NO_UPDATE_PLACEHOLDER_RE =
-  /(?:今日|今天|近\s*24\s*小時)?(?:無重大更新|今日無更新|暫無重大更新|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大)/;
+  /(?:今日|今天|近\s*24\s*小時)?(?:無重大更新|今日無更新|暫無重大更新|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大|沒有值得列入|不以未確認消息)/;
+
+const HIGHLIGHT_DROP_PREFIX_RE = /^(?:HN(?:\s*討論)?|來源|原文(?:連結)?)\s*[:：]/i;
+const HIGHLIGHT_LEADING_NUMBER_RE = /^(?:\d+[\.、\)]|#\d+)\s*/;
 
 /**
  * 判斷條目是否屬於「今日無重大更新」等占位項目（應於總覽亮點主動跳過）
@@ -1424,18 +1427,42 @@ function isPlaceholderItem(item) {
 }
 
 /**
- * 過濾 highlights 中的純網址、來源行或無更新占位文字
+ * 過濾 highlights 中的純網址、HN／來源／原文行或無更新占位文字
  * @param {string} line
  */
 function isUsefulHighlightLine(line) {
   if (!line || typeof line !== 'string') return false;
-  const trimmed = line.trim();
+  const trimmed = line.trim().replace(/^[•・\-]\s*/, '');
   if (!trimmed) return false;
-  if (/^來源：/.test(trimmed) || /^原文：/.test(trimmed) || /^https?:\/\//i.test(trimmed)) {
+  if (HIGHLIGHT_DROP_PREFIX_RE.test(trimmed) || /^https?:\/\//i.test(trimmed)) {
     return false;
   }
   if (NO_UPDATE_PLACEHOLDER_RE.test(trimmed)) return false;
+  const normalized = trimmed.replace(HIGHLIGHT_LEADING_NUMBER_RE, '').trim();
+  if (!normalized || HIGHLIGHT_DROP_PREFIX_RE.test(normalized) || /^https?:\/\//i.test(normalized)) {
+    return false;
+  }
   return true;
+}
+
+/**
+ * 清理並格式化 highlights 陣列：過濾雜訊行並剝離行首重複編號（供總覽與各分頁共用）
+ * @param {any} lines
+ * @param {number} [limit]
+ * @returns {string[]}
+ */
+function formatHighlightLines(lines, limit) {
+  const cleaned = (Array.isArray(lines) ? lines : [])
+    .filter(isUsefulHighlightLine)
+    .map((line) =>
+      String(line)
+        .trim()
+        .replace(/^[•・\-]\s*/, '')
+        .replace(HIGHLIGHT_LEADING_NUMBER_RE, '')
+        .trim()
+    )
+    .filter(Boolean);
+  return typeof limit === 'number' ? cleaned.slice(0, limit) : cleaned;
 }
 
 /**
@@ -1480,7 +1507,7 @@ function selectMarketOverviewItems(market, limit = 3) {
 function selectGameOverviewItems(game, limit = 3) {
   const items = Array.isArray(game?.items) ? game.items : [];
   const nonPlaceholders = items.filter((i) => !isPlaceholderItem(i));
-  const cleanHighlights = (game?.highlights || []).filter(isUsefulHighlightLine);
+  const cleanHighlights = formatHighlightLines(game?.highlights);
   const highlightBlob = cleanHighlights.join(' ').toLowerCase();
 
   const isPick = (item) =>
@@ -1715,7 +1742,7 @@ function renderOverview(digest, query) {
   ]);
 
   // 2. HN 重大消息速覽
-  const hnCleanHighlights = (hn.highlights || []).filter(isUsefulHighlightLine).slice(0, 5);
+  const hnCleanHighlights = formatHighlightLines(hn.highlights, 5);
   const hnBreakingCallout =
     hnCleanHighlights.length > 0
       ? el('section', { className: 'callout-box is-alert' }, [
@@ -1729,7 +1756,7 @@ function renderOverview(digest, query) {
       : null;
 
   // 3. 市場重點精選（結論 + Top 3）
-  const marketCleanHighlights = (market.highlights || []).filter(isUsefulHighlightLine);
+  const marketCleanHighlights = formatHighlightLines(market.highlights);
   const marketTopItems = selectMarketOverviewItems(market, 3);
   const marketBlock = el('section', { className: 'section-block' }, [
     el('div', { className: 'section-header' }, [
@@ -1759,7 +1786,7 @@ function renderOverview(digest, query) {
   ]);
 
   // 4. 遊戲亮點（優先乾淨 highlights + 2–3 則真正有看點的亮點卡片，跳過無重大更新占位條目）
-  const gameCleanHighlights = (game.highlights || []).filter(isUsefulHighlightLine).slice(0, 3);
+  const gameCleanHighlights = formatHighlightLines(game.highlights, 3);
   const gamePreviewItems = selectGameOverviewItems(game, 3);
 
   const gameBlock = el('section', { className: 'section-block' }, [
@@ -1880,7 +1907,7 @@ function renderSectionedChannel(rawChannel, channelKey, query) {
       ]),
     ];
 
-    const cleanChannelHighlights = (channel.highlights || []).filter(isUsefulHighlightLine);
+    const cleanChannelHighlights = formatHighlightLines(channel.highlights);
     if (channelKey === 'game' && sec.id === 'upcoming' && cleanChannelHighlights.length > 0) {
       sectionChildren.push(
         el('div', { className: 'callout-box is-game' }, [
@@ -2011,7 +2038,7 @@ function renderHnChannel(rawChannel, query) {
   const nodes = [header, chipRow];
 
   // 1. 重大消息快讀
-  const hnChannelHighlights = (channel.highlights || []).filter(isUsefulHighlightLine);
+  const hnChannelHighlights = formatHighlightLines(channel.highlights);
   if (hnChannelHighlights.length > 0) {
     nodes.push(
       el('section', { className: 'callout-box is-alert' }, [
