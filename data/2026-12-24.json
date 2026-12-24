@@ -1,0 +1,941 @@
+{
+  "date": "2026-12-24",
+  "title": "每日雷達｜2026-12-24",
+  "publishedAt": "2026-12-24 08:41（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-24 07:22（Asia/Taipei）",
+      "highlights": [
+        "市場結論｜半導體反彈，利率與政策仍需分開看：美股半導體反彈與台股下跌並存；核心 PCE 年增 3.4%，美中既有貿易協議獲展延。這些消息不足以推論先進晶片出口限制已改變。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8",
+            "market-9"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-11",
+            "market-12"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股半導體反彈，S&P 500 收漲 0.82%",
+          "summary": "12/23 美股收盤，S&P 500 報 7,378.44、漲 0.82%；Nasdaq 綜合指數漲 1.14%。輝達與博通分別漲約 4.4%、2.8%；量能低於近 20 個完整交易日平均。",
+          "url": "https://www.reuters.com/business/us-stock-futures-steady-before-inflation-data-ai-worries-focus-2026-12-23/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國 11 月核心 PCE 年增 3.4%",
+          "summary": "BEA 12/23 公布，11 月整體 PCE 物價月增 0.1%、年增 3.8%；核心月增 0.2%、年增 3.4%，實質消費月增 0.3%。",
+          "url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "meta": {
+            "sourceDomain": "bea.gov"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股收 37,271.13 點，下跌 1,396.36 點",
+          "summary": "證交所 12/23 資料顯示，加權指數下跌 3.61%。電子權值股承壓，聯發科與智邦分別下跌約 5.9% 與 9.9%。",
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?date=%E8%BF%91%E5%9B%9B%E5%AD%A3%E6%9C%AC%E7%9B%8A%E6%AF%94&response=html&type=ALLBUT0999",
+          "meta": {
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美中延長釜山貿易協議六個月",
+          "summary": "美國財長貝森特 12/23 表示，雙方同意把既有貿易協議延至 2027/07/10。協議展延不等於另案的先進晶片出口限制撤回或生效。",
+          "url": "https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "港股與台股走勢分歧，恆生指數漲 1.63%",
+          "summary": "恆生指數 12/23 收 22,593.49 點、漲 362.81 點（1.63%）。這是大盤表現，不能直接推論所有科技與 AI 股同向。",
+          "url": "https://www.hkex.com.hk/?cache=1574044456000zunjia&sc_lang=en",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國第三季實質 GDP 終值維持年化 4.3%",
+          "summary": "BEA 12/23 第三次估計維持 4.3%，高於第二季的 2.2%；投資上修與消費下修等修正互有抵銷。",
+          "url": "https://bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "meta": {
+            "sourceDomain": "bea.gov"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國初領失業救濟金維持 18.1 萬人",
+          "summary": "美國勞工部 12/23 公布，截至 12/19 當週，季調後初領人數持平；四週均值降至 18.45 萬。",
+          "url": "https://www.dol.gov/index.php/newsroom/releases/ETA?lang=zh-hans",
+          "meta": {
+            "sourceDomain": "dol.gov"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國 11 月耐久財訂單初值月減 1.6%",
+          "summary": "美國人口普查局 12/23 公布的新訂單初值為 3,406 億美元。這是整體耐久財，不能直接推論 AI 設備訂單同步下滑。",
+          "url": "https://www.census.gov/economic-indicators/calendar.html",
+          "meta": {
+            "sourceDomain": "census.gov"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台灣 11 月製造業生產指數年增 31.42%",
+          "summary": "經濟部 12/23 公布製造業生產指數為 161.41，較上年同期增 31.42%；這是產業總量，不代表個別公司營收。",
+          "url": "https://www.moea.gov.tw/Mns/dos_e/home/Home.aspx",
+          "meta": {
+            "sourceDomain": "moea.gov.tw"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "市場結論｜半導體反彈，利率與政策仍需分開看",
+          "summary": "美股半導體反彈與台股下跌並存；核心 PCE 年增 3.4%，美中既有貿易協議獲展延。這些消息不足以推論先進晶片出口限制已改變。",
+          "url": "https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "港股半日交易，沒有下午盤",
+          "summary": "港股半日交易，沒有下午盤。",
+          "url": "https://www.hkex.com.hk/News/Trading-Information?sc_lang=en",
+          "meta": {
+            "time": "12/24",
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 NYSE 股票市場提前收盤（美東 12/24 13:00）",
+          "summary": "美國 NYSE 股票市場提前收盤（美東 12/24 13:00）。",
+          "url": "https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&lid=SGENCGGCGMITLForeignExchange",
+          "meta": {
+            "time": "12/25 02:00",
+            "sourceDomain": "nyse.com"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-24 07:35（Asia/Taipei）",
+      "highlights": [
+        "Epic 的《Fortune Seller》限免到台北 12/25 午夜；下一款尚未公布。",
+        "Capcom 開放《Echoes of Spencer》預購；PS5 版預定 2027/03/19 推出。",
+        "《閃電十一人 RE》延期但未定新日；《HARUKA》則改到 2027 年。"
+      ],
+      "sections": [
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-1",
+            "game-2",
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-7"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "updates",
+          "sectionTitle": "新作／DLC",
+          "title": "《Resident Evil Requiem》劇情 DLC 開放預購",
+          "summary": "Capcom 於 12/23 確認《Echoes of Spencer》和含同一 DLC 的周年套件開放預購。劇情由獵狼小隊成員 Canine 主演；PlayStation 公告 PS5 版 2027/03/19 推出，DLC 需本篇。",
+          "url": "https://us-store.captown.capcom.com/blogs/news/0000045",
+          "meta": {
+            "sourceDomain": "us-store.captown.capcom.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "updates",
+          "sectionTitle": "新作／DLC",
+          "title": "《AfterZero: The Last Drive》公開越野車實機預告",
+          "summary": "3DClouds 新片展示越野車 Old Grizzly、車輛改裝與冰雪荒野探索。目標 2027 年登陸 PC、PS5、Xbox Series X|S，尚未公布確切日期。",
+          "url": "https://www.gamespress.com/en-GB/Say-Hello-to-Old-Grizzly---New-Gameplay-Trailer-Released-for-PC-and-Co",
+          "meta": {
+            "sourceDomain": "gamespress.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "發售與發表時程",
+          "title": "《閃電十一人 RE》延期，新日期未定",
+          "summary": "LEVEL-5 於 12/23 宣布不再按原訂 2026 年時程發售，正重新檢視遊戲設計與功能；尚未公布新發售日。",
+          "url": "https://www.level5.co.jp/news/20261223_02/en/",
+          "meta": {
+            "sourceDomain": "level5.co.jp"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "發售與發表時程",
+          "title": "《HARUKA: Beyond the Stars》改至 2027 年推出",
+          "summary": "PLAYISM 與 atelier mimina 延後這款科幻動作 RPG，並宣布將舉辦募資，以進一步打磨作品；目前只有發售年份，沒有確切上市日。",
+          "url": "https://www.gematsu.com/2026/12/haruka-beyond-the-stars-delayed-to-2027-crowdfunding-campaign-announced",
+          "meta": {
+            "sourceDomain": "gematsu.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "發售與發表時程",
+          "title": "《Holy Horror Mansion》跨媒體發表會改到 2027 年",
+          "summary": "LEVEL-5 於 12/23 確認改期的是跨媒體發表會，詳細時間將另行公布；這不是遊戲發售日公告。",
+          "url": "https://www.level5.co.jp/news/20261223_01/",
+          "meta": {
+            "sourceDomain": "level5.co.jp"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "限時免費",
+          "title": "Epic 限免《Fortune Seller》，台北 12/25 00:00 截止",
+          "summary": "Epic 免費頁已列出《Fortune Seller》。這波限免於台北時間 12/25 00:00 換檔；下一款仍是未公開的神祕遊戲。",
+          "url": "https://store.epicgames.com/free-games?lang=ja",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "《Pokémon GO》冬季 GO Pass 加開任務",
+          "summary": "台北時間 12/25 10:00 加開任務；12/26 00:00 至 12/28 20:00 取消 GO Points 每日上限。已解鎖的獎勵須在 12/30 20:00 前領取。",
+          "url": "https://pokemongo.com/news/winter-holiday-2026",
+          "meta": {
+            "sourceDomain": "pokemongo.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-24 07:40（Asia/Taipei）",
+      "highlights": [
+        "Moonshot 公布 Kimi K3.2 Flash 規格：Moonshot 官方文件列出 Kimi K3.2 Flash 的 100 萬 token 上下文，以及視覺輸入和工具呼叫能力。文件同時明載該模型目前尚未在 Kimi API Platform 開放，不能把已公布的規格當成已可用。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-21"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-1",
+            "hn-3",
+            "hn-8",
+            "hn-13",
+            "hn-21"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "Shellvetica：在字型裡跑類 Unix 環境",
+          "originalTitle": "Shellvetica",
+          "category": "軟體開發",
+          "points": 844,
+          "comments": 124,
+          "summary": "Shellvetica 把類 Unix 操作環境包在 TrueType 字型中，透過文字塑形運作，頁面本身不靠 JavaScript。",
+          "deepSummary": "Shellvetica 把類 Unix 操作環境包在 TrueType 字型中，透過文字塑形運作，頁面本身不靠 JavaScript。它能展示簡單文字處理；作者也提醒，長時間使用可能碰到編輯器記憶體限制。",
+          "whyItMatters": "它讓人看見字型塑形能做到什麼，也清楚區分技術展示與可日用工具。",
+          "url": "https://eieio.games/shellvetica/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51025885",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "eieio.games"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "我們正在進入軟體奇點",
+          "originalTitle": "We are entering the software singularity",
+          "category": "AI／LLM／Agent",
+          "points": 195,
+          "comments": 268,
+          "summary": "作者以「軟體奇點」形容軟體開發的變化，屬觀點文章。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=50999769",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "borischerny.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "Show HN：追蹤 HN 對 AI 實驗室與模型的評價",
+          "originalTitle": "Show HN: Tracking HN sentiment on AI labs and their models",
+          "category": "AI／LLM／Agent",
+          "points": 294,
+          "comments": 144,
+          "summary": "作者按 AI 公司與模型整理 HN 留言情緒，把稱讚比例減掉批評比例作為淨分。",
+          "deepSummary": "作者按 AI 公司與模型整理 HN 留言情緒，把稱讚比例減掉批評比例作為淨分。網站同時列出樣本量，並提醒新模型首 45 天的分數仍會變動；這不是一般使用者的民調。",
+          "whyItMatters": "可以看出社群如何分開評價公司和模型，但先看樣本數再解讀排名。",
+          "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51026332",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "adriankrebs.ch"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "《Paged Out!》第 10 期（PDF）",
+          "originalTitle": "Paged Out Issue #10 [pdf]",
+          "category": "軟體開發",
+          "points": 96,
+          "comments": 7,
+          "summary": "第 10 期 PDF 上榜，未核對篇目。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028780",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "pagedout.institute"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "拆解 1980 年代的聖誕音樂晶片（2021）",
+          "originalTitle": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)",
+          "category": "晶片",
+          "points": 105,
+          "comments": 27,
+          "summary": "一篇 2021 年的舊文，主題是能播放聖誕曲調的小型晶片。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028154",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "righto.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "Tell HN：有使用者質疑 Daybreak 模型能力下降",
+          "originalTitle": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+          "category": "AI／LLM／Agent",
+          "points": 275,
+          "comments": 122,
+          "summary": "為站內使用者反映，不能證實模型被調降。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51027707",
+          "hnUrl": "https://news.ycombinator.com/item?id=51027707",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "男性運動與心房顫動的關係",
+          "originalTitle": "Exercise does not cause Atrial Fibrillation in men",
+          "category": "科學",
+          "points": 43,
+          "comments": 19,
+          "summary": "標題提出因果判斷；未核對研究設計或適用範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.hippocraticpost.com/heart-lung/exercise-does-not-cause-atrial-fibrillation-in-men/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028871",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "hippocraticpost.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "特定基準中，Rust 跑贏手寫 CUDA",
+          "originalTitle": "Beating optimized CUDA with ordinary Rust",
+          "category": "軟體開發",
+          "points": 267,
+          "comments": 107,
+          "summary": "VectorWare 比較移植至 GPU 的 Rust 與手寫 CUDA，在其單一序列比對基準的五款 NVIDIA GPU 上，報告 Rust 版本快約 4% 至 18%。",
+          "deepSummary": "VectorWare 比較移植至 GPU 的 Rust 與手寫 CUDA，在其單一序列比對基準的五款 NVIDIA GPU 上，報告 Rust 版本快約 4% 至 18%。結果只適用於作者的資料集與核心計時，並不能推論其他 CUDA 工作負載也較慢。",
+          "whyItMatters": "有助於評估同一份程式碼的維護收益，以及特定 GPU 工作負載是否值得實測。",
+          "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51025260",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "vectorware.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "Firecracker 與 gVisor：AI Agent 沙箱比較",
+          "originalTitle": "Firecracker vs. GVisor for AI Agent Sandboxes",
+          "category": "資安",
+          "points": 91,
+          "comments": 49,
+          "summary": "文章比較兩種 AI Agent 隔離方案。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028083",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "e2b.dev"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "一則密碼分析研究貼文（細節未轉載）",
+          "originalTitle": "",
+          "category": "資安",
+          "points": 42,
+          "comments": 5,
+          "summary": "保留首頁排名與互動數，不提供研究摘要或直連。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "美國 DEA 遠距開立管制藥物的規則",
+          "originalTitle": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
+          "category": "網路及其他",
+          "points": 37,
+          "comments": 12,
+          "summary": "標題提及美國遠距處方規則；未核對條文、適用範圍或生效時間。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+          "hnUrl": "https://news.ycombinator.com/item?id=51029028",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jamanetwork.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "Ask HN：哪本書用一頁寫出你花多年才學到的事？",
+          "originalTitle": "Ask HN: Books where one page holds what took you years to learn?",
+          "category": "網路及其他",
+          "points": 104,
+          "comments": 97,
+          "summary": "HN 社群徵求書單與閱讀經驗。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51028704",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028704",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "Show HN：Inferrax 在 Apple Silicon 上執行大型 MoE",
+          "originalTitle": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+          "category": "AI／LLM／Agent",
+          "points": 292,
+          "comments": 82,
+          "summary": "Inferrax 是 Rust 與 Metal 4.1 的 Apple Silicon 推論引擎；作者用選擇性載入專家權重的方法，在特定配置下讓 95B MoE 約用 23 GiB 統一記憶體。",
+          "deepSummary": "Inferrax 是 Rust 與 Metal 4.1 的 Apple Silicon 推論引擎；作者用選擇性載入專家權重的方法，在特定配置下讓 95B MoE 約用 23 GiB 統一記憶體。這是作者的測試數字，不是所有模型或工作負載的保證。",
+          "whyItMatters": "評估本地部署時，可把峰值記憶體和不同負載的實測吞吐量分開看。",
+          "url": "https://github.com/erfanzar/inferrex",
+          "hnUrl": "https://news.ycombinator.com/item?id=51022963",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "Perplexity 面向工程工作的產品",
+          "originalTitle": "Perplexity for Engineering",
+          "category": "AI／LLM／Agent",
+          "points": 33,
+          "comments": 13,
+          "summary": "標題介紹工程用途；功能及可用性未核實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028620",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "perplexity.ai"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "自動化的反諷（PDF）",
+          "originalTitle": "Ironies of Automation [pdf]",
+          "category": "科技產業",
+          "points": 22,
+          "comments": 2,
+          "summary": "一篇以自動化的反直覺問題為題的論文。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf",
+          "hnUrl": "https://news.ycombinator.com/item?id=51029408",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ckrybus.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "SkyMall 的 IP 位址後來去了哪裡？",
+          "originalTitle": "What happened to SkyMall's IP addresses?",
+          "category": "網路及其他",
+          "points": 105,
+          "comments": 31,
+          "summary": "文章追問 SkyMall 相關 IP 位址的流向。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://quin.fyi/posts/skymall.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51026488",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "quin.fyi"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "WebRTC 的困境",
+          "originalTitle": "The Tragedy of WebRTC",
+          "category": "軟體開發",
+          "points": 11,
+          "comments": 1,
+          "summary": "一篇以 WebRTC 為題的評論，未核對具體論點。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://pion.ly/blog/the-tragedy-of-webrtc/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51029680",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "pion.ly"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "科技時代的本篤會式生活",
+          "originalTitle": "The Technobenedictine Way",
+          "category": "網路及其他",
+          "points": 52,
+          "comments": 19,
+          "summary": "題目關注科技與修道式生活的交集。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://longnow.org/ideas/digital-monasticism-benedict-john-last/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51027650",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "longnow.org"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "面向決策模型的推論工程",
+          "originalTitle": "Inference engineering for decision models",
+          "category": "AI／LLM／Agent",
+          "points": 96,
+          "comments": 9,
+          "summary": "文章討論決策模型的推論工程。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51025904",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "baseten.co"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Show HN：以 Rust 重寫 Skydive 的 Dardo",
+          "originalTitle": "Show HN: Dardo, a super fast open source Rust reimplementation of Skydive",
+          "category": "軟體開發",
+          "points": 58,
+          "comments": 20,
+          "summary": "HN 標題和目前 GitHub 頁面描述不一致；保留快照標題，不據此核實專案功能。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51011192",
+          "hnUrl": "https://news.ycombinator.com/item?id=51011192",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "Moonshot 公布 Kimi K3.2 Flash 規格",
+          "originalTitle": "Moonshot Kimi 3.2 Flash",
+          "category": "AI／LLM／Agent",
+          "points": 463,
+          "comments": 154,
+          "summary": "Moonshot 官方文件列出 Kimi K3.2 Flash 的 100 萬 token 上下文，以及視覺輸入和工具呼叫能力。",
+          "deepSummary": "Moonshot 官方文件列出 Kimi K3.2 Flash 的 100 萬 token 上下文，以及視覺輸入和工具呼叫能力。文件同時明載該模型目前尚未在 Kimi API Platform 開放，不能把已公布的規格當成已可用。",
+          "whyItMatters": "規格對長文件和高頻工作有參考價值，但實際導入要先確認開放狀態。",
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+          "hnUrl": "https://news.ycombinator.com/item?id=51019176",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "platform.kimi.ai"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "報導：Anthropic 的 AI 代理「影子公司」",
+          "originalTitle": "Anthropic's \"shadow company\" of AI agents",
+          "category": "AI／LLM／Agent",
+          "points": 76,
+          "comments": 57,
+          "summary": "媒體用「影子公司」描述 AI 代理組織；未核對其運作與規模。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028795",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "the-decoder.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "東加為何押注海底火山地熱？",
+          "originalTitle": "Why Tonga Is Betting on Underwater Volcano Power",
+          "category": "科學",
+          "points": 103,
+          "comments": 15,
+          "summary": "報導主題是東加探索海底地熱發電。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://spectrum.ieee.org/tonga-offshore-geothermal",
+          "hnUrl": "https://news.ycombinator.com/item?id=51006769",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "spectrum.ieee.org"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "英國網頁典藏在幕後持續作業",
+          "originalTitle": "The UK Web Archive: continuing our work behind the scenes",
+          "category": "網路及其他",
+          "points": 115,
+          "comments": 16,
+          "summary": "大英圖書館就網頁典藏工作發布近況；未核對對外開放時間。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes",
+          "hnUrl": "https://news.ycombinator.com/item?id=51022194",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bl.uk"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "回顧《柏德之門 II》",
+          "originalTitle": "Baldur's Gate II",
+          "category": "遊戲",
+          "points": 322,
+          "comments": 167,
+          "summary": "以《柏德之門 II》為主題的文章。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.filfre.net/2026/12/baldurs-gate-ii/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51019482",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "filfre.net"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "建築業生產力不佳，是否源於技術停滯？",
+          "originalTitle": "Is technological stagnation behind construction's poor productivity?",
+          "category": "科技產業",
+          "points": 82,
+          "comments": 122,
+          "summary": "文章提出技術進步和建築業生產力之間的問題。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.construction-physics.com/p/is-technological-stagnation-behind",
+          "hnUrl": "https://news.ycombinator.com/item?id=51023871",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "construction-physics.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "芬蘭空軍據報擊落疑似侵犯領空的無人機",
+          "originalTitle": "Air Force shoots down probable drone suspected of violating Finnish airspace",
+          "category": "網路及其他",
+          "points": 287,
+          "comments": 296,
+          "summary": "按 HN 所列媒體標題保留「疑似」表述，不推定來源或歸屬。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://yle.fi/a/74-20263893",
+          "hnUrl": "https://news.ycombinator.com/item?id=51023153",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "yle.fi"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "從 curl 看 C 語言的實際用法",
+          "originalTitle": "C Appreciation: Curl",
+          "category": "軟體開發",
+          "points": 151,
+          "comments": 44,
+          "summary": "以 curl 為例介紹或評論 C 程式碼。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://aartaka.me/curl.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51001215",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "aartaka.me"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "廠商競逐全植入式人工耳蝸",
+          "originalTitle": "Companies Race to Make Their Cochlear Implants Invisible",
+          "category": "硬體",
+          "points": 112,
+          "comments": 79,
+          "summary": "報導主題是讓人工耳蝸不再需要可見外部元件；未核對核准或上市狀態。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant-device",
+          "hnUrl": "https://news.ycombinator.com/item?id=51022222",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "spectrum.ieee.org"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "Hacker News 未寫進官方文件的功能",
+          "originalTitle": "Undocumented Hacker News Features",
+          "category": "網路及其他",
+          "points": 517,
+          "comments": 157,
+          "summary": "專案整理 HN 的未公開文件功能或使用慣例。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/minimaxir/hacker-news-undocumented",
+          "hnUrl": "https://news.ycombinator.com/item?id=51022690",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        }
+      ]
+    }
+  }
+}

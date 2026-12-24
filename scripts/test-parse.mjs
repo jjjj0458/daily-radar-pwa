@@ -266,12 +266,13 @@ function main() {
   if (latestDay?.channels?.hn?.items) {
     const latestDate = indexData.latest;
     const latestHnItems = latestDay.channels.hn.items;
-    const minPopulated = Math.ceil(latestHnItems.length * 0.8);
+    const minPopulated = Math.ceil(latestHnItems.length * 0.85);
     const latestCategories = new Set(latestHnItems.map((i) => i.category).filter(Boolean));
     const nonOtherCategories = [...latestCategories].filter((c) => c !== '其他');
     const withOriginalTitle = latestHnItems.filter((i) => Boolean(i.originalTitle)).length;
     const withPoints = latestHnItems.filter((i) => typeof i.points === 'number').length;
     const withComments = latestHnItems.filter((i) => typeof i.comments === 'number').length;
+    const withHnUrl = latestHnItems.filter((i) => Boolean(i.hnUrl)).length;
 
     assert(
       latestCategories.size >= 3 && nonOtherCategories.length >= 2,
@@ -279,26 +280,36 @@ function main() {
     );
     assert(
       withOriginalTitle >= minPopulated,
-      `${latestDate} HN originalTitle 完整度不足：${withOriginalTitle}/${latestHnItems.length}`
+      `${latestDate} HN originalTitle 完整度不足：${withOriginalTitle}/${latestHnItems.length}（最低門檻 ${minPopulated}）`
     );
     assert(
       withPoints >= minPopulated,
-      `${latestDate} HN points 完整度不足：${withPoints}/${latestHnItems.length}`
+      `${latestDate} HN points 完整度不足：${withPoints}/${latestHnItems.length}（最低門檻 ${minPopulated}）`
     );
     assert(
       withComments >= minPopulated,
-      `${latestDate} HN comments 完整度不足：${withComments}/${latestHnItems.length}`
+      `${latestDate} HN comments 完整度不足：${withComments}/${latestHnItems.length}（最低門檻 ${minPopulated}）`
+    );
+    assert(
+      withHnUrl >= minPopulated,
+      `${latestDate} HN hnUrl 完整度不足：${withHnUrl}/${latestHnItems.length}（最低門檻 ${minPopulated}）`
     );
 
     for (const item of latestHnItems) {
       assert(
-        !/(?:｜.*\bComments?\b|\b\d+\s*Comments?[。\.])/i.test(item.summary || ''),
-        `${latestDate}.hn (${item.id}) summary 殘留未解析之分隔符或 Comments 資訊：${item.summary}`
+        !/(?:｜.*\b(?:Points?|Comments?)\b|\b\d+\s*(?:Points?|Comments?)[。\.；;｜]|^｜)/i.test(
+          item.summary || ''
+        ),
+        `${latestDate}.hn (${item.id}) summary 殘留未解析之分隔符或 Points/Comments 資訊：${item.summary}`
       );
       if (item.meta?.isDeepRead) {
         assert(
           typeof item.deepSummary === 'string' && item.deepSummary.length > 0,
           `${latestDate}.hn (${item.id}) 深讀項目缺少 deepSummary`
+        );
+        assert(
+          item.deepSummary !== item.summary,
+          `${latestDate}.hn (${item.id}) 深讀項目 deepSummary 與 summary 重複`
         );
         assert(
           typeof item.points === 'number',
