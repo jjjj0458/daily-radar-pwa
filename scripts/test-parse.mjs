@@ -55,10 +55,14 @@ function assert(condition, message) {
   }
 }
 
-const FORBIDDEN_HIGHLIGHT_PREFIX_RE = /^(?:HN(?:\s*討論)?|來源|原文(?:連結)?)\s*[:：]/i;
+const FORBIDDEN_HIGHLIGHT_PREFIX_RE = /^(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原文(?:連結)?)\s*[:：]/i;
 const FORBIDDEN_HIGHLIGHT_NUMBERING_RE = /^(?:[•・\-]\s*|\d+[\.、\)]\s*|#\d+\s*)/;
 const FORBIDDEN_HIGHLIGHT_URL_RE = /https?:\/\//i;
 const FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE = /(?:沒有值得列入|不以未確認消息|今日無重大更新|暫無重大更新)/;
+const FORBIDDEN_INLINE_LABELED_URL_RE =
+  /(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原文(?:連結)?|時間[／/]補充來源|圖片)\s*[:：]\s*https?:\/\//i;
+const FORBIDDEN_HN_META_RESIDUE_RE =
+  /(?:｜.*\b(?:Points?|Comments?)\b|\b\d+\s*(?:Points?|Comments?)(?:[。\.；;｜\s]|$)|\b(?:Points?|Comments?)\s*[:：]?\s*\d+(?:[。\.；;｜\s]|$)|^｜|｜$)/i;
 const PUBLISHED_AT_RE = /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})/;
 
 function validatePublishedAt(value, context) {
@@ -97,7 +101,7 @@ function validateHighlights(highlights, context) {
     assert(line.length > 0, `${label} 不可為空白字串`);
     if (!line) continue;
     assert(!FORBIDDEN_HIGHLIGHT_URL_RE.test(line), `${label} 殘留網址：${line}`);
-    assert(!FORBIDDEN_HIGHLIGHT_PREFIX_RE.test(line), `${label} 殘留禁止前綴（HN／來源／原文）：${line}`);
+    assert(!FORBIDDEN_HIGHLIGHT_PREFIX_RE.test(line), `${label} 殘留禁止前綴（HN／討論／補讀／來源／原文）：${line}`);
     assert(!FORBIDDEN_HIGHLIGHT_NUMBERING_RE.test(line), `${label} 殘留行首項目符號或重複編號：${line}`);
     assert(!FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE.test(line), `${label} 殘留無實質內容占位句：${line}`);
   }
@@ -254,29 +258,49 @@ function main() {
     assert(checkedDates.has('2026-12-22'), '索引中缺少 2026-12-22 資料');
   }
 
-  // 針對最新日期（indexData.latest）驗證遊戲亮點與 HN 分類多樣性／欄位完整度
+  // 針對最新日期（indexData.latest）驗證市場／遊戲摘要潔淨度與 HN 分類多樣性／欄位完整度
   const latestDay = checkedDates.get(indexData.latest);
+  if (latestDay?.channels?.market?.items) {
+    for (const item of latestDay.channels.market.items) {
+      assert(
+        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.summary || '') &&
+          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.summary || ''),
+        `${indexData.latest}.market (${item.id}) summary 殘留裸網址：${item.summary}`
+      );
+    }
+  }
   if (latestDay?.channels?.game) {
     const latestGame = latestDay.channels.game;
     assert(
       Array.isArray(latestGame.highlights) && latestGame.highlights.length >= 1,
       `${indexData.latest} 遊戲頻道缺少 highlights`
     );
+    for (const item of latestGame.items || []) {
+      assert(
+        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.summary || '') &&
+          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.summary || ''),
+        `${indexData.latest}.game (${item.id}) summary 殘留裸網址：${item.summary}`
+      );
+    }
   }
   if (latestDay?.channels?.hn?.items) {
     const latestDate = indexData.latest;
     const latestHnItems = latestDay.channels.hn.items;
     const minPopulated = Math.ceil(latestHnItems.length * 0.85);
     const latestCategories = new Set(latestHnItems.map((i) => i.category).filter(Boolean));
-    const nonOtherCategories = [...latestCategories].filter((c) => c !== '其他');
+    const nonOtherCategories = [...latestCategories].filter((c) => c !== '其他' && c !== '網路及其他');
     const withOriginalTitle = latestHnItems.filter((i) => Boolean(i.originalTitle)).length;
     const withPoints = latestHnItems.filter((i) => typeof i.points === 'number').length;
     const withComments = latestHnItems.filter((i) => typeof i.comments === 'number').length;
     const withHnUrl = latestHnItems.filter((i) => Boolean(i.hnUrl)).length;
 
     assert(
+      !latestCategories.has('網路') && !latestCategories.has('其他'),
+      `${latestDate} HN 出現未正規化分類（應統一正規化為「網路及其他」）：${[...latestCategories].join('、')}`
+    );
+    assert(
       latestCategories.size >= 3 && nonOtherCategories.length >= 2,
-      `${latestDate} HN 分類異常（共 ${latestCategories.size} 種：${[...latestCategories].join('、')}），不可全數退化為「其他」`
+      `${latestDate} HN 分類異常（共 ${latestCategories.size} 種：${[...latestCategories].join('、')}），不可全數退化為單一通用分類`
     );
     assert(
       withOriginalTitle >= minPopulated,
@@ -297,11 +321,21 @@ function main() {
 
     for (const item of latestHnItems) {
       assert(
-        !/(?:｜.*\b(?:Points?|Comments?)\b|\b\d+\s*(?:Points?|Comments?)[。\.；;｜]|^｜)/i.test(
-          item.summary || ''
-        ),
+        !FORBIDDEN_HN_META_RESIDUE_RE.test(item.summary || ''),
         `${latestDate}.hn (${item.id}) summary 殘留未解析之分隔符或 Points/Comments 資訊：${item.summary}`
       );
+      assert(
+        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.summary || '') &&
+          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.summary || ''),
+        `${latestDate}.hn (${item.id}) summary 殘留內嵌網址或標籤：${item.summary}`
+      );
+      if (item.whyItMatters) {
+        assert(
+          !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.whyItMatters) &&
+            !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.whyItMatters),
+          `${latestDate}.hn (${item.id}) whyItMatters 殘留內嵌網址或標籤：${item.whyItMatters}`
+        );
+      }
       if (item.meta?.isDeepRead) {
         assert(
           typeof item.deepSummary === 'string' && item.deepSummary.length > 0,
@@ -310,6 +344,15 @@ function main() {
         assert(
           item.deepSummary !== item.summary,
           `${latestDate}.hn (${item.id}) 深讀項目 deepSummary 與 summary 重複`
+        );
+        assert(
+          !FORBIDDEN_HN_META_RESIDUE_RE.test(item.deepSummary),
+          `${latestDate}.hn (${item.id}) deepSummary 殘留未解析之分隔符或 Points/Comments 資訊：${item.deepSummary}`
+        );
+        assert(
+          !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.deepSummary) &&
+            !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.deepSummary),
+          `${latestDate}.hn (${item.id}) deepSummary 殘留內嵌網址或標籤：${item.deepSummary}`
         );
         assert(
           typeof item.points === 'number',

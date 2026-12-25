@@ -1,0 +1,1005 @@
+{
+  "date": "2026-12-25",
+  "title": "每日雷達｜2026-12-25",
+  "publishedAt": "2026-12-25 13:33（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-25 07:17（Asia/Taipei）",
+      "highlights": [
+        "節後觀察：晶片法案與長端利率：12/24 三地股市收高，但美港為半日市。後續重點是晶片法案是否正式簽署、主管機關如何實施，以及長端利率是否持續高於 5%；單日漲幅不等於政策風險解除。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "川普表示將簽署先進 AI 晶片出口管制法案",
+          "summary": "12/24 川普受訪表示將簽署法案；條文涉及晶片追蹤及設備出口限制，中方警告反制。截至截稿，尚未核實簽署、生效或具體反制。",
+          "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股平安夜半日市，三大指數收高",
+          "summary": "12/24 S&P 500 收 7,430.93（+0.71%），那斯達克綜合指數 25,187.15（+0.63%），道瓊 50,539.15（+0.86%）；皆為提前收市後正式收盤。",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023",
+          "meta": {
+            "sourceDomain": "apnews.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股收高 2.06%，外資買超近 253 億元",
+          "summary": "12/24 加權指數收 38,040.02 點、漲 768.89 點；外資及陸資買超新台幣 252.99 億元，三大法人合計買超 246.59 億元。",
+          "url": "https://www.cna.com.tw/news/afe/202612240187.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國 10 年期公債殖利率報 5.04%",
+          "summary": "美國財政部 12/24 公布的固定到期殖利率：2 年期 4.85%、10 年期 5.04%。這不是聯準會新增升息決策。",
+          "url": "https://www.treas.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+          "meta": {
+            "sourceDomain": "treas.gov"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "日本央行總裁把 AI 需求納入利率觀察",
+          "summary": "植田和男 12/24 表示，AI 需求推升日本出口與投資，也可能經記憶體及其他投入成本推高物價。這是政策觀察，不是新升息公告。",
+          "url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
+          "meta": {
+            "sourceDomain": "boj.or.jp"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股半日市收高，科技指數升 0.81%",
+          "summary": "12/24 恒生指數收約 22,697 點，升 0.46%；主板成交約 934 億港元。恒生科技指數升 0.81%。",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882701-20261224.htm?archive_date=2026-12-24",
+          "meta": {
+            "sourceDomain": "news.rthk.hk"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "新台幣收 33.043 兌一美元",
+          "summary": "台灣央行資料顯示，12/24 銀行間收盤為 33.043 元兌一美元，較前一交易日的 33.096 元升值 0.053 元。",
+          "url": "https://www.cbc.gov.tw/en/lp-700-2-1-60.html",
+          "meta": {
+            "sourceDomain": "cbc.gov.tw"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台灣央行調整 1 月存單標售規模",
+          "summary": "央行 12/24 公布，為因應農曆年前資金需求，2027 年 1 月 364 天期存單標售由 1,000 億元降至 800 億元，2 年期暫停標售一次；這不是政策利率決議。",
+          "url": "https://www.cbc.gov.tw/tw/cp-302-197416-9bab2-1.html",
+          "meta": {
+            "sourceDomain": "cbc.gov.tw"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "節後觀察：晶片法案與長端利率",
+          "summary": "12/24 三地股市收高，但美港為半日市。後續重點是晶片法案是否正式簽署、主管機關如何實施，以及長端利率是否持續高於 5%；單日漲幅不等於政策風險解除。",
+          "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "台灣證交所、香港交易所及紐約證交所依各地行事曆休市",
+          "summary": "台灣證交所、香港交易所及紐約證交所依各地行事曆休市。",
+          "url": "https://www.twse.com.tw/zh/announcement/announcement/detail.html?1406F680F50611F19A80005056BE3760=",
+          "meta": {
+            "time": "12/25",
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "日本統計局排定 12/25 公布東京都區 12 月 CPI 初值",
+          "summary": "日本統計局排定 12/25 公布東京都區 12 月 CPI 初值。",
+          "url": "https://www.stat.go.jp/english/data/cpi/1582.html",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "stat.go.jp"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-25 07:35（Asia/Taipei）",
+      "highlights": [
+        "Epic PC 限免《星之海：暮光版》，12/26 00:00 前領取。",
+        "《Marvel Rivals》冬日禮物開跑，每日一份、最多三份。",
+        "《Fortnite》美國退款有新一批付款，共逾 4,800 萬美元，不開放新申請。",
+        "《流亡黯道 2》卡魯城堡事件在台北時間週日 03:00 發動。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7",
+            "game-8"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-12"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-9",
+            "game-10",
+            "game-11"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《暗黑破壞神 IV》：今日無重大更新",
+          "summary": "近 24 小時未查到官方新增重大公告或版本更新。既有 Midwinter Blight 仍在進行；官方公告為台北時間 1/6 02:00 結束，紅斗篷恐魔可在地獄浪潮、煉獄大軍和地城中出現。",
+          "url": "https://news.blizzard.com/en-us/article/24322563/brave-the-midwinter-blight",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《英雄聯盟》：今日無重大更新",
+          "summary": "近 24 小時未查到 Riot 新發布重大版本、平衡或賽事公告；官方版本公告仍列 26.24 為 2026 年最後一個正式版本。",
+          "url": "https://www.leagueoflegends.com/zh-tw/news/game-updates/league-of-legends-patch-26-24-notes/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "新作上市",
+          "title": "《Summit's Wrong》登上 Steam",
+          "summary": "Kronhold 的雪山搜救遊戲 12/24 在 Steam 上市。可單人或最多 6 人線上合作，用雪鏈、絞盤與保暖設備把受困登山者帶回基地。",
+          "url": "https://store.steampowered.com/app/5672650/Summits_Wrong/",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "產業",
+          "title": "《Fortnite》美國玩家再獲逾 4,800 萬美元退款",
+          "summary": "美國 FTC 公布本輪共 669,977 筆付款，對象為在 2025/7/9 截止前提交有效申請的合資格美國玩家；並非新一輪申請，也不適用於台灣帳號的一般退費。",
+          "url": "https://www.ftc.gov/enforcement/refunds/fortnite-refunds",
+          "meta": {
+            "sourceDomain": "ftc.gov"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "Epic 限免《星之海：暮光版》，12/26 00:00 截止",
+          "summary": "Epic PC 版台北時間 12/25 00:00 至 12/26 00:00 可免費領取，領取後保留在遊戲庫。暮光版包含既有的回合制戰鬥調整與最多三人的本機合作。",
+          "url": "https://store.epicgames.com/p/sea-of-stars-sunset-edition-c9cf97?lang=en-US",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《Marvel Rivals》開放冬日禮物活動",
+          "summary": "12/24 17:00 台北時間上線的 20261224 更新開放冬日禮物。到遊戲內時代廣場找聖誕樹，每天可拆一次、最多三次；首份另送通用表情，活動至 12/31 17:00。",
+          "url": "https://www.marvelrivals.com/gameupdate/20261223/41548_1323725.html",
+          "meta": {
+            "sourceDomain": "marvelrivals.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《女神異聞錄 5：The Phantom X》加入伊莉莎白",
+          "summary": "官方 12/24 公告，《女神異聞錄 3 Reload》的伊莉莎白以五星角色加入限時契約；這是角色與聯動更新，不是 12/24 才公布的新作。",
+          "url": "https://persona5x.com/news/",
+          "meta": {
+            "sourceDomain": "persona5x.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《Once Human》修正手機建造問題，Xbox 購買內容分批補發",
+          "summary": "官方 12/24 的 3.2.3 修正處理手機版偶發無法建造。Xbox 服務已恢復，先前部分未收到的購買內容會分批發放，不代表所有受影響帳號已補齊。",
+          "url": "https://www.oncehuman.game/news/update/20261224/40780_1323895.html",
+          "meta": {
+            "sourceDomain": "oncehuman.game"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/26 12:00｜《Faaast Penguin》跨年森巴活動開跑",
+          "summary": "官方確認限時 A Samba New Year 自台北時間 12/26 12:00 起跑。",
+          "url": "https://faaast-penguin.com/en/news/14776/",
+          "meta": {
+            "sourceDomain": "faaast-penguin.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/27 03:00｜《流亡黯道 2》卡魯陣營城堡事件",
+          "summary": "開發團隊公布：台北時間 12/27 03:00，取得指定卡魯堡壘控制權的一方可使用活動的腐化武器；公告未說明確切效果。",
+          "url": "https://pathofexile2.com/news/24689",
+          "meta": {
+            "sourceDomain": "pathofexile2.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/31 22:59｜《Final Fantasy XIV》星芒祭截止",
+          "summary": "按官方活動頁，台北時間 12/31 22:59 結束，起始任務要求角色至少 15 級。",
+          "url": "https://na.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td",
+          "meta": {
+            "sourceDomain": "na.finalfantasyxiv.com"
+          }
+        },
+        {
+          "id": "game-12",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《Summit's Wrong》",
+          "summary": "《Summit's Wrong》適合想和朋友分工、喜歡在混亂中合作的玩家。主要取捨是操作偏慢：挖雪、裝雪鏈和手搖絞盤是核心，不適合想一路快節奏闖關的人。",
+          "url": "https://store.steampowered.com/app/5672650/Summits_Wrong/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "store.steampowered.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-25 07:46（Asia/Taipei）",
+      "highlights": [
+        "資安通報：部分 anacron 套件版本含後門：研究人員在 oss-security 通報，稽核發現 Debian anacron 套件 2.3-46 至 2.3-53 受影響。範圍以通報列出的套件版本為準，不能推定所有發行版或所有安裝都受影響。",
+        "荷蘭法院下令 Meta 在當地停售智慧眼鏡：路透報導，阿姆斯特丹地方法院因隱私風險發出臨時裁定，要求 Meta 立即停止在荷蘭銷售智慧眼鏡。Meta 不同意裁定並表示將上訴；這不是全歐停售令。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-3",
+            "hn-9"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-9",
+            "hn-21"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "開源 AI 支持者籌組華府政策聯盟",
+          "originalTitle": "Open-source AI backers are organizing for a Washington fight",
+          "category": "AI／LLM／Agent",
+          "points": 837,
+          "comments": 297,
+          "summary": "Semafor 原文未能直接開啟；《世界報》轉述，開源 AI 支持者正於華府組織倡議行動，報導提到 NVIDIA 與 Hugging Face 支持。",
+          "deepSummary": "Semafor 原文未能直接開啟；《世界報》轉述，開源 AI 支持者正於華府組織倡議行動，報導提到 NVIDIA 與 Hugging Face 支持。這是政策倡議消息，並非新法通過。",
+          "whyItMatters": "開放模型的發布與治理條件，也可能受到立法影響。",
+          "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+          "hnUrl": "https://news.ycombinator.com/item?id=51027595",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "semafor.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "開放權重模型入門",
+          "originalTitle": "Getting Started with Open Models",
+          "category": "AI／LLM／Agent",
+          "points": 546,
+          "comments": 69,
+          "summary": "作者先拆開模型、推論服務和操作介面，再比較以託管端呼叫大型開放權重模型與在本機運行較小模型。",
+          "deepSummary": "作者先拆開模型、推論服務和操作介面，再比較以託管端呼叫大型開放權重模型與在本機運行較小模型。可下載權重不等於自家硬體跑得動；文中選型以作者經驗為主。",
+          "whyItMatters": "適合用來規劃實驗：先決定能否外傳資料、可用記憶體與工作負載，再挑模型。",
+          "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+          "hnUrl": "https://news.ycombinator.com/item?id=50991550",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "gist.github.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "資安通報：部分 anacron 套件版本含後門",
+          "originalTitle": "Backdoor in upstream anacron since Dec 2025",
+          "category": "資安",
+          "points": 212,
+          "comments": 38,
+          "summary": "研究人員在 oss-security 通報，稽核發現 Debian anacron 套件 2.3-46 至 2.3-53 受影響。",
+          "deepSummary": "研究人員在 oss-security 通報，稽核發現 Debian anacron 套件 2.3-46 至 2.3-53 受影響。範圍以通報列出的套件版本為準，不能推定所有發行版或所有安裝都受影響。",
+          "whyItMatters": "管理員可先盤點實際安裝版本，再依各發行版維護方的指引處理。",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "hnUrl": "https://news.ycombinator.com/item?id=51041924",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "openwall.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "研究者披露涉及 AirDrop 的零點擊漏洞鏈",
+          "originalTitle": "A full 0-click AirDrop chain from a TLS bug",
+          "category": "資安",
+          "points": 69,
+          "comments": 9,
+          "summary": "研究文章標題描述與 TLS 缺陷有關的 AirDrop 漏洞鏈；未判定裝置或修補範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://calif.io/research/airdrop",
+          "hnUrl": "https://news.ycombinator.com/item?id=51043148",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "calif.io"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "Arm Hackintosh 搭配 AMD RDNA3 的 Metal 驅動",
+          "originalTitle": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+          "category": "硬體",
+          "points": 382,
+          "comments": 183,
+          "summary": "個人專案展示在 Arm Hackintosh 上搭配 AMD RDNA3 GPU 與 Metal 驅動。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51039008",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jeffgeerling.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "Roc 的 sans-I/O 設計",
+          "originalTitle": "Roc is sans-io",
+          "category": "軟體開發",
+          "points": 67,
+          "comments": 14,
+          "summary": "文章以 sans-I/O 角度談 Roc：把執行輸入輸出與核心邏輯分開看。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arjunbajaj.com/roc-is-sans-io/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51042528",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arjunbajaj.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "CIA 墨西哥站與甘迺迪遇刺檔案",
+          "originalTitle": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets",
+          "category": "網路及其他",
+          "points": 170,
+          "comments": 69,
+          "summary": "檔案簡報以 CIA 墨西哥站為切入點，整理甘迺迪遇刺相關紀錄。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
+          "hnUrl": "https://news.ycombinator.com/item?id=51040075",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nsarchive.gwu.edu"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "用 Go 從頭打造的瀏覽器 Ombrine",
+          "originalTitle": "Ombrine – a web browser written from scratch in Go",
+          "category": "軟體開發",
+          "points": 14,
+          "comments": 16,
+          "summary": "GitHub 專案主打以 Go 從頭撰寫網頁瀏覽器。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/ombrine/ombrine",
+          "hnUrl": "https://news.ycombinator.com/item?id=51043687",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "荷蘭法院下令 Meta 在當地停售智慧眼鏡",
+          "originalTitle": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+          "category": "科技產業",
+          "points": 620,
+          "comments": 980,
+          "summary": "路透報導，阿姆斯特丹地方法院因隱私風險發出臨時裁定，要求 Meta 立即停止在荷蘭銷售智慧眼鏡。",
+          "deepSummary": "路透報導，阿姆斯特丹地方法院因隱私風險發出臨時裁定，要求 Meta 立即停止在荷蘭銷售智慧眼鏡。Meta 不同意裁定並表示將上訴；這不是全歐停售令。",
+          "whyItMatters": "裁定把旁觀者隱私和錄影提示是否有效，納入穿戴裝置供應商的責任。",
+          "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51036098",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "一篇觀點文談意識難題為何難找相關指標",
+          "originalTitle": "The hard problem of consciousness doesn't correlate with anything",
+          "category": "科學",
+          "points": 142,
+          "comments": 233,
+          "summary": "作者就意識難題與可觀測指標的關係提出論點，非已驗證研究結論。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.astralcodexten.com/p/the-hard-problem-of-consciousness",
+          "hnUrl": "https://news.ycombinator.com/item?id=51030842",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "astralcodexten.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "Say Sans：把英語的聲音視覺化",
+          "originalTitle": "Show HN: Say Sans – see how English sounds",
+          "category": "網路及其他",
+          "points": 143,
+          "comments": 81,
+          "summary": "Show HN 專案主打讓使用者用看的理解英語發音。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://adam.am/saysans/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028540",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "adam.am"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "寫給標頭檔的讚歌",
+          "originalTitle": "An Ode to Header Files",
+          "category": "軟體開發",
+          "points": 96,
+          "comments": 65,
+          "summary": "作者以標頭檔為主題，回顧這種介面表達方式的價值。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.reverberate.org/2025/01/27/an-ode-to-header-files.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51041097",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.reverberate.org"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "他清理墨西哥市下水道數十年，卻沒人想接班",
+          "originalTitle": "For decades, he unclogged Mexico City's sewers. No one wants to replace him",
+          "category": "網路及其他",
+          "points": 102,
+          "comments": 58,
+          "summary": "人物報導聚焦長年處理堵塞的下水道工作者，以及接班困難。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.nytimes.com/2026/12/23/world/americas/mexico-city-sewer-drains-diver.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51028723",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nytimes.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "作者花三個月調查 Pangram 的誤判",
+          "originalTitle": "I spent three months investigating Pangram's false positives",
+          "category": "AI／LLM／Agent",
+          "points": 54,
+          "comments": 5,
+          "summary": "作者記錄調查 AI 文字偵測工具把非 AI 內容誤判為 AI 的案例。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51023662",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "xda-developers.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "檔案「剪下」為什麼是個有問題的抽象",
+          "originalTitle": "Cutting files is a broken abstraction",
+          "category": "軟體開發",
+          "points": 40,
+          "comments": 9,
+          "summary": "作者質疑檔案操作用「剪下」來表達移動是否恰當。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://whynothugo.nl/journal/2026/10/04/cutting-files-is-a-broken-abstraction/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51021064",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "whynothugo.nl"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "替孩子的桌上冰球做即時播報",
+          "originalTitle": "I built a live commentator for my kids' table hockey game",
+          "category": "軟體開發",
+          "points": 81,
+          "comments": 13,
+          "summary": "個人專案為家中的桌上冰球加上即時播報。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://simedw.com/2026/12/23/tinyrink-ice-hockey/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51035762",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "simedw.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "IBM 大型主機如何運作、又為何長存（2023）",
+          "originalTitle": "The IBM mainframe: How it runs and why it survives (2023)",
+          "category": "硬體",
+          "points": 105,
+          "comments": 37,
+          "summary": "2023 年舊文重新登上首頁，介紹 IBM 大型主機的運作與延續。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arstechnica.com/information-technology/2023/07/the-ibm-mainframe-how-it-runs-and-why-it-survives/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51032936",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arstechnica.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "Shellvetica",
+          "originalTitle": "Shellvetica",
+          "category": "網路及其他",
+          "points": 1330,
+          "comments": 164,
+          "summary": "首頁連結指向 eieio.games 的同名作品；僅憑標題不判定玩法。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://eieio.games/shellvetica/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51025885",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "eieio.games"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "用 rogue-unit 與 SIMD 加速 UTF-8／UTF-16 驗證",
+          "originalTitle": "Validating UTF-8 and UTF-16 at SIMD speed with rogue-unit",
+          "category": "軟體開發",
+          "points": 21,
+          "comments": 2,
+          "summary": "文章介紹以向量化方式驗證兩種 Unicode 編碼，未核對效能數字。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.yagiz.co/validating-utf8-and-utf16-with-rogue-unit",
+          "hnUrl": "https://news.ycombinator.com/item?id=51024401",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "yagiz.co"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "報導：Amazon 懷孕員工的搬運工作引發爭議",
+          "originalTitle": "Amazon Makes Its Pregnant Workers Hoist, Haul, and Strain in Violation",
+          "category": "科技產業",
+          "points": 62,
+          "comments": 7,
+          "summary": "文章指控 Amazon 要求懷孕員工從事重體力工作；未核實法律認定。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://rewirenewsgroup.com/2026/12/23/amazon-pregnant-workers-lawsuit/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51043296",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "rewirenewsgroup.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "黃仁勳談 NVIDIA 進軍前沿 AI 模型",
+          "originalTitle": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "category": "AI／LLM／Agent",
+          "points": 1052,
+          "comments": 639,
+          "summary": "Vector Wire 引述 No Priors 訪談，黃仁勳表示 NVIDIA 將推進語言模型，並以 Nemotron 基礎模型讓合作夥伴做專門化後訓練。",
+          "deepSummary": "Vector Wire 引述 No Priors 訪談，黃仁勳表示 NVIDIA 將推進語言模型，並以 Nemotron 基礎模型讓合作夥伴做專門化後訓練。這是策略目標，並不等於通用模型已取得領先。",
+          "whyItMatters": "這條路線的關鍵，不只在 NVIDIA 訓練什麼，也在合作夥伴能用基礎模型做出什麼。",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "hnUrl": "https://news.ycombinator.com/item?id=51036170",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "vectorwire.ai"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "用 React 與 TypeScript 開發原生行動 App 的 NitroUI",
+          "originalTitle": "NitroUI builds native iOS and Android apps with React and TypeScript",
+          "category": "軟體開發",
+          "points": 45,
+          "comments": 22,
+          "summary": "專案主打以 React 和 TypeScript 建立原生 iOS 與 Android 應用。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/margelo/nitro-ui",
+          "hnUrl": "https://news.ycombinator.com/item?id=51041036",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "App Store 與軟體稀缺性的終結",
+          "originalTitle": "The App Store and the end of software scarcity",
+          "category": "科技產業",
+          "points": 67,
+          "comments": 53,
+          "summary": "一篇從 App Store 切入、討論軟體供給由稀缺走向充裕的觀點文。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.manton.org/2026/12/24/the-app-store-and-the.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51040683",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "manton.org"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "一種手術或能讓義肢更像身體的一部分",
+          "originalTitle": "A surgery could help prosthetics feel like a natural extension of the body",
+          "category": "科學",
+          "points": 41,
+          "comments": 3,
+          "summary": "報導探討手術改善義肢融入身體感受的可能性，並非療效定論。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.statnews.com/2026/12/23/muscle-surgery-prosthetic-limb-embodiment-hugh-herr-mit-lab/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51031019",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "statnews.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "GitHub 回報：Codex 拒絕用 MIDI、記譜或程式作曲",
+          "originalTitle": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+          "category": "AI／LLM／Agent",
+          "points": 426,
+          "comments": 181,
+          "summary": "這是 GitHub issue 中的使用者回報，未核實為正式產品公告。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/openai/codex/issues/70477",
+          "hnUrl": "https://news.ycombinator.com/item?id=51042083",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "Tell HN：聖誕快樂",
+          "originalTitle": "Tell HN: Merry Christmas",
+          "category": "網路及其他",
+          "points": 748,
+          "comments": 238,
+          "summary": "HN 社群節日祝賀串，無獨立原文。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51039205",
+          "hnUrl": "https://news.ycombinator.com/item?id=51039205",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "研究團隊稱新技術可用少量血液快速檢測四種疾病",
+          "originalTitle": "New technology can diagnose four deadly diseases in an hour with little blood",
+          "category": "科學",
+          "points": 213,
+          "comments": 97,
+          "summary": "大學新聞標題稱約一小時可檢測四種疾病；未核實臨床驗證或可用性。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51035653",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "conductorshare.nd.edu"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "狄拉克如何發現著名方程式",
+          "originalTitle": "How Paul Dirac Discovered His Famous Equation",
+          "category": "科學",
+          "points": 53,
+          "comments": 7,
+          "summary": "科普文章回顧狄拉克方程式的發現。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://physicsespresso.substack.com/p/how-paul-dirac-discovered-his-famous",
+          "hnUrl": "https://news.ycombinator.com/item?id=51019439",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "physicsespresso.substack.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "用 3D 重建 5.3 公里柏林圍牆與 1984 年塗鴉",
+          "originalTitle": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+          "category": "網路及其他",
+          "points": 197,
+          "comments": 80,
+          "summary": "Show HN 專案主打重建一段柏林圍牆與其歷史塗鴉。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mackgrenfell.com/berlin-wall",
+          "hnUrl": "https://news.ycombinator.com/item?id=51035998",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mackgrenfell.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "Ask HN：有人在實體店做過 A/B 測試嗎？",
+          "originalTitle": "Ask HN: Anyone here run A/B tests in physical stores?",
+          "category": "網路及其他",
+          "points": 37,
+          "comments": 35,
+          "summary": "HN 討論串徵求實體零售場域的 A/B 測試經驗，無獨立原文。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51018893",
+          "hnUrl": "https://news.ycombinator.com/item?id=51018893",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -97,8 +97,35 @@ const HEADER_LINE_REGEX = /^(?:To|From|Cc|Bcc|Reply-To|Return-Path|Delivered-To)
 const NO_UPDATE_PLACEHOLDER_REGEX =
   /(?:今日|今天|近\s*24\s*小時)?(?:無重大更新|今日無更新|暫無重大更新|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大|沒有值得列入|不以未確認消息)/;
 
-const HIGHLIGHT_DROP_PREFIX_REGEX = /^(?:HN(?:\s*討論)?|來源|原標題|原文標題|原文(?:連結)?)\s*[:：]/i;
+const HIGHLIGHT_DROP_PREFIX_REGEX =
+  /^(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原標題|原文標題|原文(?:連結)?|時間[／/]補充來源|圖片)\s*[:：]/i;
 const HIGHLIGHT_LEADING_NUMBER_REGEX = /^(?:\d+[\.、\)]|#\d+)\s*/;
+const INLINE_LABELED_URL_REGEX =
+  /(?:^|[\s｜|；;])(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原文(?:連結)?|時間[／/]補充來源|圖片)\s*[:：]\s*https?:\/\/[^\s｜|]+/gi;
+
+/**
+ * 從字串中抽取第一個乾淨的 http(s) URL（排除尾隨全形括號與中文標點）
+ * @param {string} raw
+ * @returns {string}
+ */
+function extractFirstHttpUrl(raw) {
+  const match = String(raw || '').match(/https?:\/\/[^\s（），。；;「」『』【】<>]+/i);
+  return match ? sanitizeUrl(match[0]) : '';
+}
+
+/**
+ * 清除文字中內嵌的標籤網址（如「討論：https://...」、「補讀：https://...」）與殘留孤立分隔符
+ * @param {string} text
+ * @returns {string}
+ */
+function stripInlineLabeledUrls(text) {
+  if (!text) return '';
+  const stripped = String(text)
+    .replace(INLINE_LABELED_URL_REGEX, ' ')
+    .replace(/(?:^|\s)[｜|]+(?:\s|$)/g, ' ')
+    .replace(/^[｜|\s]+|[｜|\s]+$/g, '');
+  return sanitizeText(stripped);
+}
 
 /**
  * 判斷文字是否屬於「無重大更新」占位條目
@@ -111,7 +138,7 @@ function isNoUpdatePlaceholder(text) {
 }
 
 /**
- * 清理單條 highlight 文字：移除內嵌來源網址、行首重複編號，並過濾純網址／HN／來源／原文／無重大更新占位行
+ * 清理單條 highlight 文字：移除內嵌來源網址、行首重複編號，並過濾純網址／HN／討論／補讀／來源／原文／無重大更新占位行
  * @param {string} rawLine
  * @returns {string}
  */
@@ -122,7 +149,7 @@ export function cleanPublicHighlightLine(rawLine) {
     return '';
   }
 
-  const cleaned = sanitizeText(
+  const cleaned = stripInlineLabeledUrls(
     initial
       .replace(HIGHLIGHT_LEADING_NUMBER_REGEX, '')
       .replace(/(?:來源|原文連結|HN(?:\s*討論)?)\s*[:：]\s*\S+/gi, '')
@@ -568,9 +595,13 @@ function parseGamePublicSectionEntries(sectionText) {
         continue;
       }
 
-      const urlLineMatch = line.match(/^(?:來源|原文(?:連結)?)\s*[:：]\s*(\S+)/);
+      const urlLineMatch = line.match(
+        /^(?:來源|原文(?:連結)?|時間[／/]補充來源|補充來源|補讀|圖片)\s*[:：]\s*([\s\S]+)/
+      );
       if (urlLineMatch) {
-        if (!url) url = sanitizeUrl(urlLineMatch[1]);
+        if (/^(?:來源|原文(?:連結)?)\s*[:：]/.test(line) && !url) {
+          url = extractFirstHttpUrl(urlLineMatch[1]) || sanitizeUrl(urlLineMatch[1]);
+        }
         continue;
       }
 
@@ -581,10 +612,10 @@ function parseGamePublicSectionEntries(sectionText) {
 
       const inlineUrlMatch = line.match(/來源\s*[:：]\s*(\S+)/);
       if (inlineUrlMatch && !url) {
-        url = sanitizeUrl(inlineUrlMatch[1]);
+        url = extractFirstHttpUrl(inlineUrlMatch[1]) || sanitizeUrl(inlineUrlMatch[1]);
       }
 
-      const cleanedLine = sanitizeText(line.replace(/來源\s*[:：]\s*\S+/g, ''));
+      const cleanedLine = stripInlineLabeledUrls(line.replace(/來源\s*[:：]\s*\S+/g, ''));
       if (cleanedLine) {
         contentLines.push(cleanedLine);
       }
@@ -643,7 +674,7 @@ function parseGameChannel(blockText) {
   let seq = 0;
 
   const sectionMetaMap = [
-    { match: /關注遊戲/, id: 'watchlist', label: '⭐ 關注遊戲' },
+    { match: /關注遊戲|D4\s*[／/]\s*LOL/i, id: 'watchlist', label: '⭐ 關注遊戲' },
     { match: /未來\s*7\s*天/, id: 'upcoming', label: '⏰ 未來 7 天' },
     { match: /更新與活動/, id: 'updates', label: '📰 更新與活動' },
     {
@@ -697,11 +728,11 @@ function parseGameChannel(blockText) {
     }
   }
 
-  // 以公開正文 ① 關注遊戲／③ 其餘重要新聞／④ 值得玩的 1 款 補齊較完整的卡片描述
+  // 以公開正文 ① 關注遊戲／③ 其餘重要新聞／④ 值得玩的 1 款（或值得一試） 補齊較完整的卡片描述
   const publicEntries = [
     ...parseGamePublicSectionEntries(extractNamedPublicSection(blockText, /^①\s*(?:⭐\s*)?(?:關注遊戲|D4[／/]LOL)/i)),
     ...parseGamePublicSectionEntries(extractNamedPublicSection(blockText, /^③\s*/)),
-    ...parseGamePublicSectionEntries(extractNamedPublicSection(blockText, /^④\s*(?:🎮\s*)?值得玩的/)),
+    ...parseGamePublicSectionEntries(extractNamedPublicSection(blockText, /^④\s*(?:🎮\s*)?(?:值得玩的|值得一試)/)),
   ];
 
   if (publicEntries.length > 0) {
@@ -738,28 +769,38 @@ function parseGameChannel(blockText) {
     }
   }
 
-  // 白名單公開段落：④ 🎮值得玩的 1 款
-  const pickRaw = extractNamedPublicSection(blockText, /^④\s*🎮\s*值得玩的/);
+  // 白名單公開段落：④ 🎮值得玩的 1 款（或 ④ 🎮值得一試）
+  const pickRaw = extractNamedPublicSection(blockText, /^④\s*(?:🎮\s*)?(?:值得玩的|值得一試)/);
   if (pickRaw && findPrivacyViolations(pickRaw).length === 0) {
-    const urlMatch = pickRaw.match(/來源：(\S+)/);
-    const url = sanitizeUrl(urlMatch ? urlMatch[1] : '');
+    const urlMatch = pickRaw.match(/(?:來源|原文(?:連結)?)\s*[:：]\s*(\S+)/) || pickRaw.match(/(https?:\/\/\S+)/i);
+    const url = extractFirstHttpUrl(urlMatch ? urlMatch[1] : '') || sanitizeUrl(urlMatch ? urlMatch[1] : '');
     const lines = pickRaw
-      .replace(/來源：\S+/g, '')
+      .replace(/(?:來源|原文(?:連結)?)\s*[:：]\s*\S+/g, '')
       .split('\n')
       .map((l) => l.trim())
-      .filter(Boolean);
+      .filter((l) => l && !/^https?:\/\//i.test(l));
 
+    let pickTitle = '';
+    let pickSummary = '';
     if (lines.length >= 2) {
+      pickTitle = sanitizeText(lines[0]);
+      pickSummary = stripInlineLabeledUrls(lines.slice(1).join(' '));
+    } else if (lines.length === 1) {
+      const onlyLine = stripInlineLabeledUrls(lines[0]);
+      const quotedMatch = onlyLine.match(/^(《[^》]+》)/);
+      pickTitle = quotedMatch ? sanitizeText(quotedMatch[1]) : onlyLine.split('。')[0];
+      pickSummary = onlyLine;
+    }
+
+    if (pickTitle && pickSummary) {
       seq += 1;
       const id = `game-${seq}`;
-      const title = sanitizeText(lines[0]);
-      const summary = sanitizeText(lines.slice(1).join(' '));
       items.push({
         id,
         section: 'pick',
         sectionTitle: '🎮 值得玩的 1 款',
-        title,
-        summary,
+        title: pickTitle,
+        summary: pickSummary,
         url,
         meta: {
           badge: '本日精選推薦',
@@ -863,6 +904,7 @@ const KNOWN_HN_CATEGORIES = new Set([
   '硬體',
   '晶片',
   '遊戲',
+  '網路',
   '網路及其他',
   '科技產業',
   '投資',
@@ -871,6 +913,108 @@ const KNOWN_HN_CATEGORIES = new Set([
   '政策',
   '其他',
 ]);
+
+const HN_POINTS_EXACT_RE = /^(?:(\d+)\s*Points?|Points?\s*[:：]?\s*(\d+))$/i;
+const HN_POINTS_LEADING_RE =
+  /^(?:(\d+)\s*Points?|Points?\s*[:：]?\s*(\d+))(?=$|[。\.，,；;：:｜\s])(?:[。\.，,；;：:｜\s]+([\s\S]*))?$/i;
+const HN_COMMENTS_EXACT_RE = /^(?:(\d+)\s*Comments?|Comments?\s*[:：]?\s*(\d+))$/i;
+const HN_COMMENTS_LEADING_RE =
+  /^(?:(\d+)\s*Comments?|Comments?\s*[:：]?\s*(\d+))(?=$|[。\.，,；;：:｜\s])(?:[。\.，,；;：:｜\s]+([\s\S]*))?$/i;
+const HN_DISCUSSION_PREFIX_RE = /^(?:HN(?:\s*討論)?|討論(?:連結)?|原文[／/]討論)\s*[:：]\s*([\s\S]*)$/i;
+const HN_INLINE_DISCUSSION_URL_RE = /(?:HN(?:\s*討論)?|討論(?:連結)?|原文[／/]討論)\s*[:：]\s*(https?:\/\/[^\s｜|]+)/i;
+
+/**
+ * 解析精確的 Points 片段（支援「837 Points」與「Points 837」及選填冒號）
+ * @param {string} seg
+ * @returns {number | null}
+ */
+function parseHnPointsExact(seg) {
+  const match = String(seg || '').trim().match(HN_POINTS_EXACT_RE);
+  if (!match) return null;
+  return Number.parseInt(match[1] ?? match[2], 10);
+}
+
+/**
+ * 解析以 Points 開頭且可能附帶後續內容的片段（如「Points 837；Comments 297」）
+ * @param {string} seg
+ * @returns {{ points: number, trailing: string } | null}
+ */
+function parseHnPointsLeading(seg) {
+  const match = String(seg || '').trim().match(HN_POINTS_LEADING_RE);
+  if (!match) return null;
+  return {
+    points: Number.parseInt(match[1] ?? match[2], 10),
+    trailing: sanitizeText(match[3] || ''),
+  };
+}
+
+/**
+ * 解析精確的 Comments 片段（支援「297 Comments」與「Comments 297」及選填冒號）
+ * @param {string} seg
+ * @returns {number | null}
+ */
+function parseHnCommentsExact(seg) {
+  const match = String(seg || '').trim().match(HN_COMMENTS_EXACT_RE);
+  if (!match) return null;
+  return Number.parseInt(match[1] ?? match[2], 10);
+}
+
+/**
+ * 解析以 Comments 開頭且可能附帶摘要的片段（支援「297 Comments；摘要」與「Comments 297。摘要」）
+ * @param {string} seg
+ * @returns {{ comments: number, trailing: string } | null}
+ */
+function parseHnCommentsLeading(seg) {
+  const match = String(seg || '').trim().match(HN_COMMENTS_LEADING_RE);
+  if (!match) return null;
+  return {
+    comments: Number.parseInt(match[1] ?? match[2], 10),
+    trailing: sanitizeText(match[3] || ''),
+  };
+}
+
+/**
+ * 正規化 HN 分類標籤：
+ * - 「網路」與「其他」（含空值）統一正規化為「網路及其他」
+ * - 統一全形斜線「AI／LLM／Agent」
+ * - 保留其餘合法分類（如「科技產業」「科學」「軟體開發」「硬體」「資安」「晶片」「遊戲」等）
+ * @param {string} rawCategory
+ * @returns {string}
+ */
+export function normalizeHnCategory(rawCategory) {
+  const cleaned = sanitizeText(rawCategory || '');
+  if (!cleaned || cleaned === '網路' || cleaned === '其他') {
+    return '網路及其他';
+  }
+  if (/^AI\s*[\/／]\s*LLM\s*[\/／]\s*Agent$/i.test(cleaned)) {
+    return 'AI／LLM／Agent';
+  }
+  return cleaned;
+}
+
+/**
+ * 展開 [DISCORD] TEXT 的「｜」分段，並將同一段內以分號／句號相連的 Points＋Comments 拆開
+ * @param {string} text
+ * @returns {string[]}
+ */
+function expandHnDiscordParts(text) {
+  const rawParts = String(text || '')
+    .split('｜')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const expanded = [];
+
+  for (const part of rawParts) {
+    const ptsLeading = parseHnPointsLeading(part);
+    if (ptsLeading && ptsLeading.trailing) {
+      expanded.push(`${ptsLeading.points} Points`);
+      expanded.push(ptsLeading.trailing);
+    } else {
+      expanded.push(part);
+    }
+  }
+  return expanded;
+}
 
 const HN_ORIGINAL_TITLE_PLACEHOLDER_REGEX =
   /^(?:原標題未轉載|原文標題未轉載|未轉載|無原標題|未提供|未附)(?:[。\.！!])?$/;
@@ -892,10 +1036,11 @@ function isValidHnOriginalTitle(value) {
 
 /**
  * 解析單筆 HN [DISCORD] 條目的結構化欄位
- * 支援舊版與新版格式：
+ * 支援舊版與新版及反序變體格式：
  * - 原文：<orig>｜<category>｜<points> Points｜<comments> Comments｜<summary>｜HN：<hnUrl>
  * - <orig>｜<category>｜<points> Points｜<comments> Comments。<summary>
- * - <category>｜<points> Points｜<comments> Comments；<summary>
+ * - <category>｜<points> Points｜<comments> Comments；<summary>｜原標題：<orig>｜HN 討論：<hnUrl>
+ * - <category>｜Points <points>｜Comments <comments>｜<summary>｜原文標題：<orig>｜討論：<hnUrl>
  * @param {{ title: string, text: string, url: string }} rawItem
  */
 function parseHnDiscordItem(rawItem) {
@@ -903,53 +1048,70 @@ function parseHnDiscordItem(rawItem) {
   const rank = rankMatch ? Number.parseInt(rankMatch[1], 10) : null;
   const cleanTitle = sanitizeText(rankMatch ? rankMatch[2] : rawItem.title);
 
-  const parts = rawItem.text.split('｜').map((p) => p.trim()).filter(Boolean);
-  const pointsIdx = parts.findIndex((p) => /^\d+\s*Points?$/i.test(p));
+  const parts = expandHnDiscordParts(rawItem.text);
+  const pointsIdx = parts.findIndex((p) => parseHnPointsExact(p) !== null);
 
   let originalTitle = '';
-  let category = '其他';
+  let category = '';
   let points = null;
   let comments = null;
+  let url = rawItem.url || '';
   let hnUrl = '';
   const summaryParts = [];
 
   for (let i = 0; i < parts.length; i += 1) {
     const part = parts[i];
-    const commentsMatch = part.match(/^(\d+)\s*Comments?(?:[。\.，,；;：:｜\s]+([\s\S]*))?$/i);
+    const ptsExact = parseHnPointsExact(part);
+    const commentsLeading = parseHnCommentsLeading(part);
     const origTitleMatch = part.match(/^(?:原標題|原文標題|原文)\s*[:：]\s*([\s\S]*)$/);
+    const discMatch = part.match(HN_DISCUSSION_PREFIX_RE);
+    const auxUrlMatch = part.match(/^(?:補讀|來源|原文連結)\s*[:：]\s*([\s\S]*)$/i);
 
-    if (origTitleMatch) {
+    if (discMatch) {
+      const extracted = extractFirstHttpUrl(discMatch[1]);
+      if (extracted) {
+        hnUrl = extracted;
+        if (/^原文[／/]討論\s*[:：]/i.test(part) && !url) {
+          url = extracted;
+        }
+      }
+    } else if (auxUrlMatch) {
+      if (/^(?:來源|原文連結)\s*[:：]/i.test(part) && !url) {
+        const extracted = extractFirstHttpUrl(auxUrlMatch[1]);
+        if (extracted) url = extracted;
+      }
+    } else if (origTitleMatch) {
       const candidate = origTitleMatch[1].trim();
-      if (isValidHnOriginalTitle(candidate)) {
+      if (/^https?:\/\//i.test(candidate)) {
+        if (!url) url = extractFirstHttpUrl(candidate);
+      } else if (isValidHnOriginalTitle(candidate)) {
         originalTitle = sanitizeText(candidate);
       }
     } else if (/^分類\s*[:：]/.test(part)) {
       category = sanitizeText(part.replace(/^分類\s*[:：]/, '')) || category;
-    } else if (/^\d+\s*Points?$/i.test(part)) {
-      points = Number.parseInt(part, 10);
-    } else if (commentsMatch) {
-      comments = Number.parseInt(commentsMatch[1], 10);
-      const trailingSummary = sanitizeText(commentsMatch[2] || '');
-      if (trailingSummary) {
-        summaryParts.push(trailingSummary);
+    } else if (ptsExact !== null) {
+      points = ptsExact;
+    } else if (commentsLeading) {
+      comments = commentsLeading.comments;
+      if (commentsLeading.trailing) {
+        summaryParts.push(commentsLeading.trailing);
       }
-    } else if (/^HN(?:\s*討論)?\s*[:：]/i.test(part)) {
-      hnUrl = sanitizeUrl(part.replace(/^HN(?:\s*討論)?\s*[:：]/i, ''));
     } else if (pointsIdx >= 1 && i === pointsIdx - 1 && part.length <= 24) {
       // 緊接在 Points 之前的短標籤即為分類（無論原文標題是否帶有「原文：」前綴）
       category = sanitizeText(part);
     } else if (i === 0 && !originalTitle && pointsIdx >= 2 && isValidHnOriginalTitle(part)) {
-      // 首段位於「分類｜N Points」之前且無「原文：」前綴時，視為英文原標題
+      // 首段位於「分類｜Points」之前且無「原文：」前綴時，視為英文原標題
       originalTitle = sanitizeText(part);
     } else if (
       KNOWN_HN_CATEGORIES.has(part) &&
-      category === '其他' &&
+      !category &&
       summaryParts.length === 0
     ) {
       category = sanitizeText(part);
     } else if (
       originalTitle &&
       points === null &&
+      !category &&
       summaryParts.length === 0 &&
       part.length <= 24
     ) {
@@ -959,14 +1121,23 @@ function parseHnDiscordItem(rawItem) {
     }
   }
 
-  const fullSummary = sanitizeText(summaryParts.join('｜'));
-  let summary = fullSummary;
+  const rawJoinedSummary = sanitizeText(summaryParts.join('｜'));
+  if (!hnUrl) {
+    const inlineDiscMatch = rawJoinedSummary.match(HN_INLINE_DISCUSSION_URL_RE);
+    if (inlineDiscMatch) {
+      hnUrl = extractFirstHttpUrl(inlineDiscMatch[1]);
+    }
+  }
+
+  let summary = rawJoinedSummary;
   let whyItMatters = '';
 
-  const whyMatch = fullSummary.match(/([\s\S]*?)為何值得看\s*[:：]\s*([\s\S]+)$/);
+  const whyMatch = rawJoinedSummary.match(/([\s\S]*?)為何值得看\s*[:：]\s*([\s\S]+)$/);
   if (whyMatch) {
-    summary = sanitizeText(whyMatch[1]);
-    whyItMatters = sanitizeText(whyMatch[2]);
+    summary = stripInlineLabeledUrls(whyMatch[1]);
+    whyItMatters = stripInlineLabeledUrls(whyMatch[2]);
+  } else {
+    summary = stripInlineLabeledUrls(rawJoinedSummary);
   }
 
   return {
@@ -978,26 +1149,63 @@ function parseHnDiscordItem(rawItem) {
     comments,
     summary,
     whyItMatters,
-    url: rawItem.url,
+    url,
     hnUrl,
   };
 }
 
 /**
- * 從「分類｜N Points｜M Comments」類型的片段清單中抽取結構化欄位
+ * 從「[原標題｜]分類｜Points｜Comments」類型的片段清單中抽取結構化欄位（支援正反序 Points/Comments）
  * @param {string[]} segments
- * @param {{ category: string, points: number | null, comments: number | null }} target
+ * @param {{ originalTitle?: string, category: string, points: number | null, comments: number | null }} target
  */
 function applyHnMetaSegments(segments, target) {
-  for (const seg of segments) {
-    if (/^\d+\s*Points?$/i.test(seg)) {
-      if (target.points === null) target.points = Number.parseInt(seg, 10);
-    } else if (/^\d+\s*Comments?$/i.test(seg)) {
-      if (target.comments === null) target.comments = Number.parseInt(seg, 10);
+  const pointsIdx = segments.findIndex((s) => parseHnPointsExact(s) !== null);
+
+  for (let i = 0; i < segments.length; i += 1) {
+    const seg = segments[i];
+    const pts = parseHnPointsExact(seg);
+    const cmts = parseHnCommentsExact(seg);
+
+    if (pts !== null) {
+      if (target.points === null) target.points = pts;
+    } else if (cmts !== null) {
+      if (target.comments === null) target.comments = cmts;
+    } else if (pointsIdx >= 2 && i === 0 && !target.originalTitle && isValidHnOriginalTitle(seg)) {
+      target.originalTitle = sanitizeText(seg);
+    } else if (pointsIdx >= 1 && i === pointsIdx - 1 && seg.length <= 24) {
+      if (!target.category) target.category = sanitizeText(seg);
     } else if (!target.category && seg.length <= 24) {
       target.category = sanitizeText(seg);
     }
   }
+}
+
+/**
+ * 判斷單行是否為公開 HN 正文的「[原標題｜]分類｜Points｜Comments」中繼資訊行
+ * @param {string} line
+ * @returns {boolean}
+ */
+function isHnPublicMetaLine(line) {
+  if (!line || !line.includes('｜')) return false;
+  const segs = line
+    .split('｜')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (segs.length < 2) return false;
+  const hasPointsOrComments = segs.some(
+    (seg) => parseHnPointsExact(seg) !== null || parseHnCommentsExact(seg) !== null
+  );
+  if (!hasPointsOrComments) return false;
+
+  const pointsIdx = segs.findIndex((seg) => parseHnPointsExact(seg) !== null);
+  return segs.every((seg, idx) => {
+    if (parseHnPointsExact(seg) !== null || parseHnCommentsExact(seg) !== null) return true;
+    if (seg.length <= 24) return true;
+    // 允許「原標題｜分類｜Points N｜Comments M」的第 0 段為較長的英文原標題
+    if (idx === 0 && pointsIdx >= 2 && isValidHnOriginalTitle(seg)) return true;
+    return false;
+  });
 }
 
 /**
@@ -1032,7 +1240,7 @@ function parseHnPublicSectionMeta(sectionText) {
         _summaryLines: [],
       };
 
-      // 若標題行內含「標題｜分類｜N Points｜M Comments」，一併抽取結構化中繼資訊
+      // 若標題行內含「標題｜分類｜Points｜Comments」，一併抽取結構化中繼資訊
       const headingSegments = rankMatch[3].split('｜').map((s) => s.trim()).filter(Boolean);
       if (headingSegments.length > 1) {
         applyHnMetaSegments(headingSegments.slice(1), current);
@@ -1044,7 +1252,16 @@ function parseHnPublicSectionMeta(sectionText) {
 
     if (!current) continue;
 
-    if (/^(?:原標題|原文標題)\s*[:：]/.test(line)) {
+    const discMatch = line.match(HN_DISCUSSION_PREFIX_RE);
+    if (discMatch) {
+      const extracted = extractFirstHttpUrl(discMatch[1]);
+      if (extracted) {
+        if (!current.hnUrl) current.hnUrl = extracted;
+        if (/^原文[／/]討論\s*[:：]/i.test(line) && !current.url) {
+          current.url = extracted;
+        }
+      }
+    } else if (/^(?:原標題|原文標題)\s*[:：]/.test(line)) {
       const val = line.replace(/^(?:原標題|原文標題)\s*[:：]\s*/, '').trim();
       if (!current.originalTitle && isValidHnOriginalTitle(val)) {
         current.originalTitle = sanitizeText(val);
@@ -1052,14 +1269,16 @@ function parseHnPublicSectionMeta(sectionText) {
     } else if (/^原文\s*[:：]/.test(line)) {
       const val = line.replace(/^原文\s*[:：]\s*/, '').trim();
       if (/^https?:\/\//i.test(val)) {
-        if (!current.url) current.url = sanitizeUrl(val);
+        if (!current.url) current.url = extractFirstHttpUrl(val);
       } else if (!current.originalTitle && isValidHnOriginalTitle(val)) {
         current.originalTitle = sanitizeText(val);
       }
+    } else if (/^(?:補讀|時間[／/]補充來源|圖片)\s*[:：]/.test(line)) {
+      continue;
     } else if (/^(?:原標題未轉載|原文與討論直連未附)/.test(line)) {
       continue;
     } else if (/^為何值得看\s*[:：]/.test(line)) {
-      const val = sanitizeText(line.replace(/^為何值得看\s*[:：]\s*/, ''));
+      const val = stripInlineLabeledUrls(line.replace(/^為何值得看\s*[:：]\s*/, ''));
       if (val && !current.whyItMatters) {
         current.whyItMatters = val;
       }
@@ -1069,23 +1288,12 @@ function parseHnPublicSectionMeta(sectionText) {
       applyHnMetaSegments(segs, current);
     } else if (/^(?:原文連結|來源)\s*[:：]/.test(line)) {
       const val = line.replace(/^(?:原文連結|來源)\s*[:：]\s*/, '').trim();
-      if (!current.url) current.url = sanitizeUrl(val);
-    } else if (/^HN(?:\s*討論)?\s*[:：]/i.test(line)) {
-      const val = line.replace(/^HN(?:\s*討論)?\s*[:：]\s*/i, '').trim();
-      if (!current.hnUrl) current.hnUrl = sanitizeUrl(val);
-    } else if (
-      line.includes('｜') &&
-      /\b\d+\s*(?:Points?|Comments?)\b/i.test(line) &&
-      line
-        .split('｜')
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .every((seg) => /^\d+\s*(?:Points?|Comments?)$/i.test(seg) || seg.length <= 24)
-    ) {
+      if (!current.url) current.url = extractFirstHttpUrl(val);
+    } else if (isHnPublicMetaLine(line)) {
       const segs = line.split('｜').map((s) => s.trim()).filter(Boolean);
       applyHnMetaSegments(segs, current);
     } else if (!/^https?:\/\//i.test(line)) {
-      const cleaned = sanitizeText(line);
+      const cleaned = stripInlineLabeledUrls(line);
       if (cleaned) {
         current._summaryLines.push(cleaned);
       }
@@ -1093,7 +1301,7 @@ function parseHnPublicSectionMeta(sectionText) {
   }
 
   for (const meta of byRank.values()) {
-    meta.summary = sanitizeText(meta._summaryLines.join(' '));
+    meta.summary = stripInlineLabeledUrls(meta._summaryLines.join(' '));
     delete meta._summaryLines;
   }
 
@@ -1213,17 +1421,19 @@ function parseHnChannel(blockText) {
         continue;
       }
 
-      const hnLineMatch = trimmed.match(/^HN(?:\s*討論)?\s*[:：]\s*(\S+)/i);
+      const hnLineMatch = trimmed.match(HN_DISCUSSION_PREFIX_RE);
       if (hnLineMatch) {
-        const u = sanitizeUrl(hnLineMatch[1]);
+        const u = extractFirstHttpUrl(hnLineMatch[1]);
         if (u) breakingHnUrls.add(u);
         continue;
       }
 
-      const srcLineMatch = trimmed.match(/^(?:來源|原文(?:連結)?)\s*[:：]\s*(\S+)/);
+      const srcLineMatch = trimmed.match(/^(?:來源|原文(?:連結)?|補讀)\s*[:：]\s*([\s\S]+)/);
       if (srcLineMatch) {
-        const u = sanitizeUrl(srcLineMatch[1]);
-        if (u) breakingSourceUrls.add(u);
+        if (!/^補讀\s*[:：]/.test(trimmed)) {
+          const u = extractFirstHttpUrl(srcLineMatch[1]);
+          if (u) breakingSourceUrls.add(u);
+        }
         continue;
       }
 
@@ -1258,28 +1468,36 @@ function parseHnChannel(blockText) {
     const pub = publicMetaByRank.get(rank);
 
     const originalTitle = entry.originalTitle || pub?.originalTitle || '';
-    const category =
-      entry.category && entry.category !== '其他'
-        ? entry.category
-        : pub?.category || entry.category || '其他';
+    const isFallbackCategory = (val) => !val || val === '其他' || val === '網路';
+    const rawCategory = !isFallbackCategory(entry.category)
+      ? entry.category
+      : !isFallbackCategory(pub?.category)
+        ? pub.category
+        : entry.category || pub?.category || '其他';
+    const category = normalizeHnCategory(rawCategory);
     const points = entry.points ?? deep?.points ?? pub?.points ?? null;
     const comments = entry.comments ?? deep?.comments ?? pub?.comments ?? null;
     const url = entry.url || pub?.url || '';
     const hnUrl = entry.hnUrl || deep?.hnUrl || pub?.hnUrl || '';
 
     const isDeepRead = Boolean(deep || (deepReadByRank.size === 0 && pubDeep));
-    const whyItMatters = isDeepRead ? deep?.whyItMatters || pubDeep?.whyItMatters || '' : '';
+    const whyItMatters = isDeepRead
+      ? stripInlineLabeledUrls(deep?.whyItMatters || pubDeep?.whyItMatters || entry.whyItMatters || '')
+      : '';
 
     let deepSummary = '';
     if (isDeepRead) {
-      const candidates = [deep?.summary || '', pubDeep?.summary || ''].filter(Boolean);
-      deepSummary = candidates.sort((a, b) => b.length - a.length)[0] || entry.summary;
+      const candidates = [deep?.summary || '', pubDeep?.summary || '']
+        .map((c) => stripInlineLabeledUrls(c))
+        .filter(Boolean);
+      deepSummary = candidates.sort((a, b) => b.length - a.length)[0] || stripInlineLabeledUrls(entry.summary);
     }
 
+    const cleanEntrySummary = stripInlineLabeledUrls(entry.summary);
     const summary =
-      isDeepRead && deepSummary && entry.summary === deepSummary
+      isDeepRead && deepSummary && cleanEntrySummary === deepSummary
         ? buildConciseSummaryFromDeep(deepSummary)
-        : entry.summary;
+        : cleanEntrySummary;
 
     // 若深讀摘要仍與首頁摘要相同，安全補入正文「為何值得看」以避免重複
     if (isDeepRead && deepSummary && deepSummary === summary && whyItMatters) {
