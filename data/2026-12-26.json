@@ -1,0 +1,1016 @@
+{
+  "date": "2026-12-26",
+  "title": "每日雷達｜2026-12-26",
+  "publishedAt": "2026-12-26 13:49（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-26 07:18（Asia/Taipei）",
+      "highlights": [
+        "週末結論：監管程序比口頭承諾更值得追蹤：台美港休市沒有新收盤。節後先區分晶片法案簽署、生效與細則三個階段，另留意新加坡司法程序；東京通膨回升不代表日本央行已再次升息。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "東京核心 CPI 升至 3.1%",
+          "summary": "日本統計局 12/25 公布，東京都區 12 月扣除生鮮食品 CPI 年增 3.1%，11 月為 2.8%；再剔除能源後年增 2.6%。 市場解讀：通膨回升值得留意，但這不是日本央行的利率決議。",
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040541437#page=1",
+          "meta": {
+            "sourceDomain": "e-stat.go.jp"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "先進晶片出口法案仍待正式落地",
+          "summary": "路透 12/25 梳理：川普在當地 12/24 表示將簽署國會通過的法案；截至截稿，尚未核實正式簽署、生效或具體執行細則。中央社另引述台灣業界指出，若合規審查拉長，出貨與庫存週轉可能受影響。 市場解讀：產品範圍、許可與時程，比政治表態更能判斷供應鏈影響。",
+          "url": "https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-congress-restrict-chinas-access-ai-chips-2026-12-25/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "AI 晶片通路合規：新加坡排定 Megaspeed 案程序",
+          "summary": "路透引述法院紀錄，新加坡預計 12/28 對 Megaspeed 提出涉及犯罪所得的指控；中央社 12/25 另轉述《紐約時報》對美超微相關通路的調查。指控與媒體調查都不等於定罪，也不等於 NVIDIA 遭起訴。 市場解讀：新程序提高終端客戶與通路合規的重要性；尚不能量化對晶片銷售的影響。",
+          "url": "https://www.reuters.com/world/asia-pacific/megaspeed-international-be-charged-singapore-court-monday-2026-12-24/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "日本內閣通過 151.7 兆日圓預算案",
+          "summary": "日本內閣 12/25 核定 2027 財年預算案；路透報導，一般會計約 151.7 兆日圓，規模創新高。這是內閣通過的政府案，不是已由國會完成審議。 市場解讀：支出擴張與未來債息成本都值得追蹤，不能單靠預算數字預測日圓方向。",
+          "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
+          "meta": {
+            "sourceDomain": "mof.go.jp"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "國泰金揭露法人金融 AI 代理的落地進度",
+          "summary": "中央社 12/25 報導，國泰金已開始將 AI 代理用於前線法人金融的資料準備等工作，並收集使用回饋。與 OpenAI 的長期策略合作是在 2026 年 4 月宣布，並非本日新簽約。 市場解讀：企業 AI 已進入部分工作流程；尚無可核實的收入或節省幅度。",
+          "url": "https://www.cna.com.tw/news/afe/202612250015.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "中國人行續作 2,000 億元人民幣一年期 MLF",
+          "summary": "12/25 操作規模為人民幣 2,000 億元；當月到期 4,000 億元，單看 MLF 淨回籠 2,000 億元；同月買斷式逆回購淨投放 2,000 億元。 市場解讀：兩項工具方向相反，不宜只憑 MLF 規模判斷全面收緊。",
+          "url": "https://www.xinhuanet.com/20261225/fed8ec6a719a445086324436cd8093fd/c.html",
+          "meta": {
+            "sourceDomain": "xinhuanet.com"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "聖誕交易日分化：日經與上證下跌，台美港休市",
+          "summary": "12/25 日經 225 收跌 0.61%，上證綜指收跌 0.73%；台、美、港股市沒有新收盤，12/24 報價仍是最新已完成交易日。 市場解讀：日中當日變動不能當成其他市場的收盤表現。",
+          "url": "https://apnews.com/article/stocks-markets-trade-japan-china-christmas-trump-479c58d8cc02b7e8fdba1d3caa8e09d1",
+          "meta": {
+            "sourceDomain": "apnews.com"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "荷蘭法院暫禁 Meta 在當地銷售智慧眼鏡",
+          "summary": "週末補追：阿姆斯特丹地方法院 12/24 公告臨時裁定，禁止 Meta 在荷蘭銷售該智慧眼鏡，並限制處理荷蘭居民錄影與將其用於 AI 訓練；Meta 表示將上訴。 市場解讀：爭議關鍵在旁觀者隱私與錄影提示，裁定範圍不是整個歐盟。",
+          "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden",
+          "meta": {
+            "sourceDomain": "rechtspraak.nl"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "週末結論：監管程序比口頭承諾更值得追蹤",
+          "summary": "台美港休市沒有新收盤。節後先區分晶片法案簽署、生效與細則三個階段，另留意新加坡司法程序；東京通膨回升不代表日本央行已再次升息。",
+          "url": "https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-by-congress-restrict-chinas-access-ai-chips-2026-12-25/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "未查到本報涵蓋市場在此區間有已確認的重大排定事件；台、美、港現貨股市週末無例行交易",
+          "summary": "未查到本報涵蓋市場在此區間有已確認的重大排定事件；台、美、港現貨股市週末無例行交易。下一個已知個案時點是 12/28 Megaspeed 新加坡法院程序（超出未來 24 小時）。",
+          "url": "https://www.nyse.com/trade/hours-calendars",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "nyse.com"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-26 07:34（Asia/Taipei）",
+      "highlights": [
+        "Epic 限免《DEATHLOOP》到今晚跨日 00:00。",
+        "《燕雲十六聲》江南免費擴充已上線，主舞台是宋代杭州。",
+        "《流亡黯道 2》符合資格的帳號可從遊戲內商店領取節慶寶箱。",
+        "《Pokémon GO》跨年活動 12/29 10:00 開始；交換上限調整隔天才生效。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7",
+            "game-8",
+            "game-9"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-14"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-10",
+            "game-11",
+            "game-12",
+            "game-13"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《暗黑破壞神 IV》：今日無重大更新",
+          "summary": "所查暴雪新聞與更新檔公告，近 24 小時未見新增重大版本、Hotfix、PTR 或賽季消息。",
+          "url": "https://news.blizzard.com/en-us/feed/diablo-4",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《英雄聯盟》：今日無重大更新",
+          "summary": "所查 Riot 遊戲與賽事公告未見近 24 小時重大新增；26.24 仍是官方列出的 2026 年最後一個正式版本。",
+          "url": "https://www.leagueoflegends.com/en-us/news/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "新作／發表",
+          "title": "《Cat Over Here!》12/25 登上 PlayStation",
+          "summary": "美區 PlayStation Store 確認 PS5 版 12/25 上市。這款 3D 找物遊戲讓玩家在黑白工廠探索，找出藏起來的 100 隻貓；未採用美區售價代表台灣。",
+          "url": "https://store.playstation.com/en-us/concept/10020280/",
+          "meta": {
+            "sourceDomain": "store.playstation.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "新作／發表",
+          "title": "《WHITE ALBUM2 Visual Enhanced》公開重製版訪談",
+          "summary": "《Fami 通》新訪談談到首度多語化及將廣播劇 CD、小說等既有內容整合進新版的過程；上市日仍為 2027/3/25，並非今天才宣布發售。",
+          "url": "https://www.famitsu.com/article/202612/98189",
+          "meta": {
+            "sourceDomain": "famitsu.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "新作／發表",
+          "title": "《空洞騎士：絲之歌》第二個免費擴充預定 2027 年",
+          "summary": "週末補追：Team Cherry 12/22 官方公布《Steelslayer》將加入 Sharpe、新頭目與新工具；對玩家免費，尚未公布確切日期。",
+          "url": "https://www.teamcherry.com.au/blog/holiday2026",
+          "meta": {
+            "sourceDomain": "teamcherry.com.au"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "免費內容",
+          "title": "Epic 限免《DEATHLOOP》，12/27 00:00 截止",
+          "summary": "Epic Games Store 的 PC 版《DEATHLOOP》台北時間 12/27 00:00 前免費領取，領取後保留在遊戲庫；這是 24 小時限免，不是免費試玩。",
+          "url": "https://store.epicgames.com/p/deathloop",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "updates",
+          "sectionTitle": "免費內容",
+          "title": "《流亡黯道 2》送符合資格帳號一個節慶寶箱",
+          "summary": "週末補追：公告發布日之前建立的帳號，每帳號限領一次；在遊戲內開啟商店即可觸發領取。官方 Steam 公告列截止為台北時間 2027/1/8 18:00；這不是新賽季。",
+          "url": "https://store.steampowered.com/news/app/2694490/view/295712334915045369",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《燕雲十六聲》免費江南擴充登場",
+          "summary": "網易確認江南擴充於 12/25（UTC）全球免費推出，主舞台是宋代杭州，包含新劇情與可切換型態的棍系武器；台港澳官網同步列出 2.5.2 版本公告。",
+          "url": "https://www.neteasegames.com/news/WhereWindsMeet/20261223/43512_1323710.html",
+          "meta": {
+            "sourceDomain": "neteasegames.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《Crab Game》Steam 同時上線創歷史新高",
+          "summary": "SteamDB 記錄《Crab Game》在 12/25 達 84,732 名同時在線玩家，創該作紀錄。這是單一平台的同時在線峰值，不是下載或銷售量。",
+          "url": "https://steamdb.info/app/1782210/charts/",
+          "meta": {
+            "sourceDomain": "steamdb.info"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/26 12:00｜《Faaast Penguin》跨年森巴開跑",
+          "summary": "官方排定限時 A Samba New Year 自台北時間 12/26 12:00 開始。",
+          "url": "https://faaast-penguin.com/en/news/14776/",
+          "meta": {
+            "sourceDomain": "faaast-penguin.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/27 03:00｜《流亡黯道 2》卡魯城堡事件",
+          "summary": "按開發團隊公告，台北時間 12/27 03:00 控制指定卡魯堡壘的一方可使用活動武器；具體效果未公開。",
+          "url": "https://pathofexile2.com/news/24689",
+          "meta": {
+            "sourceDomain": "pathofexile2.com"
+          }
+        },
+        {
+          "id": "game-12",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/29 10:00｜《Pokémon GO》新年 2027 活動",
+          "summary": "台灣時間 12/29 10:00 開始；亮晶晶寶可夢保證交換上限由 45 提至 55，要到 12/30 02:00 才生效。",
+          "url": "https://pokemongo.com/zh-Hant/news/new-years-2027",
+          "meta": {
+            "sourceDomain": "pokemongo.com"
+          }
+        },
+        {
+          "id": "game-13",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/31 22:59｜《Final Fantasy XIV》星芒祭截止",
+          "summary": "依國際版官方公告換算台北時間；起始任務要求角色至少 15 級。",
+          "url": "https://na.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td",
+          "meta": {
+            "sourceDomain": "na.finalfantasyxiv.com"
+          }
+        },
+        {
+          "id": "game-14",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《燕雲十六聲》",
+          "summary": "《燕雲十六聲》江南：適合喜歡武俠開放世界、想探索水城和試新武器的玩家。主要取捨是大型線上開放世界的探索投入；若只想要短篇、線性體驗，這不是最省時間的選擇。",
+          "url": "https://www.neteasegames.com/news/WhereWindsMeet/20261223/43512_1323710.html",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "neteasegames.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-26 07:42（Asia/Taipei）",
+      "highlights": [
+        "Freenet 1.0 發布，承諾維持應用相容：Freenet 由節點分攤頻寬、儲存和運算以承載應用，不必由開發者維護中央伺服器。團隊承諾 1.0 之後維持既有合約相容，也說明網路仍屬實驗階段。",
+        "騰訊混元公開 Hy4.1 Flash 權重：官方儲存庫稱模型總參數 2,200 億、每個 token 啟用 120 億，支援文字及圖片輸入、文字輸出與最長 100 萬 token 上下文。團隊同時發布原版與 INT4 量化權重；規格為官方說法。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-1",
+            "hn-19"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-1",
+            "hn-5",
+            "hn-6",
+            "hn-19",
+            "hn-25"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "Freenet 1.0 發布，承諾維持應用相容",
+          "originalTitle": "Freenet 1.0",
+          "category": "網路及其他",
+          "points": 584,
+          "comments": 186,
+          "summary": "Freenet 由節點分攤頻寬、儲存和運算以承載應用，不必由開發者維護中央伺服器。",
+          "deepSummary": "Freenet 由節點分攤頻寬、儲存和運算以承載應用，不必由開發者維護中央伺服器。團隊承諾 1.0 之後維持既有合約相容，也說明網路仍屬實驗階段。",
+          "whyItMatters": "對想長期營運去中心化應用的人，相容性承諾比版本號更有意義。",
+          "url": "https://freenet.org/about/news/freenet-1-0/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052051",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "freenet.org"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "電話問世 150 年",
+          "originalTitle": "150 Years of the Telephone",
+          "category": "硬體",
+          "points": 20,
+          "comments": 2,
+          "summary": "IEEE Spectrum 以電話發展 150 週年為主題回顧通訊史。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
+          "hnUrl": "https://news.ycombinator.com/item?id=51054657",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "spectrum.ieee.org"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "Ask HN：2026 年你讀了哪些小說？",
+          "originalTitle": "Ask HN: What fiction books have you been reading in 2026?",
+          "category": "網路及其他",
+          "points": 69,
+          "comments": 155,
+          "summary": "社群徵集今年讀過的小說與書單。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51053147",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053147",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "太空人平安夜出艙維修國際太空站",
+          "originalTitle": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
+          "category": "科學",
+          "points": 89,
+          "comments": 1,
+          "summary": "《華盛頓郵報》標題報導太空站維修出艙任務。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052363",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "washingtonpost.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "由會員共同治理的 AI 推論服務",
+          "originalTitle": "Inference Cooperative",
+          "category": "AI／LLM／Agent",
+          "points": 263,
+          "comments": 96,
+          "summary": "Inference Cooperative 的文件說明，會員按浮動級距繳費，取得聊天和程式 API 存取。",
+          "deepSummary": "Inference Cooperative 的文件說明，會員按浮動級距繳費，取得聊天和程式 API 存取。共用基礎設施由會員共同治理，專案由非營利組織 Metagov 提供財務贊助。",
+          "whyItMatters": "值得比較的是誰能決定服務政策，以及合作社與模型供應商各自負責什麼。",
+          "url": "https://docs.inference.coop/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51050669",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "docs.inference.coop"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "作者用 Rust 重寫 Ruby 編譯器 Natalie",
+          "originalTitle": "I Built a Ruby Compiler",
+          "category": "軟體開發",
+          "points": 72,
+          "comments": 51,
+          "summary": "Natalie 是 Ruby 的預先編譯器；作者描述由 C++ 改寫成 Rust，並列出可載入的 RubyGems、Bundler、Rack 等元件。",
+          "deepSummary": "Natalie 是 Ruby 的預先編譯器；作者描述由 C++ 改寫成 Rust，並列出可載入的 RubyGems、Bundler、Rack 等元件。相容性仍在改善，效能數字是作者測試。",
+          "whyItMatters": "動態語言如何兼顧預先編譯及既有套件相容，比重寫本身更實用。",
+          "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053272",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "mpov.timmorgan.org"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "Hyperbox：跨 Linux、macOS、Windows 的郵件客戶端",
+          "originalTitle": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+          "category": "軟體開發",
+          "points": 83,
+          "comments": 29,
+          "summary": "專案主打跨平台與快速操作，未測量速度。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/daedlock/hyperbox",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053511",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "大型望遠鏡圓頂首次完成半圈旋轉",
+          "originalTitle": "World's largest telescope dome perform its first half-turn",
+          "category": "科學",
+          "points": 52,
+          "comments": 8,
+          "summary": "報導標題記錄望遠鏡圓頂的一項旋轉測試里程碑。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912",
+          "hnUrl": "https://news.ycombinator.com/item?id=51051998",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nautil.us"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "後千禧數學問題（一）",
+          "originalTitle": "Post-Millennium Problem 1",
+          "category": "科學",
+          "points": 78,
+          "comments": 27,
+          "summary": "John Baez 的數學問題系列文章。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51049767",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "johncarlosbaez.wordpress.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "〈一個時代結束了〉",
+          "originalTitle": "End of an Era",
+          "category": "網路及其他",
+          "points": 36,
+          "comments": 8,
+          "summary": "個人部落格文章；標題未交代具體對象。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+          "hnUrl": "https://news.ycombinator.com/item?id=51054158",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "highcaffeinecontent.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "圖文電視博物館",
+          "originalTitle": "The Teletext Museum",
+          "category": "網路及其他",
+          "points": 39,
+          "comments": 11,
+          "summary": "以 Teletext 圖文電視為主題的線上博物館。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://teletext.mb21.co.uk/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51048642",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "teletext.mb21.co.uk"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "重現 EIM-1 婚禮對準事件",
+          "originalTitle": "Recreation of the EIM-1 wedding alignment incident",
+          "category": "網路及其他",
+          "points": 27,
+          "comments": 22,
+          "summary": "作品以重現題名中的 EIM-1 事件為主，背景未核實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://heartofthelake.art/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053701",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "heartofthelake.art"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "《穴居人腦袋的開發者》（2022）",
+          "originalTitle": "The Grug Brained Developer (2022)",
+          "category": "軟體開發",
+          "points": 554,
+          "comments": 181,
+          "summary": "2022 年舊文重新上榜，主題是軟體開發經驗。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://grugbrain.dev/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51049398",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "grugbrain.dev"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "Show HN：Rogue，開放權重模型編輯專案",
+          "originalTitle": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+          "category": "AI／LLM／Agent",
+          "points": 55,
+          "comments": 7,
+          "summary": "專案題名描述不使用拒答向量的模型編輯方法。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/italianconcerto/roguelm",
+          "hnUrl": "https://news.ycombinator.com/item?id=51051890",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "一套新的 KDE 設計系統提案",
+          "originalTitle": "A proposal for a new KDE design system",
+          "category": "軟體開發",
+          "points": 80,
+          "comments": 42,
+          "summary": "這是 KDE 介面樣式提案，不代表已採用。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51046184",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "thelibre.news"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "有挑戰性的程式開發練習（2019）",
+          "originalTitle": "Challenging projects every programmer should try (2019)",
+          "category": "軟體開發",
+          "points": 103,
+          "comments": 54,
+          "summary": "2019 年舊文重新上榜，主題是程式設計實作題目。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://austinhenley.com/blog/challengingprojects.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052301",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "austinhenley.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "NixOS 使用者回報筆電疑似遭植入後門",
+          "originalTitle": "Found a backdoor on my NixOS laptop",
+          "category": "資安",
+          "points": 487,
+          "comments": 380,
+          "summary": "論壇貼文描述單一使用者的發現，未核實是發行版層級事件。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+          "hnUrl": "https://news.ycombinator.com/item?id=51050196",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "discourse.nixos.org"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "Ask HN：退出資料使用後，Claude 互動是否仍被用於建立 RL 環境？",
+          "originalTitle": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "category": "AI／LLM／Agent",
+          "points": 234,
+          "comments": 162,
+          "summary": "這是社群提問，不是 Anthropic 資料使用方式已獲證實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51050528",
+          "hnUrl": "https://news.ycombinator.com/item?id=51050528",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "騰訊混元公開 Hy4.1 Flash 權重",
+          "originalTitle": "Hy4.1 Flash",
+          "category": "AI／LLM／Agent",
+          "points": 90,
+          "comments": 10,
+          "summary": "官方儲存庫稱模型總參數 2,200 億、每個 token 啟用 120 億，支援文字及圖片輸入、文字輸出與最長 100 萬 token 上下文。",
+          "deepSummary": "官方儲存庫稱模型總參數 2,200 億、每個 token 啟用 120 億，支援文字及圖片輸入、文字輸出與最長 100 萬 token 上下文。團隊同時發布原版與 INT4 量化權重；規格為官方說法。",
+          "whyItMatters": "評估部署時，要分開看總參數、啟用參數與量化版本，不只看最大上下文。",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053113",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "英格蘭為什麼有綠帶？",
+          "originalTitle": "Why does England have green belts?",
+          "category": "網路及其他",
+          "points": 28,
+          "comments": 24,
+          "summary": "文章從英格蘭綠帶政策切入討論都市規劃。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://worksinprogress.co/issue/why-does-england-have-green-belts/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052555",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "worksinprogress.co"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "HN 討論：Anthropic 員工談 Opus 5.6 對規則的敏感度",
+          "originalTitle": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+          "category": "AI／LLM／Agent",
+          "points": 135,
+          "comments": 85,
+          "summary": "HN 標題轉述社群貼文，未核實發言上下文或模型整體表現。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053188",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "Show HN：用手邊 Technic 套件嘗試新組法",
+          "originalTitle": "Show HN: Rejigged - New Designs from Technic sets you already own",
+          "category": "網路及其他",
+          "points": 61,
+          "comments": 16,
+          "summary": "Rejigged 主打用現有 Technic 套件組出新設計。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://rejigged.app/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51051252",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "rejigged.app"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "伯恩斯坦談「何謂旋律？」（影片）",
+          "originalTitle": "Leonard Bernstein – What is a Melody? [video]",
+          "category": "網路及其他",
+          "points": 30,
+          "comments": 5,
+          "summary": "音樂教育影片的主題是旋律。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.youtube.com/watch?v=rytQgMhjh5I",
+          "hnUrl": "https://news.ycombinator.com/item?id=51051835",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "youtube.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "C-Portify：USB-B 改接 USB-C 的轉換套件",
+          "originalTitle": "C-Portify: USB-B to USB-C conversion kit",
+          "category": "硬體",
+          "points": 101,
+          "comments": 19,
+          "summary": "GitHub 專案主題是 USB-B 到 USB-C 的硬體轉換。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/1c3d1v3r/C-Portify",
+          "hnUrl": "https://news.ycombinator.com/item?id=51047663",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "Google 如何用 ADK 與 MCP 建資料中心供應鏈 AI 平台",
+          "originalTitle": "How Google builds a data center supply chain AI platform with ADK and MCP",
+          "category": "AI／LLM／Agent",
+          "points": 33,
+          "comments": 1,
+          "summary": "Google 描述用 ADK 協調代理、以 MCP 接工具，並把資料表、時間快照及查詢規則寫成可版本化的資料契約。",
+          "deepSummary": "Google 描述用 ADK 協調代理、以 MCP 接工具，並把資料表、時間快照及查詢規則寫成可版本化的資料契約。採購與成本分析因此能引用同一套可追溯資料。",
+          "whyItMatters": "把口徑放進可稽核規則，而不是讓模型臨時決定指標定義，值得借鏡。",
+          "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51051727",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "developers.googleblog.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "/visualize：開源視覺化技能",
+          "originalTitle": "/visualize (open-source skill to visualize anything)",
+          "category": "軟體開發",
+          "points": 59,
+          "comments": 11,
+          "summary": "專案主打視覺化，未驗證支援範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://aaryan1524.github.io/Visualize/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053961",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "aaryan1524.github.io"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "什麼才算量子程式語言？",
+          "originalTitle": "What makes a quantum programming language?",
+          "category": "軟體開發",
+          "points": 36,
+          "comments": 8,
+          "summary": "文章從程式語言設計角度討論「量子」的定義。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://abhamra.com/blog/what-makes-a-quantum-pl/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052017",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "abhamra.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "Jev 1.16",
+          "originalTitle": "Jev 1.16",
+          "category": "軟體開發",
+          "points": 127,
+          "comments": 70,
+          "summary": "首頁收錄 Jev 1.16 版本文章，未讀變更清單。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://typesafe.ai/blog/jev-1-16",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052794",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "typesafe.ai"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "能連實體數據機的 V.92 軟體數據機與 BBS",
+          "originalTitle": "A V.92 software modem that connects to real modems, plus the BBS",
+          "category": "硬體",
+          "points": 34,
+          "comments": 9,
+          "summary": "專案以 V.92 互通及 BBS 連線為主題，未驗證設備相容性。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/D-Modem",
+          "hnUrl": "https://news.ycombinator.com/item?id=51048204",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "Ladybird 2026.52.0 Alpha 改善密碼管理器",
+          "originalTitle": "Ladybird 2026.52.0 (alpha); password manager improvements, among others",
+          "category": "軟體開發",
+          "points": 116,
+          "comments": 41,
+          "summary": "發布標題列有密碼管理改善；仍為 Alpha，未逐項檢查變更。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+          "hnUrl": "https://news.ycombinator.com/item?id=51049698",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        }
+      ]
+    }
+  }
+}

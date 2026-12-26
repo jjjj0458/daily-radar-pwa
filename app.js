@@ -1406,7 +1406,8 @@ function createHnCard(item, options = {}) {
 const NO_UPDATE_PLACEHOLDER_RE =
   /(?:今日|今天|近\s*24\s*小時)?(?:無重大更新|今日無更新|暫無重大更新|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大|沒有值得列入|不以未確認消息)/;
 
-const HIGHLIGHT_DROP_PREFIX_RE = /^(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原文(?:連結)?)\s*[:：]/i;
+const HIGHLIGHT_LABELED_URL_RE = /^(?:HN\s+討論(?:連結)?|[^\s:：]{1,18})\s*[:：]\s*https?:\/\//i;
+const HIGHLIGHT_BARE_URL_RE = /^https?:\/\//i;
 const HIGHLIGHT_LEADING_NUMBER_RE = /^(?:\d+[\.、\)]|#\d+)\s*/;
 
 /**
@@ -1428,19 +1429,19 @@ function isPlaceholderItem(item) {
 }
 
 /**
- * 過濾 highlights 中的純網址、HN／來源／原文行或無更新占位文字
+ * 過濾 highlights 中的純「標籤：https?://...」行、純裸網址行或無更新占位文字
  * @param {string} line
  */
 function isUsefulHighlightLine(line) {
   if (!line || typeof line !== 'string') return false;
   const trimmed = line.trim().replace(/^[•・\-]\s*/, '');
   if (!trimmed) return false;
-  if (HIGHLIGHT_DROP_PREFIX_RE.test(trimmed) || /^https?:\/\//i.test(trimmed)) {
+  if (HIGHLIGHT_LABELED_URL_RE.test(trimmed) || HIGHLIGHT_BARE_URL_RE.test(trimmed)) {
     return false;
   }
   if (NO_UPDATE_PLACEHOLDER_RE.test(trimmed)) return false;
   const normalized = trimmed.replace(HIGHLIGHT_LEADING_NUMBER_RE, '').trim();
-  if (!normalized || HIGHLIGHT_DROP_PREFIX_RE.test(normalized) || /^https?:\/\//i.test(normalized)) {
+  if (!normalized || HIGHLIGHT_LABELED_URL_RE.test(normalized) || HIGHLIGHT_BARE_URL_RE.test(normalized)) {
     return false;
   }
   return true;

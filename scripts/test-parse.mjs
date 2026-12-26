@@ -60,7 +60,7 @@ const FORBIDDEN_HIGHLIGHT_NUMBERING_RE = /^(?:[•・\-]\s*|\d+[\.、\)]\s*|#\d+
 const FORBIDDEN_HIGHLIGHT_URL_RE = /https?:\/\//i;
 const FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE = /(?:沒有值得列入|不以未確認消息|今日無重大更新|暫無重大更新)/;
 const FORBIDDEN_INLINE_LABELED_URL_RE =
-  /(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原文(?:連結)?|時間[／/]補充來源|圖片)\s*[:：]\s*https?:\/\//i;
+  /(?:HN\s+討論(?:連結)?|[^\s:：｜|]{1,18})\s*[:：]\s*https?:\/\//i;
 const FORBIDDEN_HN_META_RESIDUE_RE =
   /(?:｜.*\b(?:Points?|Comments?)\b|\b\d+\s*(?:Points?|Comments?)(?:[。\.；;｜\s]|$)|\b(?:Points?|Comments?)\s*[:：]?\s*\d+(?:[。\.；;｜\s]|$)|^｜|｜$)/i;
 const PUBLISHED_AT_RE = /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})/;
@@ -262,11 +262,14 @@ function main() {
   const latestDay = checkedDates.get(indexData.latest);
   if (latestDay?.channels?.market?.items) {
     for (const item of latestDay.channels.market.items) {
-      assert(
-        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.summary || '') &&
-          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.summary || ''),
-        `${indexData.latest}.market (${item.id}) summary 殘留裸網址：${item.summary}`
-      );
+      for (const field of ['title', 'summary', 'whyItMatters', 'deepSummary']) {
+        const val = item[field];
+        if (!val) continue;
+        assert(
+          !FORBIDDEN_INLINE_LABELED_URL_RE.test(val) && !FORBIDDEN_HIGHLIGHT_URL_RE.test(val),
+          `${indexData.latest}.market (${item.id}) ${field} 殘留裸網址：${val}`
+        );
+      }
     }
   }
   if (latestDay?.channels?.game) {
@@ -276,11 +279,14 @@ function main() {
       `${indexData.latest} 遊戲頻道缺少 highlights`
     );
     for (const item of latestGame.items || []) {
-      assert(
-        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.summary || '') &&
-          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.summary || ''),
-        `${indexData.latest}.game (${item.id}) summary 殘留裸網址：${item.summary}`
-      );
+      for (const field of ['title', 'summary', 'whyItMatters', 'deepSummary']) {
+        const val = item[field];
+        if (!val) continue;
+        assert(
+          !FORBIDDEN_INLINE_LABELED_URL_RE.test(val) && !FORBIDDEN_HIGHLIGHT_URL_RE.test(val),
+          `${indexData.latest}.game (${item.id}) ${field} 殘留裸網址：${val}`
+        );
+      }
     }
   }
   if (latestDay?.channels?.hn?.items) {
@@ -320,6 +326,11 @@ function main() {
     );
 
     for (const item of latestHnItems) {
+      assert(
+        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.title || '') &&
+          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.title || ''),
+        `${latestDate}.hn (${item.id}) title 殘留內嵌網址或標籤：${item.title}`
+      );
       assert(
         !FORBIDDEN_HN_META_RESIDUE_RE.test(item.summary || ''),
         `${latestDate}.hn (${item.id}) summary 殘留未解析之分隔符或 Points/Comments 資訊：${item.summary}`
