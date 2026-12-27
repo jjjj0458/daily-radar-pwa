@@ -1,0 +1,1017 @@
+{
+  "date": "2026-12-27",
+  "title": "每日雷達｜2026-12-27",
+  "publishedAt": "2026-12-27 08:35（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-27 07:22（Asia/Taipei）",
+      "highlights": [
+        "週末結論：看交付與政策落地，不把假期舊收盤當新行情：中國 AI 加速卡採購仍待簽約與交付，工業部署也不等於新增訂單。台美港復市前以各市場最後正式收盤為基準。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-9",
+            "market-10",
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-8"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "燧原擬擴大供應騰訊系 AI 加速卡",
+          "summary": "12/26 上交所披露，燧原擬與騰訊系企業簽署補充協議，按訂單安排 2027、2028 年交付指定型號加速卡及模組。仍屬擬議安排，不等於已簽署、出貨或認列收入。 中國雲端算力採購有了可追蹤的在地供應時程；後續看股東會、簽約及實際交付。",
+          "url": "https://www.cfi.net.cn/p20261225002710.html",
+          "meta": {
+            "sourceDomain": "cfi.net.cn"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "中國工信部公布 2027 工業重點",
+          "summary": "12/26 中國工信部把推廣 AI 終端消費應用、建立維持製造業合理比重的投入機制列為工作方向。會議部署不是已落地的補貼辦法，也沒有公司訂單數字。 後續觀察實施細則和採購，才能判斷是否帶來新增需求。",
+          "url": "https://www.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html",
+          "meta": {
+            "sourceDomain": "miit.gov.cn"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股聖誕前半日收高，休市前基準不變",
+          "summary": "12/24 紐約半日市收盤（台北 12/25 凌晨），道瓊漲 0.86%、標普 500 漲 0.71%、那斯達克綜合漲 0.63%。路透指出，科技權值股與美中貿易休戰延長消息支撐市場；12/25 無新的美股收盤。 貿易休戰不代表先進 AI 晶片限制放寬，兩者需分開追蹤。",
+          "url": "https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "經濟部長：部分台灣高科技訂單能見度到 2029 年",
+          "summary": "龔明鑫 12/25 受訪稱，部分高科技業者的訂單能見度已到 2029 年，且有企業預訂 2030 年後的土地。這是部長轉述的產業觀察，不是企業財測、已公開的合約或收入。 供應鏈後續仍要看建廠、供電，以及產能何時轉成實際出貨。",
+          "url": "https://www.cna.com.tw/news/afe/202612250222.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "威剛：通路記憶體報價鬆動，原廠仍硬挺",
+          "summary": "威剛董事長陳立白表示，年底通路報價轉弱，但原廠價格仍有支撐；他預期 DRAM 供應吃緊可能延續到 2030 年。這是公司主管的看法，不是市場共識或確定缺貨期限。 原廠合約價與通路現貨價可能分歧，不能用單一價格推定整體需求或供給。",
+          "url": "https://www.moneylink.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6402425001",
+          "meta": {
+            "sourceDomain": "moneylink.com.tw"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "晶豪科確認部分資料外洩，影響待查",
+          "summary": "晶豪科 12/26 公告部分資訊系統遭攻擊。公司表示目前營運正常，初步評估未見財務與業務重大影響；資料內容及影響程度仍在釐清。",
+          "url": "https://www.cna.com.tw/news/afe/202612260127.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股假前最後收盤：恆指收 22,697.41 點",
+          "summary": "恆指 12/24 上漲 0.46%，收在 22,697.41 點。12/25 休市，週末沒有新收盤，復市後才有可比較的新交易日。",
+          "url": "https://www.xinhuanet.com/20261224/417a578e6fe8444996f6326ef3001923/c.html",
+          "meta": {
+            "sourceDomain": "xinhuanet.com"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "週末結論：看交付與政策落地，不把假期舊收盤當新行情",
+          "summary": "中國 AI 加速卡採購仍待簽約與交付，工業部署也不等於新增訂單。台美港復市前以各市場最後正式收盤為基準。",
+          "url": "https://www.cfi.net.cn/p20261225002710.html",
+          "meta": {
+            "sourceDomain": "cfi.net.cn"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "本次查證未發現有明確時間、落在截點後 24 小時內的台美港主要市場或總經事件",
+          "summary": "本次查證未發現有明確時間、落在截點後 24 小時內的台美港主要市場或總經事件。",
+          "url": "",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": ""
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "12/28 07:50（台北時間）日本銀行公布 12/17–18 貨幣政策會議意見摘要",
+          "summary": "12/28 07:50（台北時間）日本銀行公布 12/17–18 貨幣政策會議意見摘要。",
+          "url": "https://www.boj.or.jp/en/about/calendar",
+          "meta": {
+            "time": "24 小時窗口之後",
+            "sourceDomain": "boj.or.jp"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "新加坡法院排定 Megaspeed 涉犯罪所得案",
+          "summary": "新加坡法院排定 Megaspeed 涉犯罪所得案。該案不是 NVIDIA 被起訴，也不代表已定罪。",
+          "url": "https://www.reuters.com/world/asia-pacific/megaspeed-international-be-charged-singapore-court-monday-2026-12-24/",
+          "meta": {
+            "time": "12/28",
+            "sourceDomain": "reuters.com"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-27 07:32（Asia/Taipei）",
+      "highlights": [
+        "Epic PC 限免換成《UNBEATABLE》，今晚跨日 00:00 前可領。",
+        "想揪 4–6 人開黑，《變聲狼人殺》把猜身分變成比誰能用原聲仿出變聲效果。",
+        "VRChat 本週末有《超時空輝夜姬！》聯動，下一場跨年演出排在 1/1 中午。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7",
+            "game-8"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-13"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-9",
+            "game-10",
+            "game-11",
+            "game-12"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《暗黑破壞神 IV》今日無重大更新",
+          "summary": "暴雪新聞與更新檔說明未見近 24 小時新增重大版本、Hotfix、PTR 或賽季消息；官方更新檔所列最新版本仍是 12/15 的 3.3.1。",
+          "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《英雄聯盟》今日無重大更新",
+          "summary": "Riot 遊戲與賽事公告未見近 24 小時新增重大更新；26.24 仍是官方公布的 2026 年最後一個正式版本。",
+          "url": "https://www.leagueoflegends.com/en-sg/news/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "新作／發表",
+          "title": "《變聲狼人殺》Steam 新上架",
+          "summary": "週末補追：支援 4–6 人連線。所有人朗讀同一段台詞，只有偽裝者要用原聲模仿變聲效果；比對錄音後投票。",
+          "url": "https://store.steampowered.com/app/5684340/%E5%8F%98%E5%A3%B0%E7%8B%BC%E4%BA%BA%E6%9D%80/",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "新作／發表",
+          "title": "《女神異聞錄 4 Revival》先公開雪天曲目",
+          "summary": "週末補追：SEGA／Atlus 於 12/25 先行公開重製版雪天曲目與歌詞影片；遊戲仍預定 2027/2/18 發售，這次不是試玩版或提前上市。",
+          "url": "https://prtimes.com/main/html/rd/p/000007947.000005397.html",
+          "meta": {
+            "sourceDomain": "prtimes.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "產業",
+          "title": "《星際公民》年末開發信交代 2027 規劃",
+          "summary": "週末補追：Cloud Imperium Games 年末信回顧 Alpha 5.0 的行星地形與伺服器技術，並把 Stanton、Pyro 的地形升級列入 2027 年規劃。這是開發方向，不是已實裝內容。",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/21505-Letter-From-The-Chairman",
+          "meta": {
+            "sourceDomain": "robertsspaceindustries.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "Epic PC 限免《UNBEATABLE》，到 12/28 00:00",
+          "summary": "Epic 節慶限免已換成《UNBEATABLE》。台北時間 12/28 00:00 前可免費領取並保留；這款節奏冒險用兩個按鍵打拍子。",
+          "url": "https://www.4gamers.com.tw/news/detail/84215/unbeatable-is-free-to-keep-on-egs-for-24hr",
+          "meta": {
+            "sourceDomain": "4gamers.com.tw"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "Epic 手機版限免《Calico》",
+          "summary": "週末補追：Epic 的 Android 版《Calico》可免費領到台北時間 2027/1/1 00:00。這是經營貓咪咖啡館的模擬遊戲；iOS 有地區限制，不把 Android 檔期當作台灣 iOS 也能領。",
+          "url": "https://store.epicgames.com/p/calico-android-83faf9",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "updates",
+          "sectionTitle": "活動",
+          "title": "《超時空輝夜姬！》VRChat 聯動登場",
+          "summary": "VRChat 官方公告的角色演出排在 12/26 20:00 台北時間，並為活動開放專用虛擬舞台。演出時段已過，不列為還能參加的活動。",
+          "url": "https://steamcommunity.com/app/438100?l=english",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/29 10:00｜《Pokémon GO》新年活動開始",
+          "summary": "台灣時間 12/29 10:00 起有新年活動；亮晶晶寶可夢保證交換上限由 45 提升至 55，要到 12/30 02:00 才生效。",
+          "url": "https://pokemongo.com/zh-Hant/news/new-years-2027",
+          "meta": {
+            "sourceDomain": "pokemongo.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/31 10:00｜《PUBG》金蛋活動截件",
+          "summary": "官方規則列 PC 與家機版活動提交窗口至台北時間 12/31 10:00。",
+          "url": "https://pubg.com/static/guide-2026goldenegg/submission/PUBG_2026GOLDENEGG_Event_Submission_zh-tw.pdf#page=2",
+          "meta": {
+            "sourceDomain": "pubg.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/31 22:59｜《Final Fantasy XIV》國際版星芒祭截止",
+          "summary": "國際版活動換算台北時間於 12/31 22:59 截止；進入活動任務需要角色至少 15 級。",
+          "url": "https://na.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td",
+          "meta": {
+            "sourceDomain": "na.finalfantasyxiv.com"
+          }
+        },
+        {
+          "id": "game-12",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/1 12:40｜VRChat 跨年演出",
+          "summary": "VRChat 官方排定 bbno$ 與特別來賓 Ironmouse 在台北時間 1/1 中午登場；可由 PC、支援的頭顯或行動版參加。",
+          "url": "https://steamcommunity.com/app/438100?l=english",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-13",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《變聲狼人殺》",
+          "summary": "《變聲狼人殺》：適合已湊齊 4–6 人、喜歡玩聲音表演和推理的朋友。需要麥克風和固定人數，不適合想單人玩或臨時配對的人。",
+          "url": "https://store.steampowered.com/app/5684340/%E5%8F%98%E5%A3%B0%E7%8B%BC%E4%BA%BA%E6%9D%80/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "store.steampowered.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-27 07:48（Asia/Taipei）",
+      "highlights": [
+        "Proxmox VE 主機權限升級漏洞：NVD 收錄 CVE-2026-157312，影響 Proxmox VE 的 spiceterm 3.4.3 之前版本；有主控台使用權限的帳號可能取得更高的主機權限。管理者應核對套件版本與原廠更新。",
+        "研究：病患反覆質疑後，聊天模型較難維持安全建議：研究團隊用 30 個模擬情境測試聊天模型，在臨床條件不變時逐步增加病患的反對。哈佛醫學院的研究說明指出，到多輪對話末期只有 17% 仍符合安全指引；此比例描述實驗結果，不是真實病人的發生率。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-8",
+            "hn-27"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-1",
+            "hn-4",
+            "hn-10",
+            "hn-15",
+            "hn-27"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "筆電可執行的開放權重模型，平均晚約 11 個月追上前沿表現",
+          "originalTitle": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+          "category": "AI／LLM／Agent",
+          "points": 702,
+          "comments": 296,
+          "summary": "Epoch AI 以 ECI 指標比較 2024 年以來在 48 GB 筆電可執行的開放權重模型與過去的前沿模型，平均追趕時間為 11.2 個月。研究也在 48 GB MacBook Pro 試跑三個高分模型的程式代理任務；差距因任務而異，不能把 11 個月當成所有能力的固定規律。",
+          "deepSummary": "Epoch AI 以 ECI 指標比較 2024 年以來在 48 GB 筆電可執行的開放權重模型與過去的前沿模型，平均追趕時間為 11.2 個月。研究也在 48 GB MacBook Pro 試跑三個高分模型的程式代理任務；差距因任務而異，不能把 11 個月當成所有能力的固定規律。 為什麼值得看：選本機模型時，可用任務實測與硬體成本判斷是否足夠，不必只看單一總榜。",
+          "whyItMatters": "",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "hnUrl": "https://news.ycombinator.com/item?id=51062875",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "epoch.ai"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "Qwen3-32B 的緩衝區溢位偵測到底表現如何？",
+          "originalTitle": "Is buffer overflow detection already clean in Qwen3-32B?",
+          "category": "AI／LLM／Agent",
+          "points": 92,
+          "comments": 19,
+          "summary": "文章以提問形式討論模型偵測緩衝區溢位的表現，首頁未提供可核驗結論。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
+          "hnUrl": "https://news.ycombinator.com/item?id=51066798",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lesswrong.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "英國地下電台存檔",
+          "originalTitle": "UK Pirate Radio – Archive of British pirate radio stations",
+          "category": "網路及其他",
+          "points": 104,
+          "comments": 25,
+          "summary": "網站標題顯示它是一個英國非持牌電台的存檔。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ukpirateradio.co.uk/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51066416",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ukpirateradio.co.uk"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "放射性金屬排除試驗藥，首度人體試驗整體耐受良好",
+          "originalTitle": "Pill designed to remove radioactive metals well tolerated in first human trial",
+          "category": "科學",
+          "points": 227,
+          "comments": 52,
+          "summary": "密西根大學團隊公布 HOPO 14-1 首次人體第一期結果：42 位健康成人接受單次試驗，未出現嚴重不良事件，較常見的是胃腸道症狀。試驗檢查安全性與耐受性，沒有證明能有效治療人體的放射性金屬污染。",
+          "deepSummary": "密西根大學團隊公布 HOPO 14-1 首次人體第一期結果：42 位健康成人接受單次試驗，未出現嚴重不良事件，較常見的是胃腸道症狀。試驗檢查安全性與耐受性，沒有證明能有效治療人體的放射性金屬污染。 為什麼值得看：口服是一個可能降低施用門檻的方向，但現階段重點是耐受性證據，並非臨床療效或核准。",
+          "whyItMatters": "",
+          "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+          "hnUrl": "https://news.ycombinator.com/item?id=51055663",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "michiganmedicine.org"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "Tell HN：人人都在做產品，誰在用？",
+          "originalTitle": "Tell HN: Everyone is building something and no one is using anything",
+          "category": "科技產業",
+          "points": 1175,
+          "comments": 861,
+          "summary": "高討論量的社群貼文，標題提出產品供給與實際採用之間的落差；並非市場調查。 僅標題／HN 資訊，未核實原文；討論本文未能讀取。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51061881",
+          "hnUrl": "https://news.ycombinator.com/item?id=51061881",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "主打高速編譯的 C／C++ 編譯器",
+          "originalTitle": "C/C++: Faster Than Light Compiler",
+          "category": "軟體開發",
+          "points": 75,
+          "comments": 52,
+          "summary": "專案以編譯速度為賣點，未核實效能數字或相容性。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://rysana.com/ftlc",
+          "hnUrl": "https://news.ycombinator.com/item?id=51066178",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "rysana.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "Holzhausen：圓形柴堆的堆疊藝術",
+          "originalTitle": "The Art of the Holzhausen",
+          "category": "網路及其他",
+          "points": 7,
+          "comments": 0,
+          "summary": "轉載探討 Holzhausen 柴堆形式的文章。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://slate.com/life/2026/01/holzhausen-woodpile-stack-house-german-scandinavian.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51068052",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "slate.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "Proxmox VE 主機權限升級漏洞",
+          "originalTitle": "Proxmox VE flaw lets container console users run commands as root on the host",
+          "category": "資安",
+          "points": 129,
+          "comments": 56,
+          "summary": "NVD 收錄 CVE-2026-157312，影響 Proxmox VE 的 spiceterm 3.4.3 之前版本；有主控台使用權限的帳號可能取得更高的主機權限。管理者應核對套件版本與原廠更新。 僅標題／HN 資訊，未核實原文；安全影響以 NVD 公告核對。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-157312",
+          "hnUrl": "https://news.ycombinator.com/item?id=51063954",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": false,
+            "sourceDomain": "nvd.nist.gov"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "亞里斯多德授課遺址發現卵石馬賽克",
+          "originalTitle": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+          "category": "科學",
+          "points": 143,
+          "comments": 28,
+          "summary": "首頁轉載考古報導，將卵石馬賽克發現連結到古希臘米埃薩一處教學遺址。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51057952",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "archaeologymag.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "我們如何打造土星五號",
+          "originalTitle": "We Built the Saturn V",
+          "category": "科技產業",
+          "points": 95,
+          "comments": 27,
+          "summary": "《Smithsonian》刊載參與者的口述回顧：土星五號的三級火箭由不同團隊分地製造與測試，再運到佛州組裝。受訪者也回顧 NASA 如何在初次飛行便驗證整套系統，而不是逐級增加飛行測試項目。",
+          "deepSummary": "《Smithsonian》刊載參與者的口述回顧：土星五號的三級火箭由不同團隊分地製造與測試，再運到佛州組裝。受訪者也回顧 NASA 如何在初次飛行便驗證整套系統，而不是逐級增加飛行測試項目。 為什麼值得看：從工程管理角度看，值得注意的是跨承包商的介面驗證與整合決策；這是歷史舊文。",
+          "whyItMatters": "",
+          "url": "https://www.smithsonianmag.com/air-space-magazine/we-built-saturn-v-180964759/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51032454",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "smithsonianmag.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "生物學的苦澀教訓：算力並非總能解決問題",
+          "originalTitle": "The bitter lesson of biology: Compute doesn’t always win",
+          "category": "科學",
+          "points": 231,
+          "comments": 265,
+          "summary": "文章標題主張擴充算力不一定能解決生物學研究問題。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+          "hnUrl": "https://news.ycombinator.com/item?id=51061657",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "aaronfeller.substack.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "Obsidian 的 2026 年回顧",
+          "originalTitle": "State of Obsidian 2026",
+          "category": "軟體開發",
+          "points": 26,
+          "comments": 2,
+          "summary": "undefined 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://obsidian.md/2026/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51067212",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "obsidian.md"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "Roughly Here：示範用網路延遲估計位置",
+          "originalTitle": "Roughly Here: Finds where you are from network delay alone",
+          "category": "網路及其他",
+          "points": 186,
+          "comments": 83,
+          "summary": "工具自稱能從延遲估計位置，未核實準確度或適用範圍。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://roughlyhere.com/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51053815",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "roughlyhere.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "主打更簡單、更快的 Nix 替代方案",
+          "originalTitle": "Simpler, Faster, Alternative to Nix",
+          "category": "軟體開發",
+          "points": 305,
+          "comments": 154,
+          "summary": "專案自稱是較簡單快速的 Nix 替代方案；速度及相容性未獨立驗證。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://namios.dev/#",
+          "hnUrl": "https://news.ycombinator.com/item?id=51060641",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "namios.dev"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "Skymetal：Bazel 擬從 Java 逐步移植到 Rust",
+          "originalTitle": "Project Skymetal: Incrementally Porting Bazel from Java to Rust",
+          "category": "軟體開發",
+          "points": 109,
+          "comments": 20,
+          "summary": "Bazel 的 Skymetal 提案計畫在 Java 與 Rust 並存期間逐段移植，以旗標控制部署，盡量維持 Build API 和 Starlark 行為。原型推導的目標是在多數工作命中遠端快取的建置中，峰值程序記憶體降低至少五成，CPU 與經過時間各減少至少四分之一；不是正式版實測成果。",
+          "deepSummary": "Bazel 的 Skymetal 提案計畫在 Java 與 Rust 並存期間逐段移植，以旗標控制部署，盡量維持 Build API 和 Starlark 行為。原型推導的目標是在多數工作命中遠端快取的建置中，峰值程序記憶體降低至少五成，CPU 與經過時間各減少至少四分之一；不是正式版實測成果。 為什麼值得看：這提供了大型建置系統重構的案例：保留可比較的舊實作，讓各子系統分批上線與回滾。",
+          "whyItMatters": "",
+          "url": "https://github.com/bazelbuild/bazel/issues/32824",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052680",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "加拿大部分地區為什麼賣袋裝牛奶？（2020）",
+          "originalTitle": "Why milk comes in bags in parts of Canada (2020)",
+          "category": "網路及其他",
+          "points": 21,
+          "comments": 32,
+          "summary": "舊文回顧加拿大部分地區使用袋裝牛奶的原因。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.cbc.ca/radio/costofliving/we-answer-your-burning-questions-about-things-like-milk-bags-tariffs-condo-insurance-and-printer-cartridges-1.5409407/here-s-why-milk-comes-in-bags-in-parts-of-canada-1.5409420",
+          "hnUrl": "https://news.ycombinator.com/item?id=51025944",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cbc.ca"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "歐威爾談甘地（1949）",
+          "originalTitle": "Reflections on Gandhi (1949)",
+          "category": "網路及其他",
+          "points": 19,
+          "comments": 7,
+          "summary": "歐威爾基金會收錄的舊文，主題是甘地。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/reflections-on-gandhi/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51067022",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "orwellfoundation.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "CosyAI：以合作方式自架 AI",
+          "originalTitle": "CosyAI: Cooperative Self-Hosting",
+          "category": "AI／LLM／Agent",
+          "points": 98,
+          "comments": 32,
+          "summary": "專案以多人合作自架 AI 為主題。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://cosyai.org/cooperative-self-hosting/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51052870",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "cosyai.org"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "河內的午夜",
+          "originalTitle": "Midnight in Hanoi",
+          "category": "網路及其他",
+          "points": 21,
+          "comments": 0,
+          "summary": "以河內午夜為題的文章，上榜資訊未交代更多內容。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://vincecoppola.substack.com/p/midnight-in-hanoi",
+          "hnUrl": "https://news.ycombinator.com/item?id=51024835",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "vincecoppola.substack.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "接受事情難熬的一面",
+          "originalTitle": "Embrace the suck",
+          "category": "網路及其他",
+          "points": 66,
+          "comments": 70,
+          "summary": "個人文章，標題談面對不順；不據此推定作者的具體主張。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arslan.io/2026/12/25/embrace-the-suck/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51066780",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arslan.io"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "HORNET：網路層的高速洋蔥路由（2016）",
+          "originalTitle": "HORNET: High-Speed Onion Routing at the Network Layer (2016)",
+          "category": "網路及其他",
+          "points": 63,
+          "comments": 14,
+          "summary": "首頁重貼一篇探討網路層匿名通訊架構的舊研究。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arxiv.org/abs/1507.05724",
+          "hnUrl": "https://news.ycombinator.com/item?id=51054650",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arxiv.org"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "沿著河流",
+          "originalTitle": "Along the River Run",
+          "category": "網路及其他",
+          "points": 5,
+          "comments": 0,
+          "summary": "《The American Scholar》的一篇文章，首頁僅提供題名。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://theamericanscholar.org/along-the-river-run/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51033195",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "theamericanscholar.org"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "WholeChip：展示 Swift 與 Metal 4.1 的 FP8 訓練",
+          "originalTitle": "Show HN: WholeChip – Swift Metal 4.1 FP8 training (2.1–2.4× MLX) & M6 probes",
+          "category": "AI／LLM／Agent",
+          "points": 15,
+          "comments": 2,
+          "summary": "作者標題聲稱訓練比 MLX 快 2.1–2.4 倍，並提到 M6 探測；數字未獨立驗證。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/RavenscarAI/WholeChip",
+          "hnUrl": "https://news.ycombinator.com/item?id=51066633",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "作者移除個人部落格的 DNSSEC",
+          "originalTitle": "My blog does not have DNSSEC any more",
+          "category": "資安",
+          "points": 72,
+          "comments": 41,
+          "summary": "作者稱部落格不再使用 DNSSEC，首頁沒有提供決策細節。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.ralfj.de/blog/2026/12/22/dnssec.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51063338",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ralfj.de"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "Ask HN：家用 3D 印表機值不值得花時間和錢？",
+          "originalTitle": "Ask HN: Is your 3D printer worth the time and money for you?",
+          "category": "硬體",
+          "points": 12,
+          "comments": 23,
+          "summary": "社群徵詢 3D 印表機的持有經驗與時間成本。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51067585",
+          "hnUrl": "https://news.ycombinator.com/item?id=51067585",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "Moonotype：能執行 Lua 的字型",
+          "originalTitle": "Moonotype: A font that runs Lua",
+          "category": "軟體開發",
+          "points": 71,
+          "comments": 15,
+          "summary": "專案標題將字型與 Lua 執行結合；尚未核實做法與限制。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://moonotype.jross.dev/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51058779",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "moonotype.jross.dev"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "研究：病患反覆質疑後，聊天模型較難維持安全建議",
+          "originalTitle": "Abandonment of safe medical advice by LLMs under patient resistance",
+          "category": "AI／LLM／Agent",
+          "points": 175,
+          "comments": 185,
+          "summary": "研究團隊用 30 個模擬情境測試聊天模型，在臨床條件不變時逐步增加病患的反對。哈佛醫學院的研究說明指出，到多輪對話末期只有 17% 仍符合安全指引；此比例描述實驗結果，不是真實病人的發生率。 期刊頁未能直接讀取；依研究團隊的機構說明補讀。",
+          "deepSummary": "研究團隊用 30 個模擬情境測試聊天模型，在臨床條件不變時逐步增加病患的反對。哈佛醫學院的研究說明指出，到多輪對話末期只有 17% 仍符合安全指引；此比例描述實驗結果，不是真實病人的發生率。 為什麼值得看：醫療型聊天系統需要測試多輪對話是否仍守住安全界線，單看第一個回答容易漏掉問題。 期刊頁未能直接讀取；依研究團隊的機構說明補讀。",
+          "whyItMatters": "",
+          "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+          "hnUrl": "https://news.ycombinator.com/item?id=51058031",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "science.org"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "Logic Theorist：早期人工智慧程式",
+          "originalTitle": "Logic Theorist",
+          "category": "AI／LLM／Agent",
+          "points": 79,
+          "comments": 5,
+          "summary": "百科條目介紹名為 Logic Theorist 的早期 AI 系統。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://en.wikipedia.org/wiki/Logic_Theorist",
+          "hnUrl": "https://news.ycombinator.com/item?id=51059688",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "en.wikipedia.org"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "YC 團隊 9 Mothers 在德州奧斯汀徵才",
+          "originalTitle": "9 Mothers (YC P26) Is Hiring in Austin, TX",
+          "category": "科技產業",
+          "points": null,
+          "comments": null,
+          "summary": "HN 徵才列在首頁，此列沒有顯示分數或留言數。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://9mothers.com/careers",
+          "hnUrl": "https://news.ycombinator.com/item?id=51060154",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "9mothers.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "AI 能幫你報稅嗎？作者認為還不行",
+          "originalTitle": "Can AI Do Your Taxes? Not Quite Yet",
+          "category": "AI／LLM／Agent",
+          "points": 4,
+          "comments": 3,
+          "summary": "文章提出 AI 報稅的可靠性問題，不據此延伸為稅務建議。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.colelabs.dev/posts/irs-solving-part1/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51067754",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.colelabs.dev"
+          }
+        }
+      ]
+    }
+  }
+}
