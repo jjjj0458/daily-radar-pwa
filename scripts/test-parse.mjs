@@ -9,7 +9,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FORBIDDEN_TOKENS, loadPrivateForbiddenTokens, findPrivacyViolations } from './parse-digests.mjs';
+import {
+  FORBIDDEN_TOKENS,
+  GLOBAL_FORBIDDEN_TOKENS,
+  MARKET_ONLY_FORBIDDEN_TOKENS,
+  PUBLIC_ITEM_TEXT_FIELDS,
+  NO_UPDATE_PLACEHOLDER_REGEX,
+  isNoUpdatePlaceholder,
+  loadPrivateForbiddenTokens,
+  findPrivacyViolations,
+  findDigestPrivacyViolations,
+} from './parse-digests.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -58,12 +68,25 @@ function assert(condition, message) {
 const FORBIDDEN_HIGHLIGHT_PREFIX_RE = /^(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原文(?:連結)?)\s*[:：]/i;
 const FORBIDDEN_HIGHLIGHT_NUMBERING_RE = /^(?:[•・\-]\s*|\d+[\.、\)]\s*|#\d+\s*)/;
 const FORBIDDEN_HIGHLIGHT_URL_RE = /https?:\/\//i;
-const FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE = /(?:沒有值得列入|不以未確認消息|今日無重大更新|暫無重大更新)/;
+const FORBIDDEN_MARKDOWN_LINK_RE = /!?\[[^\]\n]+\]\(\s*(?:<\s*)?https?:\/\//i;
+const FORBIDDEN_ANGLE_URL_RE = /<\s*https?:\/\//i;
 const FORBIDDEN_INLINE_LABELED_URL_RE =
-  /(?:HN\s+討論(?:連結)?|[^\s:：｜|]{1,18})\s*[:：]\s*https?:\/\//i;
+  /(?:HN\s+討論(?:連結)?|[^\s:：｜|]{1,18})\s*[:：]\s*(?:<\s*)?https?:\/\//i;
 const FORBIDDEN_HN_META_RESIDUE_RE =
-  /(?:｜.*\b(?:Points?|Comments?)\b|\b\d+\s*(?:Points?|Comments?)(?:[。\.；;｜\s]|$)|\b(?:Points?|Comments?)\s*[:：]?\s*\d+(?:[。\.；;｜\s]|$)|^｜|｜$)/i;
+  /(?:[｜|].*\b(?:Points?|Comments?)\b|\b\d+\s*(?:Points?|Comments?)(?:[。\.；;｜|\s]|$)|\b(?:Points?|Comments?)\s*[:：]?\s*\d+(?:[。\.；;｜|\s]|$)|^[｜|]|[｜|]$)/i;
 const PUBLISHED_AT_RE = /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})/;
+
+function assertNoInlineUrlResidue(value, label) {
+  if (!value) return;
+  const text = String(value);
+  assert(
+    !FORBIDDEN_MARKDOWN_LINK_RE.test(text) &&
+      !FORBIDDEN_ANGLE_URL_RE.test(text) &&
+      !FORBIDDEN_INLINE_LABELED_URL_RE.test(text) &&
+      !FORBIDDEN_HIGHLIGHT_URL_RE.test(text),
+    `${label} 殘留內嵌網址、角括號網址或 Markdown 連結：${text}`
+  );
+}
 
 function validatePublishedAt(value, context) {
   assert(
@@ -85,7 +108,7 @@ function validatePublishedAt(value, context) {
     );
   }
   assert(!FORBIDDEN_HIGHLIGHT_URL_RE.test(trimmed), `${context}.publishedAt 不可包含網址：${trimmed}`);
-  const violations = findPrivacyViolations(trimmed);
+  const violations = findPrivacyViolations(trimmed, { channel: 'market' });
   assert(
     violations.length === 0,
     `${context}.publishedAt 觸發隱私違規（${violations.join('、')}）：${trimmed}`
@@ -100,10 +123,10 @@ function validateHighlights(highlights, context) {
     const label = `${context}.highlights[${i}]`;
     assert(line.length > 0, `${label} 不可為空白字串`);
     if (!line) continue;
-    assert(!FORBIDDEN_HIGHLIGHT_URL_RE.test(line), `${label} 殘留網址：${line}`);
+    assertNoInlineUrlResidue(line, label);
     assert(!FORBIDDEN_HIGHLIGHT_PREFIX_RE.test(line), `${label} 殘留禁止前綴（HN／討論／補讀／來源／原文）：${line}`);
     assert(!FORBIDDEN_HIGHLIGHT_NUMBERING_RE.test(line), `${label} 殘留行首項目符號或重複編號：${line}`);
-    assert(!FORBIDDEN_HIGHLIGHT_PLACEHOLDER_RE.test(line), `${label} 殘留無實質內容占位句：${line}`);
+    assert(!NO_UPDATE_PLACEHOLDER_REGEX.test(line), `${label} 殘留無實質內容占位句：${line}`);
   }
 }
 
@@ -215,10 +238,7 @@ function main() {
           typeof ch.upcomingNote === 'string' && ch.upcomingNote.trim().length > 0,
           `${entry.date}.${chKey}.upcomingNote 必須為非空字串`
         );
-        assert(
-          !FORBIDDEN_HIGHLIGHT_URL_RE.test(ch.upcomingNote),
-          `${entry.date}.${chKey}.upcomingNote 不可殘留網址：${ch.upcomingNote}`
-        );
+        assertNoInlineUrlResidue(ch.upcomingNote, `${entry.date}.${chKey}.upcomingNote`);
       }
 
       counts[chKey] = ch.items.length;
@@ -258,41 +278,37 @@ function main() {
     assert(checkedDates.has('2026-12-22'), '索引中缺少 2026-12-22 資料');
   }
 
-  // 針對最新日期（indexData.latest）驗證市場／遊戲摘要潔淨度與 HN 分類多樣性／欄位完整度
+  // 針對最新日期（indexData.latest）驗證三頻道公開文字欄位潔淨度（與 parse-digests.mjs 單一真相源同步）與 HN 分類／欄位完整度
   const latestDay = checkedDates.get(indexData.latest);
   if (latestDay?.channels?.market?.items) {
     for (const item of latestDay.channels.market.items) {
-      for (const field of ['title', 'summary', 'whyItMatters', 'deepSummary']) {
-        const val = item[field];
-        if (!val) continue;
-        assert(
-          !FORBIDDEN_INLINE_LABELED_URL_RE.test(val) && !FORBIDDEN_HIGHLIGHT_URL_RE.test(val),
-          `${indexData.latest}.market (${item.id}) ${field} 殘留裸網址：${val}`
-        );
+      for (const field of PUBLIC_ITEM_TEXT_FIELDS) {
+        assertNoInlineUrlResidue(item[field], `${indexData.latest}.market (${item.id}) ${field}`);
       }
     }
   }
   if (latestDay?.channels?.game) {
     const latestGame = latestDay.channels.game;
-    assert(
-      Array.isArray(latestGame.highlights) && latestGame.highlights.length >= 1,
-      `${indexData.latest} 遊戲頻道缺少 highlights`
+    const hasSubstantiveGameItem = (latestGame.items || []).some(
+      (item) => !isNoUpdatePlaceholder(item.title) && !isNoUpdatePlaceholder(item.summary)
     );
+    if (hasSubstantiveGameItem) {
+      assert(
+        Array.isArray(latestGame.highlights) && latestGame.highlights.length >= 1,
+        `${indexData.latest} 遊戲頻道缺少 highlights`
+      );
+    }
     for (const item of latestGame.items || []) {
-      for (const field of ['title', 'summary', 'whyItMatters', 'deepSummary']) {
-        const val = item[field];
-        if (!val) continue;
-        assert(
-          !FORBIDDEN_INLINE_LABELED_URL_RE.test(val) && !FORBIDDEN_HIGHLIGHT_URL_RE.test(val),
-          `${indexData.latest}.game (${item.id}) ${field} 殘留裸網址：${val}`
-        );
+      for (const field of PUBLIC_ITEM_TEXT_FIELDS) {
+        assertNoInlineUrlResidue(item[field], `${indexData.latest}.game (${item.id}) ${field}`);
       }
     }
   }
   if (latestDay?.channels?.hn?.items) {
     const latestDate = indexData.latest;
     const latestHnItems = latestDay.channels.hn.items;
-    const minPopulated = Math.ceil(latestHnItems.length * 0.85);
+    // 容忍首頁少數正常缺值貼文（如 YC 徵才文／Ask HN 無 points 或 comments），同時硬擋大面積解析失效（如 0/30）
+    const minPopulated = Math.ceil(latestHnItems.length * 0.8);
     const latestCategories = new Set(latestHnItems.map((i) => i.category).filter(Boolean));
     const nonOtherCategories = [...latestCategories].filter((c) => c !== '其他' && c !== '網路及其他');
     const withOriginalTitle = latestHnItems.filter((i) => Boolean(i.originalTitle)).length;
@@ -326,27 +342,13 @@ function main() {
     );
 
     for (const item of latestHnItems) {
-      assert(
-        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.title || '') &&
-          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.title || ''),
-        `${latestDate}.hn (${item.id}) title 殘留內嵌網址或標籤：${item.title}`
-      );
+      for (const field of PUBLIC_ITEM_TEXT_FIELDS) {
+        assertNoInlineUrlResidue(item[field], `${latestDate}.hn (${item.id}) ${field}`);
+      }
       assert(
         !FORBIDDEN_HN_META_RESIDUE_RE.test(item.summary || ''),
         `${latestDate}.hn (${item.id}) summary 殘留未解析之分隔符或 Points/Comments 資訊：${item.summary}`
       );
-      assert(
-        !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.summary || '') &&
-          !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.summary || ''),
-        `${latestDate}.hn (${item.id}) summary 殘留內嵌網址或標籤：${item.summary}`
-      );
-      if (item.whyItMatters) {
-        assert(
-          !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.whyItMatters) &&
-            !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.whyItMatters),
-          `${latestDate}.hn (${item.id}) whyItMatters 殘留內嵌網址或標籤：${item.whyItMatters}`
-        );
-      }
       if (item.meta?.isDeepRead) {
         assert(
           typeof item.deepSummary === 'string' && item.deepSummary.length > 0,
@@ -361,11 +363,6 @@ function main() {
           `${latestDate}.hn (${item.id}) deepSummary 殘留未解析之分隔符或 Points/Comments 資訊：${item.deepSummary}`
         );
         assert(
-          !FORBIDDEN_INLINE_LABELED_URL_RE.test(item.deepSummary) &&
-            !FORBIDDEN_HIGHLIGHT_URL_RE.test(item.deepSummary),
-          `${latestDate}.hn (${item.id}) deepSummary 殘留內嵌網址或標籤：${item.deepSummary}`
-        );
-        assert(
           typeof item.points === 'number',
           `${latestDate}.hn (${item.id}) 深讀項目缺少 points`
         );
@@ -373,19 +370,24 @@ function main() {
     }
   }
 
-  // 嚴格掃描目錄內所有 *.json 檔案，確保零個禁止關鍵字與 email 殘留
+  // 嚴格掃描目錄內所有 *.json 檔案，確保零個禁止關鍵字、本機私有詞與 email 殘留（與 parse-digests.mjs 共用單一真相源）
   const allJsonFiles = fs.readdirSync(dataDir).filter((name) => name.endsWith('.json')).sort();
   let scannedFiles = 0;
 
   for (const filename of allJsonFiles) {
+    const content = fs.readFileSync(path.join(dataDir, filename), 'utf8');
+    scannedFiles += 1;
+
+    let violations = [];
     if (/^\d{4}-\d{2}-\d{2}\.json$/.test(filename)) {
       const dateStr = filename.replace(/\.json$/, '');
       assert(checkedDates.has(dateStr), `資料檔 ${filename} 未被收錄於 index.json`);
+      const parsedDay = checkedDates.get(dateStr) || null;
+      violations = findDigestPrivacyViolations(parsedDay, content);
+    } else {
+      violations = findPrivacyViolations(content, { channel: 'market' });
     }
 
-    const content = fs.readFileSync(path.join(dataDir, filename), 'utf8');
-    scannedFiles += 1;
-    const violations = findPrivacyViolations(content);
     if (violations.length > 0) {
       failures.push(`隱私違規（${filename}）：${violations.join('、')}`);
     }
@@ -406,7 +408,7 @@ function main() {
   );
   const privateTokenCount = loadPrivateForbiddenTokens().length;
   console.log(
-    `✅ 嚴格隱私淨化驗證通過：已掃描 ${scannedFiles} 個檔案、比對 ${FORBIDDEN_TOKENS.length} 組公開禁詞${privateTokenCount > 0 ? `＋${privateTokenCount} 組本機私有禁詞` : ''}與 email／持股分布規則，結果 0 筆外洩。`
+    `✅ 嚴格隱私淨化驗證通過：已掃描 ${scannedFiles} 個檔案、比對 ${FORBIDDEN_TOKENS.length} 組公開禁詞（${GLOBAL_FORBIDDEN_TOKENS.length} 組全域＋${MARKET_ONLY_FORBIDDEN_TOKENS.length} 組市場嚴格＋投資脈絡規則）${privateTokenCount > 0 ? `＋${privateTokenCount} 組本機私有禁詞` : ''}與 email／持股分布規則，結果 0 筆外洩。`
   );
 }
 

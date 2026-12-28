@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { updateArchiveIndex } from './parse-digests.mjs';
 
@@ -301,14 +302,111 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function pollGitHubPagesBuild(commitHash, env) {
-  const deadline = Date.now() + PAGES_POLL_TIMEOUT_MS;
+function extractDigestCounts(digest) {
+  return {
+    market: digest?.channels?.market?.items?.length || 0,
+    game: digest?.channels?.game?.items?.length || 0,
+    hn: digest?.channels?.hn?.items?.length || 0,
+  };
+}
+
+/**
+ * 單次探測線上 data/<date>.json 是否已回傳 HTTP 200 且與預期內容一致
+ * @param {string} targetDate
+ * @param {{ expectedDigest?: Record<string, any> | null, fetchImpl?: typeof fetch, liveBaseUrl?: string }} [options]
+ */
+export async function probeLiveJson(targetDate, options = {}) {
+  const fetchImpl = options.fetchImpl || fetch;
+  const liveBaseUrl = options.liveBaseUrl || LIVE_BASE_URL;
+  const expectedDigest = options.expectedDigest || null;
+  const url = `${liveBaseUrl}/data/${targetDate}.json`;
+
+  try {
+    const response = await fetchImpl(url, {
+      headers: {
+        'Cache-Control': 'no-cache',
+        Pragma: 'no-cache',
+      },
+      cache: 'no-store',
+    });
+
+    const bodyText = await response.text();
+    if (response.status !== 200) {
+      return { ok: false, url, status: response.status, reason: `HTTP ${response.status}` };
+    }
+
+    const parsed = JSON.parse(bodyText);
+    if (parsed.date !== targetDate || !parsed.channels) {
+      return {
+        ok: false,
+        url,
+        status: response.status,
+        reason: `JSON 內容不符合預期日期（預期 ${targetDate}，實際 ${parsed.date}）`,
+      };
+    }
+
+    const counts = extractDigestCounts(parsed);
+
+    if (expectedDigest) {
+      const expectedCounts = extractDigestCounts(expectedDigest);
+      if (
+        counts.market !== expectedCounts.market ||
+        counts.game !== expectedCounts.game ||
+        counts.hn !== expectedCounts.hn
+      ) {
+        return {
+          ok: false,
+          url,
+          status: response.status,
+          reason: `線上條目數尚未更新（預期 market=${expectedCounts.market}/game=${expectedCounts.game}/hn=${expectedCounts.hn}，實際 ${counts.market}/${counts.game}/${counts.hn}）`,
+        };
+      }
+      if (expectedDigest.publishedAt && parsed.publishedAt !== expectedDigest.publishedAt) {
+        return {
+          ok: false,
+          url,
+          status: response.status,
+          reason: `線上 publishedAt 尚未更新（預期 ${expectedDigest.publishedAt}，實際 ${parsed.publishedAt || '無'}）`,
+        };
+      }
+      if (!isDeepStrictEqual(parsed, expectedDigest)) {
+        return {
+          ok: false,
+          url,
+          status: response.status,
+          reason: '線上 JSON 內容尚未同步為最新提交版本',
+        };
+      }
+    }
+
+    return {
+      ok: true,
+      url,
+      status: response.status,
+      publishedAt: parsed.publishedAt || null,
+      counts,
+    };
+  } catch (err) {
+    return { ok: false, url, status: 0, reason: err.message };
+  }
+}
+
+export async function pollGitHubPagesBuild(commitHash, env, options = {}) {
+  const pollTimeoutMs = options.pollTimeoutMs ?? PAGES_POLL_TIMEOUT_MS;
+  const pollIntervalMs = options.pollIntervalMs ?? PAGES_POLL_INTERVAL_MS;
+  const runCommand = options.runCommand || runCmd;
+  const sleepImpl = options.sleepImpl || sleep;
+  const targetDate = options.targetDate || '';
+  const expectedDigest = options.expectedDigest || null;
+  const deadline = Date.now() + pollTimeoutMs;
+
   let lastBuild = null;
+  let lastLiveProbe = null;
   let attempts = 0;
 
   while (Date.now() <= deadline) {
     attempts += 1;
-    const res = runCmd('gh', ['api', `repos/${GITHUB_REPO}/pages/builds/latest`], { env });
+    const res = runCommand('gh', ['api', `repos/${GITHUB_REPO}/pages/builds/latest`], { env });
 
     if (res.status === 0 && res.stdout.trim()) {
       try {
@@ -328,6 +426,7 @@ async function pollGitHubPagesBuild(commitHash, env) {
             commit: buildCommit,
             durationMs: lastBuild.duration ?? null,
             attempts,
+            metadataStale: false,
           };
         }
         if (status === 'errored') {
@@ -338,60 +437,78 @@ async function pollGitHubPagesBuild(commitHash, env) {
       }
     }
 
-    if (Date.now() + PAGES_POLL_INTERVAL_MS > deadline) {
+    // 若 pages/builds/latest metadata 仍停在舊 commit SHA，改以線上 data/<date>.json 實測內容是否已部署到位
+    if (targetDate) {
+      lastLiveProbe = await probeLiveJson(targetDate, {
+        expectedDigest,
+        fetchImpl: options.fetchImpl,
+        liveBaseUrl: options.liveBaseUrl,
+      });
+      if (lastLiveProbe.ok) {
+        return {
+          status: 'live-verified',
+          commit: commitHash,
+          reportedCommit: lastBuild?.commit || null,
+          durationMs: null,
+          attempts,
+          metadataStale: true,
+          liveCheck: lastLiveProbe,
+        };
+      }
+    }
+
+    if (Date.now() + pollIntervalMs > deadline) {
       break;
     }
-    await sleep(PAGES_POLL_INTERVAL_MS);
+    await sleepImpl(pollIntervalMs);
+  }
+
+  // 逾時前再執行最後一次線上 JSON 探測，避免剛好在最後一次休眠期間上線
+  if (targetDate) {
+    lastLiveProbe = await probeLiveJson(targetDate, {
+      expectedDigest,
+      fetchImpl: options.fetchImpl,
+      liveBaseUrl: options.liveBaseUrl,
+    });
+    if (lastLiveProbe.ok) {
+      return {
+        status: 'live-verified',
+        commit: commitHash,
+        reportedCommit: lastBuild?.commit || null,
+        durationMs: null,
+        attempts,
+        metadataStale: true,
+        liveCheck: lastLiveProbe,
+      };
+    }
   }
 
   const lastStatus = lastBuild?.status || 'unavailable';
   const lastCommit = lastBuild?.commit || 'none';
   const lastErr = lastBuild?.error?.message || '';
+  const liveReason = lastLiveProbe?.reason ? `；線上 JSON 探測：${lastLiveProbe.reason}` : '';
   throw new Error(
-    `等待 GitHub Pages 建置逾時（>${Math.round(PAGES_POLL_TIMEOUT_MS / 1000)}s）。最後狀態：status=${lastStatus}, commit=${lastCommit}${lastErr ? `, error=${lastErr}` : ''}`
+    `等待 GitHub Pages 建置逾時（>${Math.round(pollTimeoutMs / 1000)}s）。最後狀態：status=${lastStatus}, commit=${lastCommit}${lastErr ? `, error=${lastErr}` : ''}${liveReason}`
   );
 }
 
-async function verifyLiveJson(targetDate) {
-  const url = `${LIVE_BASE_URL}/data/${targetDate}.json`;
+export async function verifyLiveJson(targetDate, options = {}) {
+  const retries = options.retries ?? LIVE_FETCH_RETRIES;
+  const retryDelayMs = options.retryDelayMs ?? LIVE_FETCH_RETRY_DELAY_MS;
+  const sleepImpl = options.sleepImpl || sleep;
+  const liveBaseUrl = options.liveBaseUrl || LIVE_BASE_URL;
+  const url = `${liveBaseUrl}/data/${targetDate}.json`;
   let lastFailure = '';
 
-  for (let attempt = 1; attempt <= LIVE_FETCH_RETRIES; attempt++) {
-    try {
-      const response = await fetch(url, {
-        headers: {
-          'Cache-Control': 'no-cache',
-          Pragma: 'no-cache',
-        },
-        cache: 'no-store',
-      });
-
-      const bodyText = await response.text();
-      if (response.status !== 200) {
-        lastFailure = `HTTP ${response.status}`;
-      } else {
-        const parsed = JSON.parse(bodyText);
-        if (parsed.date !== targetDate || !parsed.channels) {
-          lastFailure = `JSON 內容不符合預期日期（預期 ${targetDate}，實際 ${parsed.date}）`;
-        } else {
-          return {
-            url,
-            ok: true,
-            status: response.status,
-            counts: {
-              market: parsed.channels?.market?.items?.length || 0,
-              game: parsed.channels?.game?.items?.length || 0,
-              hn: parsed.channels?.hn?.items?.length || 0,
-            },
-          };
-        }
-      }
-    } catch (err) {
-      lastFailure = err.message;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    const probe = await probeLiveJson(targetDate, options);
+    if (probe.ok) {
+      return probe;
     }
+    lastFailure = probe.reason || '未知錯誤';
 
-    if (attempt < LIVE_FETCH_RETRIES) {
-      await sleep(LIVE_FETCH_RETRY_DELAY_MS);
+    if (attempt < retries) {
+      await sleepImpl(retryDelayMs);
     }
   }
 
@@ -509,14 +626,11 @@ async function main() {
 
   // 讀取產出日報的各頻道條目數（若指定日期早於保留視窗而被清理，則回報 null）
   const dayFilePath = path.join(args.dataDir, `${targetDate}.json`);
+  let parsedDay = null;
   let counts = { market: 0, game: 0, hn: 0 };
   if (fs.existsSync(dayFilePath)) {
-    const parsedDay = JSON.parse(fs.readFileSync(dayFilePath, 'utf8'));
-    counts = {
-      market: parsedDay.channels?.market?.items?.length || 0,
-      game: parsedDay.channels?.game?.items?.length || 0,
-      hn: parsedDay.channels?.hn?.items?.length || 0,
-    };
+    parsedDay = JSON.parse(fs.readFileSync(dayFilePath, 'utf8'));
+    counts = extractDigestCounts(parsedDay);
   }
 
   // 4. 檢查資料是否異動
@@ -663,12 +777,22 @@ async function main() {
   }
   console.log('✅ 已推送至 origin/main，等待 GitHub Pages 建置完成...');
 
-  const pagesBuild = await pollGitHubPagesBuild(commitHash, env);
-  console.log(
-    `✅ GitHub Pages 建置完成（status=${pagesBuild.status}, commit=${pagesBuild.commit.slice(0, 8)}, attempts=${pagesBuild.attempts}）`
-  );
+  const pagesBuild = await pollGitHubPagesBuild(commitHash, env, {
+    targetDate: parsedDay ? targetDate : '',
+    expectedDigest: parsedDay,
+  });
+  if (pagesBuild.metadataStale) {
+    console.log(
+      `⚠️ GitHub Pages metadata 暫停於舊 commit（${(pagesBuild.reportedCommit || 'none').slice(0, 8)}），但線上 data/${targetDate}.json 已回傳 HTTP 200 且內容與今日版本一致，判定部署完成（attempts=${pagesBuild.attempts}）`
+    );
+  } else {
+    console.log(
+      `✅ GitHub Pages 建置完成（status=${pagesBuild.status}, commit=${pagesBuild.commit.slice(0, 8)}, attempts=${pagesBuild.attempts}）`
+    );
+  }
 
-  const liveCheck = await verifyLiveJson(targetDate);
+  const liveCheck =
+    pagesBuild.liveCheck || (await verifyLiveJson(targetDate, { expectedDigest: parsedDay }));
   console.log(`✅ 線上 JSON 驗證通過：${liveCheck.url}（HTTP ${liveCheck.status}）`);
 
   const summary = {
@@ -687,7 +811,9 @@ async function main() {
   printSummary(summary);
 }
 
-main().catch((err) => {
-  console.error(`\n❌ 每日更新管線發生錯誤：${err.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error(`\n❌ 每日更新管線發生錯誤：${err.message}`);
+    process.exit(1);
+  });
+}

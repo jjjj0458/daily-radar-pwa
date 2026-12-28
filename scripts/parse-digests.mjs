@@ -26,8 +26,8 @@ const DATA_DIR = path.join(REPO_ROOT, 'data');
 const DEFAULT_INPUT_PATH =
   '';
 
-/** 嚴格禁止出現在任何公開 JSON 檔案中的個人／敏感關鍵字（不分大小寫） */
-export const FORBIDDEN_TOKENS = [
+/** 全三頻道全域硬擋的公開敏感關鍵字（不分大小寫；純 ASCII 英文採英文詞邊界比對） */
+export const GLOBAL_FORBIDDEN_TOKENS = [
   'My asset',
   '對持股意義',
   '持股意義',
@@ -40,11 +40,9 @@ export const FORBIDDEN_TOKENS = [
   '資產鏡像',
   '資產配置',
   '資產前置',
-  'Dashboard',
   '主動投資績效',
   '主動投資',
   '匯率',
-  'Thesis',
   '待檢查',
   '待檢核',
   'USD/TWD',
@@ -52,6 +50,73 @@ export const FORBIDDEN_TOKENS = [
   '報價日',
   '張數',
 ];
+
+/** 僅限定於市場頻道（market）嚴格硬擋的通用英文單詞（避免誤殺科技／遊戲公開文章） */
+export const MARKET_ONLY_FORBIDDEN_TOKENS = [
+  'Thesis',
+  'Dashboard',
+];
+
+/** 全部 23 組公開敏感關鍵字（單一真相源，供跨模組統計與驗證共用） */
+export const FORBIDDEN_TOKENS = [
+  ...GLOBAL_FORBIDDEN_TOKENS,
+  ...MARKET_ONLY_FORBIDDEN_TOKENS,
+];
+
+/** 全三頻道全域硬擋的投資脈絡規則（確保 market-only 單詞在投資脈絡下於全頻道仍必擋） */
+export const GLOBAL_FORBIDDEN_PATTERNS = [
+  {
+    label: '投資脈絡關鍵字「Investment/Portfolio Thesis」',
+    regex: /(?<![A-Za-z])(?:investment|portfolio)\s+thesis(?![A-Za-z])/i,
+  },
+  {
+    label: '投資脈絡關鍵字「持股／失效 Thesis」',
+    regex:
+      /(?:(?:持股|失效)[^\n。！？；;]{0,20}(?<![A-Za-z])thesis(?![A-Za-z])|(?<![A-Za-z])thesis(?![A-Za-z])[^\n。！？；;]{0,20}(?:持股|失效))/i,
+  },
+  {
+    label: '投資脈絡關鍵字「Investment/Portfolio Dashboard」',
+    regex: /(?<![A-Za-z])(?:investment|portfolio)\s+dashboard(?![A-Za-z])/i,
+  },
+  {
+    label: '投資脈絡關鍵字「持股／資產／投資 Dashboard」',
+    regex:
+      /(?:(?:持股|資產|投資)[^\n。！？；;]{0,20}(?<![A-Za-z])dashboard(?![A-Za-z])|(?<![A-Za-z])dashboard(?![A-Za-z])[^\n。！？；;]{0,20}(?:持股|資產|投資))/i,
+  },
+];
+
+/** 單一真相源：公開項目與頻道文字欄位清單（供淨化與驗證共用） */
+export const PUBLIC_ITEM_TEXT_FIELDS = [
+  'title',
+  'originalTitle',
+  'summary',
+  'deepSummary',
+  'whyItMatters',
+];
+export const PUBLIC_CHANNEL_TEXT_FIELDS = ['highlights', 'upcomingNote'];
+
+const TOKEN_BOUNDARY_REGEX_CACHE = new Map();
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function isAsciiEnglishToken(token) {
+  return /^[\x20-\x7E]+$/.test(token) && /[A-Za-z]/.test(token) && !token.includes('@');
+}
+
+function matchesForbiddenToken(text, lowerText, token) {
+  if (!token) return false;
+  if (isAsciiEnglishToken(token)) {
+    let re = TOKEN_BOUNDARY_REGEX_CACHE.get(token);
+    if (!re) {
+      re = new RegExp(`(?<![A-Za-z])${escapeRegExp(token)}(?![A-Za-z])`, 'i');
+      TOKEN_BOUNDARY_REGEX_CACHE.set(token, re);
+    }
+    return re.test(text);
+  }
+  return lowerText.includes(token.toLowerCase());
+}
 
 const PRIVATE_TOKENS_PATH =
   process.env.DAILY_RADAR_PRIVATE_TOKENS ||
@@ -94,8 +159,8 @@ export function getAllForbiddenTokens() {
 
 const EMAIL_REGEX = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const HEADER_LINE_REGEX = /^(?:To|From|Cc|Bcc|Reply-To|Return-Path|Delivered-To):/i;
-const NO_UPDATE_PLACEHOLDER_REGEX =
-  /(?:今日|今天|近\s*24\s*小時)?(?:無重大更新|今日無更新|暫無重大更新|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大|沒有值得列入|不以未確認消息)/;
+export const NO_UPDATE_PLACEHOLDER_REGEX =
+  /(?:(?:今日|今天|本日|近\s*24\s*小時)?(?:無重大更新|無重大消息|無重大事件|今日無更新|暫無重大更新|暫無重大消息|沒有新的重大|未見新的官方|未查到.*新賽季|無明顯重大|尚無重大更新|未查得.*重大|沒有值得列入|不以未確認消息|暫無特別推薦)|^(?:(?:今日|今天|本日|未來\s*7\s*天|[^：:\n]{2,24}[：:])\s*)?(?:跨年假期|連假|週末|假日)?(?:暫無|無)(?:已確認的?)?(?:大型|新|重大|特別|符合條件)|^(?:無|沒有|暫無)(?:[。\.！!])?$)/;
 
 const HIGHLIGHT_DROP_META_PREFIX_REGEX =
   /^(?:HN(?:\s*討論)?|討論(?:連結)?|補讀|來源|原標題|原文標題|原文(?:連結)?|時間[／/]補充來源|圖片)\s*[:：]/i;
@@ -103,50 +168,80 @@ const HIGHLIGHT_LEADING_NUMBER_REGEX = /^(?:\d+[\.、\)]|#\d+)\s*/;
 
 const URL_TOKEN_SOURCE =
   'https?:\\/\\/(?:[^\\s（）()，。；;、｜|「」『』【】<>]|\\([^\\s()]*\\))+';
+const WRAPPED_URL_TOKEN_SOURCE = `(?:<\\s*)?${URL_TOKEN_SOURCE}(?:\\s*>)?`;
 const SHORT_URL_LABEL_SOURCE =
-  '(?:HN\\s+討論(?:連結)?|[^\\s:：｜|。，！？；;、（）()\\[\\]【】「」『』]{1,18})';
+  '(?:HN\\s+討論(?:連結)?|[^\\s:：｜|。，！？；;、（）()\\[\\]【】「」『』<>]{1,18})';
 const TRAILING_LABELED_URL_NOTE_SOURCE = '(?:\\s*[（(][^）)()。，；;！？]{1,20}[）)])?';
 const TRAILING_BARE_URL_NOTE_SOURCE =
   '(?:\\s*[（(][^）)()。，；;！？]{0,12}(?:HN|原帖|原文|討論|連結|來源|官網|官方|公告|存檔|備份|PDF)[^）)()。，；;！？]{0,12}[）)])?';
 
+const MARKDOWN_LINK_REGEX = new RegExp(
+  `!?\\[([^\\]\\n]+)\\]\\(\\s*${WRAPPED_URL_TOKEN_SOURCE}(?:\\s+"[^"\\n]*")?\\s*\\)`,
+  'gi'
+);
+const ANGLE_URL_REGEX = new RegExp(
+  `<\\s*(?:${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*)?${URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}\\s*>`,
+  'gi'
+);
 const PURE_LABELED_URL_LINE_REGEX = new RegExp(
-  `^${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*${URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}\\s*$`,
+  `^${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*${WRAPPED_URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}\\s*$`,
   'i'
 );
 const LEADING_LABELED_URL_REGEX = new RegExp(
-  `^${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*https?:\\/\\/`,
+  `^${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*(?:<\\s*)?https?:\\/\\/`,
   'i'
 );
 const PAREN_FULLWIDTH_URL_REGEX = new RegExp(
-  `（\\s*(?:${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*)?${URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}\\s*）`,
+  `（\\s*(?:${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*)?${WRAPPED_URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}\\s*）`,
   'gi'
 );
 const PAREN_HALFWIDTH_URL_REGEX = new RegExp(
-  `\\(\\s*(?:${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*)?${URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}\\s*\\)`,
+  `\\(\\s*(?:${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*)?${WRAPPED_URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}\\s*\\)`,
   'gi'
 );
 const INLINE_LABELED_URL_REGEX = new RegExp(
-  `(?:^|(?<=[\\s｜|；;。，,！!？?、（）()\\[\\]【】「」『』]))${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*${URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}`,
+  `(?:^|(?<=[\\s｜|；;。，,！!？?、（）()\\[\\]【】「」『』]))${SHORT_URL_LABEL_SOURCE}\\s*[:：]\\s*${WRAPPED_URL_TOKEN_SOURCE}${TRAILING_LABELED_URL_NOTE_SOURCE}`,
   'gi'
 );
-const BARE_URL_REGEX = new RegExp(`${URL_TOKEN_SOURCE}${TRAILING_BARE_URL_NOTE_SOURCE}`, 'gi');
+const BARE_URL_REGEX = new RegExp(
+  `${WRAPPED_URL_TOKEN_SOURCE}${TRAILING_BARE_URL_NOTE_SOURCE}`,
+  'gi'
+);
 
 /**
- * 從字串中抽取第一個乾淨的 http(s) URL（排除尾隨全形括號與中文標點）
+ * 移除成對 Markdown 粗體標記（**...**），保留內文並避免誤傷單獨星號或運算式
+ * @param {string} value
+ * @returns {string}
+ */
+export function stripMarkdownBold(value) {
+  if (!value) return '';
+  return String(value).replace(/\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*/g, '$1');
+}
+
+/**
+ * 從字串中抽取第一個乾淨的 http(s) URL（排除尾隨全形括號、多餘半形右括號與中文標點）
  * @param {string} raw
  * @returns {string}
  */
 function extractFirstHttpUrl(raw) {
   const match = String(raw || '').match(/https?:\/\/[^\s（），。；;「」『』【】<>｜|]+/i);
   if (!match) return '';
-  const cleaned = match[0].replace(/[.,;:!?)\]】」』）]+$/, (m) => {
-    if (m.startsWith(')')) {
-      const openCount = (match[0].match(/\(/g) || []).length;
-      const closeCount = (match[0].match(/\)/g) || []).length;
-      if (closeCount <= openCount) return m;
+  let cleaned = match[0];
+  while (cleaned.length > 0) {
+    if (/[.,;:!?\]】」』）]$/.test(cleaned)) {
+      cleaned = cleaned.slice(0, -1);
+      continue;
     }
-    return '';
-  });
+    if (cleaned.endsWith(')')) {
+      const openCount = (cleaned.match(/\(/g) || []).length;
+      const closeCount = (cleaned.match(/\)/g) || []).length;
+      if (closeCount > openCount) {
+        cleaned = cleaned.slice(0, -1);
+        continue;
+      }
+    }
+    break;
+  }
   return sanitizeUrl(cleaned) || sanitizeUrl(match[0]);
 }
 
@@ -163,61 +258,66 @@ function extractFirstHnUrl(raw) {
 }
 
 /**
- * 三頻道通用裸網址淨化：
- * - 移除括號包住或獨立出現的裸網址（含平衡括號 URL 與緊接之「（HN 原帖）」等附註）
- * - 移除「短標籤（1～18 字）＋冒號＋https?://...」片段（不再依賴中文前綴白名單）
- * - 清除移除網址後殘留的孤立分隔符、空括號與尾端殘餘冒號／分號／逗號
+ * 三頻道通用裸網址與 Markdown 連結淨化：
+ * - 先將 Markdown 連結 [文字](https://...) 還原為「文字」並剝離網址
+ * - 移除角括號網址 <https://...>、括號包住或獨立出現的裸網址（含平衡括號 URL 與緊接附註）
+ * - 移除「短標籤（1～18 字）＋冒號＋https?://...」片段（含全形／半形冒號與豎線）
+ * - 支援同一則摘要內出現多條內嵌網址，並清除殘留孤立分隔符、空括號與尾端標點
  * - 保留正常敘述性標籤（如「市場解讀：…」「為何值得看：…」「時間：…」「活動時間：…」「版本：…」）與句尾標點
  * @param {string} text
  * @returns {string}
  */
 export function stripInlineUrls(text) {
   if (!text) return '';
-  let result = String(text);
+  let result = stripMarkdownBold(String(text));
   const hadUrl = /https?:\/\//i.test(result);
 
   if (hadUrl) {
     result = result
+      .replace(MARKDOWN_LINK_REGEX, (_, label) => String(label || '').trim())
       .replace(PAREN_FULLWIDTH_URL_REGEX, ' ')
       .replace(PAREN_HALFWIDTH_URL_REGEX, ' ')
       .replace(INLINE_LABELED_URL_REGEX, ' ')
+      .replace(ANGLE_URL_REGEX, ' ')
       .replace(BARE_URL_REGEX, ' ')
-      .replace(/[（(]\s*[｜|；;:：，,、]*\s*[）)]/g, ' ')
+      .replace(/[（(][\s｜|；;:：，,、/／]*[）)]/g, ' ')
+      .replace(/<\s*>/g, ' ')
       .replace(/[｜|](?:\s*[｜|])+/g, '｜')
       .replace(/[；;](?:\s*[；;])+/g, '；')
       .replace(/([。！？])(?:\s*[｜|；;])+/g, '$1 ')
-      .replace(/\s+([。，；！？、）)])/g, '$1')
+      .replace(/。(?:\s*。)+/g, '。')
+      .replace(/\s+([。，；！？、）),;!?])/g, '$1')
       .replace(/([（(])\s+/g, '$1')
+      .replace(/(?:^|\s)[｜|]+(?:\s|$)/g, ' ')
       .replace(/^[｜|；;:：，,、/／\s]+|[｜|；;:：，,、/／\s]+$/g, '');
   }
 
-  result = result
-    .replace(/(?:^|\s)[｜|]+(?:\s|$)/g, ' ')
-    .replace(/^[｜|\s]+|[｜|\s]+$/g, '');
+  result = result.replace(/^[｜|\s]+|[｜|\s]+$/g, '');
 
   return sanitizeText(result);
 }
 
 /**
- * 判斷文字是否屬於「無重大更新」占位條目
+ * 判斷文字是否屬於「無重大更新／無重大消息」占位條目
  * @param {string} text
  * @returns {boolean}
  */
-function isNoUpdatePlaceholder(text) {
+export function isNoUpdatePlaceholder(text) {
   if (!text) return true;
-  return NO_UPDATE_PLACEHOLDER_REGEX.test(String(text));
+  return NO_UPDATE_PLACEHOLDER_REGEX.test(String(text).trim());
 }
 
 /**
  * 清理單條 highlight 文字：通用攔截純「短標籤：https?://...」行、純裸網址行與中繼欄位行，並對有用重點行套用內嵌網址淨化
  * @param {string} rawLine
+ * @param {{ channel?: 'market' | 'game' | 'hn' | 'global' }} [options]
  * @returns {string}
  */
-export function cleanPublicHighlightLine(rawLine) {
+export function cleanPublicHighlightLine(rawLine, options = {}) {
   const initial = sanitizeText(String(rawLine || '').replace(/^[•・\-]\s*/, ''));
   if (!initial) return '';
   if (
-    /^https?:\/\//i.test(initial) ||
+    /^(?:<\s*)?https?:\/\//i.test(initial) ||
     LEADING_LABELED_URL_REGEX.test(initial) ||
     PURE_LABELED_URL_LINE_REGEX.test(initial) ||
     HIGHLIGHT_DROP_META_PREFIX_REGEX.test(initial)
@@ -228,7 +328,7 @@ export function cleanPublicHighlightLine(rawLine) {
   const withoutNumber = initial.replace(HIGHLIGHT_LEADING_NUMBER_REGEX, '').trim();
   if (
     !withoutNumber ||
-    /^https?:\/\//i.test(withoutNumber) ||
+    /^(?:<\s*)?https?:\/\//i.test(withoutNumber) ||
     LEADING_LABELED_URL_REGEX.test(withoutNumber) ||
     PURE_LABELED_URL_LINE_REGEX.test(withoutNumber) ||
     HIGHLIGHT_DROP_META_PREFIX_REGEX.test(withoutNumber)
@@ -239,14 +339,14 @@ export function cleanPublicHighlightLine(rawLine) {
   const cleaned = stripInlineUrls(withoutNumber);
   if (!cleaned) return '';
   if (
-    /^https?:\/\//i.test(cleaned) ||
+    /^(?:<\s*)?https?:\/\//i.test(cleaned) ||
     LEADING_LABELED_URL_REGEX.test(cleaned) ||
     HIGHLIGHT_DROP_META_PREFIX_REGEX.test(cleaned)
   ) {
     return '';
   }
   if (isNoUpdatePlaceholder(cleaned)) return '';
-  if (findPrivacyViolations(cleaned).length > 0) return '';
+  if (findPrivacyViolations(cleaned, { channel: options.channel }).length > 0) return '';
   return cleaned;
 }
 
@@ -265,36 +365,54 @@ function formatGameItemHighlight(item) {
     firstSentence && firstSentence !== item.title
       ? `${item.title}：${firstSentence}`
       : item.title;
-  return cleanPublicHighlightLine(line);
+  return cleanPublicHighlightLine(line, { channel: 'game' });
 }
 
 /**
- * 檢查文字是否包含任何禁止關鍵字或 email
+ * 檢查文字是否包含任何禁止關鍵字、投資脈絡詞、本機私有禁詞、持股分布標記或 email
  * @param {string} text
+ * @param {{ channel?: 'market' | 'game' | 'hn' | 'global' }} [options]
  * @returns {string[]} 命中的違規項目清單
  */
-export function findPrivacyViolations(text) {
+export function findPrivacyViolations(text, options = {}) {
+  const input = String(text || '');
+  if (!input) return [];
+  const channel = options?.channel || 'global';
   const hits = [];
-  const lower = text.toLowerCase();
+  const lower = input.toLowerCase();
 
-  for (const token of FORBIDDEN_TOKENS) {
-    if (lower.includes(token.toLowerCase())) {
+  for (const token of GLOBAL_FORBIDDEN_TOKENS) {
+    if (matchesForbiddenToken(input, lower, token)) {
       hits.push(`禁止關鍵字「${token}」`);
+    }
+  }
+
+  if (channel === 'market') {
+    for (const token of MARKET_ONLY_FORBIDDEN_TOKENS) {
+      if (matchesForbiddenToken(input, lower, token)) {
+        hits.push(`市場頻道禁止關鍵字「${token}」`);
+      }
+    }
+  }
+
+  for (const pattern of GLOBAL_FORBIDDEN_PATTERNS) {
+    if (pattern.regex.test(input)) {
+      hits.push(pattern.label);
     }
   }
 
   const privateTokens = loadPrivateForbiddenTokens();
   for (let i = 0; i < privateTokens.length; i += 1) {
-    if (lower.includes(privateTokens[i].toLowerCase())) {
+    if (matchesForbiddenToken(input, lower, privateTokens[i])) {
       hits.push(`本機私有禁止詞彙 #${i + 1}`);
     }
   }
 
-  if (PORTFOLIO_COUNT_REGEX.test(text)) {
+  if (PORTFOLIO_COUNT_REGEX.test(input)) {
     hits.push('疑似投資組合檔數分布標記');
   }
 
-  const emails = text.match(EMAIL_REGEX);
+  const emails = input.match(EMAIL_REGEX);
   if (emails && emails.length > 0) {
     hits.push(`電子郵件位址「${emails[0]}」`);
   }
@@ -303,7 +421,64 @@ export function findPrivacyViolations(text) {
 }
 
 /**
- * 清理單段文字：移除空白、郵件標頭與任何含「對持股意義」之行
+ * 單一真相源：對整份日報物件與序列化內容執行分頻道隱私掃描
+ * - 市場頻道（channels.market）與頂層中繼欄位套用最嚴格 market 規則（含單獨 Thesis / Dashboard）
+ * - 遊戲與 HN 頻道套用全域規則（含所有本機私有詞、無歧義禁詞、投資脈絡規則、email 與持股分布規則）
+ * - 同時掃描整份原始 JSON 字串確保無任何鍵名或額外欄位遺漏
+ * @param {Record<string, any> | null | undefined} digestObj
+ * @param {string} [rawSerialized]
+ * @returns {string[]}
+ */
+export function findDigestPrivacyViolations(digestObj, rawSerialized = '') {
+  const hits = [];
+  const seenBase = new Set();
+  const seenFull = new Set();
+
+  const pushHits = (prefix, list) => {
+    for (const item of list) {
+      const full = prefix ? `${prefix}${item}` : item;
+      if (!seenFull.has(full)) {
+        seenFull.add(full);
+        seenBase.add(item);
+        hits.push(full);
+      }
+    }
+  };
+
+  if (digestObj && typeof digestObj === 'object') {
+    const topMeta = [digestObj.date, digestObj.title, digestObj.publishedAt]
+      .filter(Boolean)
+      .join('\n');
+    if (topMeta) {
+      pushHits('[頂層] ', findPrivacyViolations(topMeta, { channel: 'market' }));
+    }
+
+    if (digestObj.channels && typeof digestObj.channels === 'object') {
+      for (const [chKey, chData] of Object.entries(digestObj.channels)) {
+        if (!chData) continue;
+        const scope =
+          chKey === 'market' || chKey === 'game' || chKey === 'hn' ? chKey : 'global';
+        pushHits(`[${chKey}] `, findPrivacyViolations(JSON.stringify(chData), { channel: scope }));
+      }
+    }
+  }
+
+  const fullText = rawSerialized || (digestObj ? JSON.stringify(digestObj) : '');
+  if (fullText) {
+    for (const item of findPrivacyViolations(fullText, { channel: 'global' })) {
+      if (!seenBase.has(item) && !seenFull.has(item)) {
+        seenFull.add(item);
+        seenBase.add(item);
+        hits.push(item);
+      }
+    }
+  }
+
+  return hits;
+}
+
+/**
+ * 清理單段文字：移除空白、郵件標頭與成對 Markdown 粗體標記
  * @param {string} value
  * @returns {string}
  */
@@ -312,7 +487,7 @@ function sanitizeText(value) {
   const cleanedLines = String(value)
     .replace(/\r\n/g, '\n')
     .split('\n')
-    .map((line) => line.trim())
+    .map((line) => stripMarkdownBold(line.trim()))
     .filter((line) => {
       if (!line) return false;
       if (HEADER_LINE_REGEX.test(line)) return false;
@@ -386,8 +561,8 @@ function splitChannelBlocks(rawText) {
 function extractPublicMeta(blockText) {
   const dateMatch =
     blockText.match(/Subject:[^\n]*?(\d{4}-\d{2}-\d{2})/) ||
-    blockText.match(/資料更新至：(\d{4}-\d{2}-\d{2})/);
-  const updatedMatch = blockText.match(/資料更新至：([^\n]+)/);
+    blockText.match(/資料更新至\s*[:：]\s*(\d{4}-\d{2}-\d{2})/);
+  const updatedMatch = blockText.match(/資料更新至\s*[:：]\s*([^\n]+)/);
 
   return {
     date: dateMatch ? dateMatch[1] : '',
@@ -398,16 +573,17 @@ function extractPublicMeta(blockText) {
 /**
  * 解析 [DISCORD]...[/DISCORD] 區塊中的 [SECTION] 與 [ITEM]
  * @param {string} blockText
+ * @param {{ channel?: 'market' | 'game' | 'hn' | 'global' }} [options]
  * @returns {Array<{ title: string, items: Array<{ title: string, text: string, url: string, image: string }> }>}
  */
-function parseDiscordBlock(blockText) {
+function parseDiscordBlock(blockText, options = {}) {
   const discordMatch = blockText.match(/\[DISCORD\]([\s\S]*?)\[\/DISCORD\]/);
   if (!discordMatch) {
     throw new Error('找不到 [DISCORD]...[/DISCORD] 公開區塊。');
   }
 
   const content = discordMatch[1];
-  const discordViolations = findPrivacyViolations(content);
+  const discordViolations = findPrivacyViolations(content, { channel: options.channel });
   if (discordViolations.length > 0) {
     throw new Error(`[DISCORD] 公開區塊偵測到禁止敏感資訊：${discordViolations.join('、')}`);
   }
@@ -458,6 +634,14 @@ function parseDiscordBlock(blockText) {
   return sections;
 }
 
+function normalizeHeadingLine(line) {
+  let text = String(line || '').trim();
+  text = text.replace(/^#{1,6}\s*/, '');
+  text = stripMarkdownBold(text);
+  text = text.replace(/^__([^_\n]+)__$/, '$1');
+  return text.trim();
+}
+
 /**
  * 從郵件正文（[DISCORD] 之前）擷取指定編號的公開段落
  * 僅供明確白名單的非個人公開段落使用
@@ -476,16 +660,16 @@ function extractNamedPublicSection(blockText, headingRegex) {
   const captured = [];
 
   for (const line of lines) {
-    const trimmed = line.trim();
+    const normalized = normalizeHeadingLine(line);
     if (!capturing) {
-      if (headingRegex.test(trimmed)) {
+      if (headingRegex.test(normalized)) {
         capturing = true;
       }
       continue;
     }
 
-    // 遇到下一個 ①~⑩ 段落標題就停止
-    if (/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/.test(trimmed)) {
+    // 遇到下一個 ①~⑩ 段落標題就停止（含 Markdown 標題與粗體包裹變體）
+    if (/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/.test(normalized)) {
       break;
     }
     captured.push(line);
@@ -500,7 +684,7 @@ function extractNamedPublicSection(blockText, headingRegex) {
  */
 function parseMarketChannel(blockText) {
   const { updatedAt } = extractPublicMeta(blockText);
-  const discordSections = parseDiscordBlock(blockText);
+  const discordSections = parseDiscordBlock(blockText, { channel: 'market' });
 
   const items = [];
   const sections = [];
@@ -509,8 +693,8 @@ function parseMarketChannel(blockText) {
 
   const sectionMetaMap = [
     { match: /Top\s*5/i, id: 'top5', label: '🔥 Top 5' },
-    { match: /其他重要新聞/, id: 'other', label: '📰 其他重要新聞' },
-    { match: /結論/, id: 'conclusion', label: '📌 市場結論' },
+    { match: /其他重要新聞|其餘重要新聞|其他新聞/, id: 'other', label: '📰 其他重要新聞' },
+    { match: /結論|總結/, id: 'conclusion', label: '📌 市場結論' },
   ];
 
   for (const sec of discordSections) {
@@ -521,7 +705,9 @@ function parseMarketChannel(blockText) {
 
     for (const rawItem of sec.items) {
       // 嚴格隱私防線：若公開區塊項目仍命中禁止詞即中止
-      const itemViolations = findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`);
+      const itemViolations = findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`, {
+        channel: 'market',
+      });
       if (itemViolations.length > 0) {
         throw new Error(`市場頻道項目偵測到禁止敏感資訊：${itemViolations.join('、')}`);
       }
@@ -559,8 +745,8 @@ function parseMarketChannel(blockText) {
   }
 
   // 白名單公開段落：④ 📅未來 24 小時重大可驗證事件（僅在完全不含敏感資訊時納入）
-  const eventsRaw = extractNamedPublicSection(blockText, /^④\s*📅\s*未來\s*24\s*小時/);
-  if (eventsRaw && findPrivacyViolations(eventsRaw).length === 0) {
+  const eventsRaw = extractNamedPublicSection(blockText, /^④\s*(?:📅\s*)?未來\s*24\s*小時/);
+  if (eventsRaw && findPrivacyViolations(eventsRaw, { channel: 'market' }).length === 0) {
     const eventItemIds = [];
     const chunks = eventsRaw.split(/\n(?=[•・\-]\s*)/).map((c) => c.trim()).filter(Boolean);
 
@@ -568,10 +754,12 @@ function parseMarketChannel(blockText) {
       const urlMatch = chunk.match(/來源\s*[:：]\s*(\S+)/) || chunk.match(/(https?:\/\/\S+)/i);
       const url = extractFirstHttpUrl(urlMatch ? urlMatch[1] : '') || sanitizeUrl(urlMatch ? urlMatch[1] : '');
       const cleanLine = stripInlineUrls(chunk.replace(/^[•・\-]\s*/, ''));
-      if (!cleanLine || findPrivacyViolations(cleanLine).length > 0) continue;
+      if (!cleanLine || findPrivacyViolations(cleanLine, { channel: 'market' }).length > 0) continue;
 
-      // 拆出時間與事件描述（支援「時間：事件」以及「12/24 事件」、「12/25 02:00，事件」格式）
-      const colonTimeSplit = cleanLine.match(/^([^：]+)：([\s\S]+)$/);
+      // 拆出時間與事件描述（支援全形「：」、半形「:」（不截斷 HH:MM）、以及「12/24 事件」、「12/25 02:00，事件」格式）
+      const colonTimeSplit =
+        cleanLine.match(/^([^：]+)：([\s\S]+)$/) ||
+        cleanLine.match(/^([^:\n]{1,30}(?:\s+\d{1,2}:\d{2})?):(?!\d)\s*([\s\S]+)$/);
       const prefixDateSplit =
         !colonTimeSplit &&
         cleanLine.match(
@@ -662,7 +850,7 @@ function normalizeGameMatchTitle(title) {
  */
 function parseGamePublicSectionEntries(sectionText) {
   const entries = [];
-  if (!sectionText || findPrivacyViolations(sectionText).length > 0) {
+  if (!sectionText || findPrivacyViolations(sectionText, { channel: 'game' }).length > 0) {
     return entries;
   }
 
@@ -678,7 +866,7 @@ function parseGamePublicSectionEntries(sectionText) {
     const contentLines = [];
 
     for (const rawLine of block.split('\n')) {
-      const line = rawLine.trim();
+      const line = stripMarkdownBold(rawLine.trim());
       if (!line) continue;
 
       const catMatch = line.match(/^【([^】]+)】$/);
@@ -704,7 +892,7 @@ function parseGamePublicSectionEntries(sectionText) {
         continue;
       }
 
-      if (/^https?:\/\//i.test(line)) {
+      if (/^(?:<\s*)?https?:\/\//i.test(line)) {
         if (!url) url = extractFirstHttpUrl(line);
         continue;
       }
@@ -729,7 +917,7 @@ function parseGamePublicSectionEntries(sectionText) {
     );
     const summary = stripInlineUrls(contentLines.slice(1).join(' '));
     if (!title || !summary) continue;
-    if (findPrivacyViolations(`${title}\n${summary}`).length > 0) continue;
+    if (findPrivacyViolations(`${title}\n${summary}`, { channel: 'game' }).length > 0) continue;
 
     entries.push({ category, title, summary, url });
   }
@@ -743,15 +931,15 @@ function parseGamePublicSectionEntries(sectionText) {
  * @returns {string}
  */
 function buildGameUpcomingNote(scheduleRaw) {
-  if (!scheduleRaw || findPrivacyViolations(scheduleRaw).length > 0) return '';
+  if (!scheduleRaw || findPrivacyViolations(scheduleRaw, { channel: 'game' }).length > 0) return '';
   const cleanedLines = scheduleRaw
     .replace(/\r\n/g, '\n')
     .split('\n')
-    .map((line) => line.trim().replace(/^[•・\-]\s*/, ''))
+    .map((line) => stripMarkdownBold(line.trim()).replace(/^[•・\-]\s*/, ''))
     .filter(
       (line) =>
         line &&
-        !/^https?:\/\//i.test(line) &&
+        !/^(?:<\s*)?https?:\/\//i.test(line) &&
         !LEADING_LABELED_URL_REGEX.test(line) &&
         !PURE_LABELED_URL_LINE_REGEX.test(line) &&
         !HIGHLIGHT_DROP_META_PREFIX_REGEX.test(line)
@@ -765,7 +953,7 @@ function buildGameUpcomingNote(scheduleRaw) {
   const rangeMatch = joined.match(/^([^：:]{3,30})[：:]/);
   const prefix = rangeMatch ? `${rangeMatch[1].trim()}：` : '';
   const note = stripInlineUrls(`${prefix}暫無已確認的大型新發售、賽季或活動。`);
-  return findPrivacyViolations(note).length === 0 ? note : '';
+  return findPrivacyViolations(note, { channel: 'game' }).length === 0 ? note : '';
 }
 
 /**
@@ -774,7 +962,7 @@ function buildGameUpcomingNote(scheduleRaw) {
  */
 function parseGameChannel(blockText) {
   const { updatedAt } = extractPublicMeta(blockText);
-  const discordSections = parseDiscordBlock(blockText);
+  const discordSections = parseDiscordBlock(blockText, { channel: 'game' });
 
   const items = [];
   const sections = [];
@@ -803,7 +991,9 @@ function parseGameChannel(blockText) {
     const itemIds = [];
 
     for (const rawItem of sec.items) {
-      const itemViolations = findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`);
+      const itemViolations = findPrivacyViolations(`${rawItem.title}\n${rawItem.text}`, {
+        channel: 'game',
+      });
       if (itemViolations.length > 0) {
         throw new Error(`遊戲頻道項目偵測到禁止敏感資訊：${itemViolations.join('、')}`);
       }
@@ -839,9 +1029,13 @@ function parseGameChannel(blockText) {
 
   // 以公開正文 ① 關注遊戲／③ 其餘重要新聞／④ 值得玩的 1 款（或值得一試） 補齊較完整的卡片描述
   const publicEntries = [
-    ...parseGamePublicSectionEntries(extractNamedPublicSection(blockText, /^①\s*(?:⭐\s*)?(?:關注遊戲|D4[／/]LOL)/i)),
+    ...parseGamePublicSectionEntries(
+      extractNamedPublicSection(blockText, /^①\s*(?:⭐\s*)?(?:關注遊戲|D4\s*[／/]\s*LOL)/i)
+    ),
     ...parseGamePublicSectionEntries(extractNamedPublicSection(blockText, /^③\s*/)),
-    ...parseGamePublicSectionEntries(extractNamedPublicSection(blockText, /^④\s*(?:🎮\s*)?(?:值得玩的|值得一試)/)),
+    ...parseGamePublicSectionEntries(
+      extractNamedPublicSection(blockText, /^④\s*(?:🎮\s*)?(?:值得玩的|值得一試|本日推薦)/)
+    ),
   ];
 
   if (publicEntries.length > 0) {
@@ -871,7 +1065,7 @@ function parseGameChannel(blockText) {
       if (
         matchedEntry &&
         matchedEntry.summary.length > item.summary.length &&
-        findPrivacyViolations(matchedEntry.summary).length === 0
+        findPrivacyViolations(matchedEntry.summary, { channel: 'game' }).length === 0
       ) {
         item.summary = matchedEntry.summary;
       }
@@ -879,17 +1073,20 @@ function parseGameChannel(blockText) {
   }
 
   // 白名單公開段落：④ 🎮值得玩的 1 款（或 ④ 🎮值得一試）
-  const pickRaw = extractNamedPublicSection(blockText, /^④\s*(?:🎮\s*)?(?:值得玩的|值得一試)/);
-  if (pickRaw && findPrivacyViolations(pickRaw).length === 0) {
+  const pickRaw = extractNamedPublicSection(
+    blockText,
+    /^④\s*(?:🎮\s*)?(?:值得玩的|值得一試|本日推薦)/
+  );
+  if (pickRaw && findPrivacyViolations(pickRaw, { channel: 'game' }).length === 0) {
     const urlMatch = pickRaw.match(/(?:來源|原文(?:連結)?)\s*[:：]\s*(\S+)/) || pickRaw.match(/(https?:\/\/\S+)/i);
     const url = extractFirstHttpUrl(urlMatch ? urlMatch[1] : '') || sanitizeUrl(urlMatch ? urlMatch[1] : '');
     const lines = pickRaw
       .split('\n')
-      .map((l) => l.trim())
+      .map((l) => stripMarkdownBold(l.trim()))
       .filter(
         (l) =>
           l &&
-          !/^https?:\/\//i.test(l) &&
+          !/^(?:<\s*)?https?:\/\//i.test(l) &&
           !LEADING_LABELED_URL_REGEX.test(l) &&
           !PURE_LABELED_URL_LINE_REGEX.test(l) &&
           !HIGHLIGHT_DROP_META_PREFIX_REGEX.test(l)
@@ -909,7 +1106,12 @@ function parseGameChannel(blockText) {
       pickSummary = onlyLine;
     }
 
-    if (pickTitle && pickSummary) {
+    if (
+      pickTitle &&
+      pickSummary &&
+      !isNoUpdatePlaceholder(pickTitle) &&
+      !isNoUpdatePlaceholder(pickSummary)
+    ) {
       seq += 1;
       const id = `game-${seq}`;
       items.push({
@@ -945,10 +1147,10 @@ function parseGameChannel(blockText) {
   };
 
   const worthWatchingRaw = extractNamedPublicSection(blockText, /^②\s*(?:🔥\s*)?(?:今日最值得關注|今日重點)/);
-  if (worthWatchingRaw && findPrivacyViolations(worthWatchingRaw).length === 0) {
+  if (worthWatchingRaw && findPrivacyViolations(worthWatchingRaw, { channel: 'game' }).length === 0) {
     const bullets = worthWatchingRaw
       .split('\n')
-      .map((l) => cleanPublicHighlightLine(l))
+      .map((l) => cleanPublicHighlightLine(l, { channel: 'game' }))
       .filter(Boolean);
     for (const line of bullets.slice(0, 5)) {
       pushHighlight(line);
@@ -959,10 +1161,10 @@ function parseGameChannel(blockText) {
   const scheduleHighlights = [];
   let upcomingNote = '';
   const scheduleRaw = extractNamedPublicSection(blockText, /^⑤\s*(?:⏰\s*)?未來\s*7\s*天/);
-  if (scheduleRaw && findPrivacyViolations(scheduleRaw).length === 0) {
+  if (scheduleRaw && findPrivacyViolations(scheduleRaw, { channel: 'game' }).length === 0) {
     const bullets = scheduleRaw
       .split('\n')
-      .map((l) => cleanPublicHighlightLine(l))
+      .map((l) => cleanPublicHighlightLine(l, { channel: 'game' }))
       .filter(Boolean);
     scheduleHighlights.push(...bullets);
 
@@ -1033,12 +1235,12 @@ const KNOWN_HN_CATEGORIES = new Set([
 
 const HN_POINTS_EXACT_RE = /^(?:(\d+)\s*Points?|Points?\s*[:：]?\s*(\d+))$/i;
 const HN_POINTS_LEADING_RE =
-  /^(?:(\d+)\s*Points?|Points?\s*[:：]?\s*(\d+))(?=$|[。\.，,；;：:｜\s])(?:[。\.，,；;：:｜\s]+([\s\S]*))?$/i;
+  /^(?:(\d+)\s*Points?|Points?\s*[:：]?\s*(\d+))(?=$|[。\.，,；;：:｜|\s])(?:[。\.，,；;：:｜|\s]+([\s\S]*))?$/i;
 const HN_COMMENTS_EXACT_RE = /^(?:(\d+)\s*Comments?|Comments?\s*[:：]?\s*(\d+))$/i;
 const HN_COMMENTS_LEADING_RE =
-  /^(?:(\d+)\s*Comments?|Comments?\s*[:：]?\s*(\d+))(?=$|[。\.，,；;：:｜\s])(?:[。\.，,；;：:｜\s]+([\s\S]*))?$/i;
+  /^(?:(\d+)\s*Comments?|Comments?\s*[:：]?\s*(\d+))(?=$|[。\.，,；;：:｜|\s])(?:[。\.，,；;：:｜|\s]+([\s\S]*))?$/i;
 const HN_DISCUSSION_PREFIX_RE = /^(?:HN(?:\s*討論)?|討論(?:連結)?|原文[／/]討論)\s*[:：]\s*([\s\S]*)$/i;
-const HN_INLINE_DISCUSSION_URL_RE = /(?:HN(?:\s*討論)?|討論(?:連結)?|原文[／/]討論)\s*[:：]\s*(https?:\/\/[^\s｜|]+)/i;
+const HN_INLINE_DISCUSSION_URL_RE = /(?:HN(?:\s*討論)?|討論(?:連結)?|原文[／/]討論)\s*[:：]\s*(?:<\s*)?(https?:\/\/[^\s｜|<>]+)/i;
 
 /**
  * 解析精確的 Points 片段（支援「837 Points」與「Points 837」及選填冒號）
@@ -1110,15 +1312,70 @@ export function normalizeHnCategory(rawCategory) {
 }
 
 /**
- * 展開 [DISCORD] TEXT 的「｜」分段，並將同一段內以分號／句號相連的 Points＋Comments 拆開
+ * 判斷單一片段是否像 HN 結構化中繼欄位（供全形「｜」與半形「|」混排時安全子切分）
+ * @param {string} str
+ * @returns {boolean}
+ */
+function looksLikeHnMetaFragment(str) {
+  const trimmed = stripMarkdownBold(String(str || '').trim());
+  if (!trimmed) return false;
+  return (
+    parseHnPointsExact(trimmed) !== null ||
+    parseHnPointsLeading(trimmed) !== null ||
+    parseHnCommentsExact(trimmed) !== null ||
+    parseHnCommentsLeading(trimmed) !== null ||
+    KNOWN_HN_CATEGORIES.has(trimmed) ||
+    HN_DISCUSSION_PREFIX_RE.test(trimmed) ||
+    /^(?:原標題|原文標題|原文|分類|補讀|來源|原文連結)\s*[:：]/i.test(trimmed) ||
+    /^(?:<\s*)?https?:\/\//i.test(trimmed)
+  );
+}
+
+/**
+ * 智慧切分全形「｜」與半形「|」：
+ * - 若全文不含全形「｜」，則以半形「|」切分
+ * - 若全文含全形「｜」，先以「｜」切分（保護英文原標題中偶見的「Foo | Bar」），僅對含 HN 中繼欄位的片段再以「|」子切分
+ * @param {string} text
+ * @returns {string[]}
+ */
+function splitHnPipeSegments(text) {
+  const raw = stripMarkdownBold(String(text || ''));
+  if (!raw.trim()) return [];
+  if (!raw.includes('｜')) {
+    if (!raw.includes('|')) return [raw.trim()];
+    return raw
+      .split('|')
+      .map((p) => p.trim())
+      .filter(Boolean);
+  }
+  const primary = raw
+    .split('｜')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const result = [];
+  for (const seg of primary) {
+    if (seg.includes('|')) {
+      const sub = seg
+        .split('|')
+        .map((p) => p.trim())
+        .filter(Boolean);
+      if (sub.length > 1 && sub.some(looksLikeHnMetaFragment)) {
+        result.push(...sub);
+        continue;
+      }
+    }
+    result.push(seg);
+  }
+  return result;
+}
+
+/**
+ * 展開 [DISCORD] TEXT 的「｜」／「|」分段，並將同一段內以分號／句號相連的 Points＋Comments 拆開
  * @param {string} text
  * @returns {string[]}
  */
 function expandHnDiscordParts(text) {
-  const rawParts = String(text || '')
-    .split('｜')
-    .map((p) => p.trim())
-    .filter(Boolean);
+  const rawParts = splitHnPipeSegments(text);
   const expanded = [];
 
   for (const part of rawParts) {
@@ -1201,7 +1458,7 @@ function parseHnDiscordItem(rawItem) {
         const extracted = extractFirstHttpUrl(auxUrlMatch[1]);
         if (extracted) url = extracted;
       }
-    } else if (PURE_LABELED_URL_LINE_REGEX.test(part) || /^https?:\/\/\S+$/i.test(part)) {
+    } else if (PURE_LABELED_URL_LINE_REGEX.test(part) || /^(?:<\s*)?https?:\/\/\S+$/i.test(part)) {
       const extractedHn = extractFirstHnUrl(part);
       if (extractedHn && !hnUrl) {
         hnUrl = extractedHn;
@@ -1211,10 +1468,10 @@ function parseHnDiscordItem(rawItem) {
       }
     } else if (origTitleMatch) {
       const candidate = origTitleMatch[1].trim();
-      if (/^https?:\/\//i.test(candidate)) {
+      if (/^(?:<\s*)?https?:\/\//i.test(candidate)) {
         if (!url) url = extractFirstHttpUrl(candidate);
       } else if (isValidHnOriginalTitle(candidate)) {
-        originalTitle = sanitizeText(candidate);
+        originalTitle = stripInlineUrls(candidate);
       }
     } else if (/^分類\s*[:：]/.test(part)) {
       category = sanitizeText(part.replace(/^分類\s*[:：]/, '')) || category;
@@ -1230,7 +1487,18 @@ function parseHnDiscordItem(rawItem) {
       category = sanitizeText(part);
     } else if (i === 0 && !originalTitle && pointsIdx >= 2 && isValidHnOriginalTitle(part)) {
       // 首段位於「分類｜Points」之前且無「原文：」前綴時，視為英文原標題
-      originalTitle = sanitizeText(part);
+      originalTitle = stripInlineUrls(part);
+    } else if (
+      i === 0 &&
+      !originalTitle &&
+      pointsIdx === -1 &&
+      parts.length >= 2 &&
+      !KNOWN_HN_CATEGORIES.has(part) &&
+      KNOWN_HN_CATEGORIES.has(parts[1]) &&
+      isValidHnOriginalTitle(part)
+    ) {
+      // 無 Points（如 YC 徵才文）但緊接第二段為已知分類時，首段視為英文原標題
+      originalTitle = stripInlineUrls(part);
     } else if (
       KNOWN_HN_CATEGORIES.has(part) &&
       !category &&
@@ -1325,11 +1593,8 @@ function applyHnMetaSegments(segments, target) {
  * @returns {boolean}
  */
 function isHnPublicMetaLine(line) {
-  if (!line || !line.includes('｜')) return false;
-  const segs = line
-    .split('｜')
-    .map((s) => s.trim())
-    .filter(Boolean);
+  if (!line || (!line.includes('｜') && !line.includes('|'))) return false;
+  const segs = splitHnPipeSegments(line);
   if (segs.length < 2) return false;
   const hasPointsOrComments = segs.some(
     (seg) => parseHnPointsExact(seg) !== null || parseHnCommentsExact(seg) !== null
@@ -1358,7 +1623,7 @@ function parseHnPublicSectionMeta(sectionText) {
 
   let current = null;
   for (const rawLine of sectionText.split('\n')) {
-    const line = rawLine.trim();
+    const line = stripMarkdownBold(rawLine.trim());
     if (!line) continue;
 
     // 支援「#1 標題」、「#1. 標題」、「1. 標題」，避免誤匹配以數字開頭的普通正文句子
@@ -1378,8 +1643,8 @@ function parseHnPublicSectionMeta(sectionText) {
         _summaryLines: [],
       };
 
-      // 若標題行內含「標題｜分類｜Points｜Comments」，一併抽取結構化中繼資訊
-      const headingSegments = rankMatch[3].split('｜').map((s) => s.trim()).filter(Boolean);
+      // 若標題行內含「標題｜分類｜Points｜Comments」（支援全形／半形豎線），一併抽取結構化中繼資訊
+      const headingSegments = splitHnPipeSegments(rankMatch[3]);
       if (headingSegments.length > 1) {
         applyHnMetaSegments(headingSegments.slice(1), current);
       }
@@ -1402,14 +1667,14 @@ function parseHnPublicSectionMeta(sectionText) {
     } else if (/^(?:原標題|原文標題)\s*[:：]/.test(line)) {
       const val = line.replace(/^(?:原標題|原文標題)\s*[:：]\s*/, '').trim();
       if (!current.originalTitle && isValidHnOriginalTitle(val)) {
-        current.originalTitle = sanitizeText(val);
+        current.originalTitle = stripInlineUrls(val);
       }
     } else if (/^原文\s*[:：]/.test(line)) {
       const val = line.replace(/^原文\s*[:：]\s*/, '').trim();
-      if (/^https?:\/\//i.test(val)) {
+      if (/^(?:<\s*)?https?:\/\//i.test(val)) {
         if (!current.url) current.url = extractFirstHttpUrl(val);
       } else if (!current.originalTitle && isValidHnOriginalTitle(val)) {
-        current.originalTitle = sanitizeText(val);
+        current.originalTitle = stripInlineUrls(val);
       }
     } else if (/^(?:補讀|時間[／/]補充來源|圖片)\s*[:：]/.test(line)) {
       const extractedHn = extractFirstHnUrl(line);
@@ -1427,7 +1692,7 @@ function parseHnPublicSectionMeta(sectionText) {
       }
     } else if (/^分類\s*[:：]/.test(line)) {
       const val = line.replace(/^分類\s*[:：]\s*/, '').trim();
-      const segs = val.split('｜').map((s) => s.trim()).filter(Boolean);
+      const segs = splitHnPipeSegments(val);
       applyHnMetaSegments(segs, current);
     } else if (/^(?:原文連結|來源)\s*[:：]/.test(line)) {
       const val = line.replace(/^(?:原文連結|來源)\s*[:：]\s*/, '').trim();
@@ -1442,9 +1707,9 @@ function parseHnPublicSectionMeta(sectionText) {
       }
       continue;
     } else if (isHnPublicMetaLine(line)) {
-      const segs = line.split('｜').map((s) => s.trim()).filter(Boolean);
+      const segs = splitHnPipeSegments(line);
       applyHnMetaSegments(segs, current);
-    } else if (!/^https?:\/\//i.test(line)) {
+    } else if (!/^(?:<\s*)?https?:\/\//i.test(line)) {
       const extractedHn = extractFirstHnUrl(line);
       if (extractedHn && !current.hnUrl) current.hnUrl = extractedHn;
       const cleaned = stripInlineUrls(line);
@@ -1516,7 +1781,7 @@ function buildConciseSummaryFromDeep(fullText) {
  */
 function parseHnChannel(blockText) {
   const { updatedAt } = extractPublicMeta(blockText);
-  const discordSections = parseDiscordBlock(blockText);
+  const discordSections = parseDiscordBlock(blockText, { channel: 'hn' });
 
   const breakingByRank = new Map();
   const deepReadByRank = new Map();
@@ -1548,17 +1813,17 @@ function parseHnChannel(blockText) {
   const publicMetaByRank = new Map();
   const publicDeepByRank = new Map();
   const breakingRaw = extractNamedPublicSection(blockText, /^①\s*(?:🚨\s*)?重大消息/);
-  if (breakingRaw && findPrivacyViolations(breakingRaw).length === 0) {
+  if (breakingRaw && findPrivacyViolations(breakingRaw, { channel: 'hn' }).length === 0) {
     mergeHnPublicMeta(publicMetaByRank, parseHnPublicSectionMeta(breakingRaw));
   }
-  const publicDeepRaw = extractNamedPublicSection(blockText, /^②\s*(?:⭐\s*)?Top\s*5/);
-  if (publicDeepRaw && findPrivacyViolations(publicDeepRaw).length === 0) {
+  const publicDeepRaw = extractNamedPublicSection(blockText, /^②\s*(?:⭐\s*)?(?:Top\s*5|深讀)/i);
+  if (publicDeepRaw && findPrivacyViolations(publicDeepRaw, { channel: 'hn' }).length === 0) {
     const parsedDeep = parseHnPublicSectionMeta(publicDeepRaw);
     mergeHnPublicMeta(publicDeepByRank, parsedDeep);
     mergeHnPublicMeta(publicMetaByRank, parsedDeep);
   }
-  const publicFrontRaw = extractNamedPublicSection(blockText, /^③\s*(?:📋\s*)?首頁/);
-  if (publicFrontRaw && findPrivacyViolations(publicFrontRaw).length === 0) {
+  const publicFrontRaw = extractNamedPublicSection(blockText, /^③\s*(?:📋\s*)?(?:首頁|完整)/);
+  if (publicFrontRaw && findPrivacyViolations(publicFrontRaw, { channel: 'hn' }).length === 0) {
     mergeHnPublicMeta(publicMetaByRank, parseHnPublicSectionMeta(publicFrontRaw));
   }
 
@@ -1566,7 +1831,7 @@ function parseHnChannel(blockText) {
   const highlights = [];
   const breakingSourceUrls = new Set();
   const breakingHnUrls = new Set();
-  if (breakingRaw && findPrivacyViolations(breakingRaw).length === 0) {
+  if (breakingRaw && findPrivacyViolations(breakingRaw, { channel: 'hn' }).length === 0) {
     let pendingRankTitle = '';
     const flushPendingRankTitle = () => {
       if (pendingRankTitle) {
@@ -1576,7 +1841,7 @@ function parseHnChannel(blockText) {
     };
 
     for (const rawLine of breakingRaw.split('\n')) {
-      const trimmed = rawLine.trim();
+      const trimmed = stripMarkdownBold(rawLine.trim());
       if (!trimmed) {
         flushPendingRankTitle();
         continue;
@@ -1608,14 +1873,14 @@ function parseHnChannel(blockText) {
 
       if (/^#\d+(?:\.\s*|\s+)/.test(trimmed)) {
         flushPendingRankTitle();
-        const cleanedHeading = cleanPublicHighlightLine(trimmed);
+        const cleanedHeading = cleanPublicHighlightLine(trimmed, { channel: 'hn' });
         if (cleanedHeading) {
           pendingRankTitle = cleanedHeading;
         }
         continue;
       }
 
-      const cleaned = cleanPublicHighlightLine(trimmed);
+      const cleaned = cleanPublicHighlightLine(trimmed, { channel: 'hn' });
       if (cleaned) {
         if (pendingRankTitle) {
           highlights.push(`${pendingRankTitle}：${cleaned}`);
@@ -1636,7 +1901,7 @@ function parseHnChannel(blockText) {
     const pubDeep = publicDeepByRank.get(rank);
     const pub = publicMetaByRank.get(rank);
 
-    const originalTitle = entry.originalTitle || pub?.originalTitle || '';
+    const originalTitle = stripInlineUrls(entry.originalTitle || pub?.originalTitle || '');
     const isFallbackCategory = (val) => !val || val === '其他' || val === '網路';
     const rawCategory = !isFallbackCategory(entry.category)
       ? entry.category
@@ -1756,7 +2021,7 @@ export function parseDigestText(rawText, options = {}) {
   const game = parseGameChannel(blocks.game);
   const hn = parseHnChannel(blocks.hn);
 
-  return {
+  const digest = {
     date,
     title: `每日雷達｜${date}`,
     channels: {
@@ -1765,6 +2030,13 @@ export function parseDigestText(rawText, options = {}) {
       hn,
     },
   };
+
+  const assembledViolations = findDigestPrivacyViolations(digest);
+  if (assembledViolations.length > 0) {
+    throw new Error(`組裝後公開日報偵測到禁止敏感資訊：${assembledViolations.join('、')}`);
+  }
+
+  return digest;
 }
 
 const TIMESTAMP_SORT_KEY_REGEX = /(\d{4})-(\d{2})-(\d{2})[\sT]+(\d{2}):(\d{2})/;
@@ -1944,7 +2216,7 @@ export function updateArchiveIndex(dataDir) {
   indexPayload.dates = dates;
 
   const indexJson = `${JSON.stringify(indexPayload, null, 2)}\n`;
-  const violations = findPrivacyViolations(indexJson);
+  const violations = findPrivacyViolations(indexJson, { channel: 'market' });
   if (violations.length > 0) {
     throw new Error(`data/index.json 隱私檢查失敗：${violations.join('、')}`);
   }
@@ -2019,8 +2291,8 @@ function main() {
   const digest = applyIdempotentPublishedAt(parsedDigest, outPath);
   const serialized = `${JSON.stringify(digest, null, 2)}\n`;
 
-  // 寫檔前強制執行嚴格隱私驗證
-  const violations = findPrivacyViolations(serialized);
+  // 寫檔前強制執行嚴格隱私驗證（分頻道＋全檔掃描）
+  const violations = findDigestPrivacyViolations(digest, serialized);
   if (violations.length > 0) {
     console.error(`❌ 隱私淨化檢查失敗，已中止輸出！命中項目：${violations.join('、')}`);
     process.exit(1);

@@ -1,0 +1,1031 @@
+{
+  "date": "2026-12-28",
+  "title": "每日雷達｜2026-12-28",
+  "publishedAt": "2026-12-28 08:30（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-28 07:21（Asia/Taipei）",
+      "highlights": [
+        "復市重點：區分法案程序與實施、量產與交付：台美港復市前沿用各市場最後正式收盤。接下來觀察美國晶片法案正式狀態、日本央行意見摘要及香港外貿數據；不以政策表態或量產宣告推定個別公司營收。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-9",
+            "market-10",
+            "market-11",
+            "market-12"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-8"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "川普改口：不簽 AI 晶片出口法案，但讓程序繼續",
+          "summary": "美國時間 12/27，川普表示不簽署 S.6088，但將讓法案循程序推進，與先前表示會簽署不同。國會已通過；若收到法案後 10 天內未簽也未否決、扣除週日且國會仍能接收否決，法案可在無簽名下成法。截至截稿未確認已成法或開始適用。 關鍵是正式成法狀態、實施日期、產品範圍與許可條件，不把不簽署誤讀成撤案。",
+          "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "SK 海力士提前量產 8 層 HBM4E",
+          "summary": "SK 海力士 12/27 公告，已啟動 8 層、32 GB HBM4E 量產，並計畫按客戶需求擴量；12 層 48 GB 版本先前已送樣，不能與本次量產混為一談。 這是新一代 AI 記憶體的供應進度，還不是整體缺貨解除，也不是特定客戶的交付承諾。",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+          "meta": {
+            "sourceDomain": "news.skhynix.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "中國 11 月工業利潤增速放緩至 4.9%",
+          "summary": "中國國家統計局 12/27 公布，11 月規模以上工業企業利潤年增 4.9%；前 11 月累計年增 14.8%，其中電腦、通訊與其他電子設備製造業累計利潤約翻倍。 總體增速放慢與電子業較強可以同時成立，港股復市後宜區分電子供應鏈與更廣泛的內需曝險。",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+          "meta": {
+            "sourceDomain": "stats.gov.cn"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "中國完成兩項對美貿易壁壘調查，結論未公布",
+          "summary": "中國商務部 12/27 表示，已完成涉及全球產供鏈及綠色產品貿易的兩項調查，將適時公布結論。這次未宣布新的關稅或反制措施。 美中貿易休戰延長不等於所有個別爭議解除；要等公布對象、措施與生效日，才能判斷曝險。",
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_fbaaf51cf0b84caa83dee6e48b2c063b.html",
+          "meta": {
+            "sourceDomain": "mofcom.gov.cn"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台灣成為美國第三大商品進口來源（滾動 12 個月）",
+          "summary": "中央社 12/27 彙整美國人口普查局統計：2025 年 11 月至 2026 年 10 月，美國自台進口 2,933 億美元，高於中國的 2,895 億美元。這是商品金額、不是件數，也不是單月排名。 台灣財政部同期間的出口統計顯示，對美出口增額主要來自資通與視聽產品，需求強度與產業集中要一併看。",
+          "url": "https://www.cna.com.tw/news/afe/202612270017.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "金管會：股票、ETF 市值不宜折算為信貸月收入",
+          "summary": "金管會 12/27 說明，已請銀行公會通函統一無擔保授信的 DBR 22 倍計算口徑，股票與 ETF 市值不宜折算計入月收入。這是無擔保信貸審核口徑，不是調整 ETF 交易規則。",
+          "url": "https://www.cna.com.tw/news/afe/202612270065.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台灣三類境外金融業務前 10 月稅前盈餘 29.84 億美元",
+          "summary": "中央社 12/27 引述金管會統計，台灣境外銀行、保險及證券業務前 10 月合計稅前盈餘 29.84 億美元，年增逾 8%；獲利主要來自境外銀行分行。",
+          "url": "https://www.cna.com.tw/news/afe/202612270148.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "復市重點：區分法案程序與實施、量產與交付",
+          "summary": "台美港復市前沿用各市場最後正式收盤。接下來觀察美國晶片法案正式狀態、日本央行意見摘要及香港外貿數據；不以政策表態或量產宣告推定個別公司營收。",
+          "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr",
+          "meta": {
+            "sourceDomain": "govinfo.gov"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "07:50｜日本央行發布 12/17–18 貨幣政策會議意見摘要",
+          "summary": "07:50｜日本央行發布 12/17–18 貨幣政策會議意見摘要。",
+          "url": "https://www.boj.or.jp/en/about/calendar/index.htm",
+          "meta": {
+            "time": "12/28",
+            "sourceDomain": "boj.or.jp"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "12/28｜台股 09:00、港股 09:30、美股 22:30 進入正常交易時段；開盤前不把指數期貨當現貨收盤",
+          "summary": "12/28｜台股 09:00、港股 09:30、美股 22:30 進入正常交易時段；開盤前不把指數期貨當現貨收盤。",
+          "url": "https://www.hkex.com.hk/News/HKEX-Calendar?defaultdate=2026-12-29&sc_lang=en",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "12/28｜香港公布 11 月對外商品貿易統計",
+          "summary": "12/28｜香港公布 11 月對外商品貿易統計。",
+          "url": "https://www.censtatd.gov.hk/en/scode230.html?productCo=",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "censtatd.gov.hk"
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "12/28｜新加坡法院排定 Megaspeed 涉犯罪所得案；截稿前未確認庭訊結果，也不是 NVIDIA 被起訴",
+          "summary": "12/28｜新加坡法院排定 Megaspeed 涉犯罪所得案；截稿前未確認庭訊結果，也不是 NVIDIA 被起訴。",
+          "url": "https://www.reuters.com/world/asia-pacific/megaspeed-international-be-charged-singapore-court-monday-2026-12-24/",
+          "meta": {
+            "time": "未來 24 小時",
+            "sourceDomain": "reuters.com"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-28 07:33（Asia/Taipei）",
+      "highlights": [
+        "Epic 今天送《紀念碑谷 3》PC 版，到 12/29 00:00。",
+        "《星光舞台》日版預定今天 11:00 恢復，尚未確認實際開服。",
+        "《妮姬》新年劇情 12/31 先上，新角色 1/1 才登場。",
+        "VRChat 創 Steam 同時在線新高，數字不含其他平台。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7",
+            "game-8",
+            "game-9"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-13"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-10",
+            "game-11",
+            "game-12"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《暗黑破壞神 IV》：今日無重大更新",
+          "summary": "已查暴雪新聞、官方更新檔及論壇 Hotfix，近 24 小時未見重大新增；已知 3.3.1 是先前版本，不是今日更新。",
+          "url": "https://news.blizzard.com/zh-tw/article/24316980/iv",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《英雄聯盟》：今日無重大更新",
+          "summary": "Riot 遊戲公告及官方賽事新聞近 24 小時未見重大新增；26.24 仍是官方公告的 2026 年最後一個正式版本。",
+          "url": "https://www.leagueoflegends.com/en-sg/news/game-updates/league-of-legends-patch-26-24-notes/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "產業",
+          "title": "VRChat 在 Steam 的同時在線創新高",
+          "summary": "SteamDB 記錄 12/26 的歷史峰值為 89,979 人，PC Gamer 於 12/27 報導。這只計 Steam 同時在線，並非跨平台人數或總帳號數。",
+          "url": "https://steamdb.info/app/438100/charts/",
+          "meta": {
+            "sourceDomain": "steamdb.info"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "產業",
+          "title": "Spike Chunsoft 回應《槍彈辯駁 2×2》外流影片",
+          "summary": "週末補追：發行商已請玩家勿觀看或散布外流影片，並表示對嚴重情況可能採取法律行動。北美與歐洲官方發售日仍列為 2027/1/14；不轉載外流內容。",
+          "url": "https://www.pcgamer.com/games/visual-novel/spike-chunsoft-says-it-will-take-firm-action-against-leaked-danganrona-2x2-footage-and-pursue-further-legal-action-in-the-most-serious-cases/",
+          "meta": {
+            "sourceDomain": "pcgamer.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "Epic PC 限免《紀念碑谷 3》，12/29 00:00 截止",
+          "summary": "Epic PC 商店確認台北時間 12/29 00:00 前可免費領取，領取後保留在遊戲庫。支援繁體中文，玩法以轉換視角與旋轉建築解謎，另有駕船探索。",
+          "url": "https://store.epicgames.com/p/monument-valley-3-e8f642",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "活動／更新",
+          "title": "《星光舞台》日版預定 12/28 11:00 恢復服務",
+          "summary": "官方最新緊急維護公告把預定復服時間定為日本 12/28 12:00，即台北 11:00；截稿時仍在最後確認，並非已開服。",
+          "url": "https://x.com/imascg_stage/status/2137111594668789871",
+          "meta": {
+            "sourceDomain": "x.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "updates",
+          "sectionTitle": "活動／更新",
+          "title": "《勝利女神：妮姬》新年劇情 12/31 上線，Dorothy: Goddess 1/1 登場",
+          "summary": "Level Infinite 公告，新年更新包含全語音劇情 FAIRY TALE’S END；新可操作角色 Dorothy: Goddess 與其對應服裝預定於 1/1 推出，不和劇情提早一天算。公告未列台灣伺服器的精確開放時間。",
+          "url": "https://www.gamespress.com/en-US/GODDESS-OF-VICTORY-NIKKE-RINGS-IN-2027-WITH-THE-RETURN-OF-DOROTHY-NEW-",
+          "meta": {
+            "sourceDomain": "gamespress.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "updates",
+          "sectionTitle": "活動／更新",
+          "title": "《逃離塔科夫》第二季開始",
+          "summary": "週末補追：1.4.0.0 已推出，帶來 UNTAR Control 主題與季票；活動任務限 PvP 賽季模式，季票進度則可跨 PvP 賽季、PvP 區與 PvE 區。",
+          "url": "https://steamcommunity.com/app/3932890/allnews/",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "updates",
+          "sectionTitle": "活動／更新",
+          "title": "《Fortnite》×《魔戒》公布索倫頭目日期",
+          "summary": "週末補追：Epic 確認索倫頭目排定 12/31（官方公布日期，未給台北開放時刻），擊敗可取得至尊魔戒。商店聯動物品目前只有即將推出的說法，確切日期與價格未確認。",
+          "url": "https://www.ggrecon.com/articles/fortnite-lord-of-the-rings-sauron-boss/",
+          "meta": {
+            "sourceDomain": "ggrecon.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/29 10:00｜《Pokémon GO》新年活動開始",
+          "summary": "台灣時間 12/29 10:00 開跑；亮晶晶寶可夢保證交換上限提升至 55，要到 12/30 02:00 才生效。",
+          "url": "https://pokemongo.com/zh-Hant/news/new-years-2027",
+          "meta": {
+            "sourceDomain": "pokemongo.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "12/31 22:59｜《Final Fantasy XIV》國際版星芒祭截止",
+          "summary": "依國際版官方公告換算台北時間；活動任務要求角色至少 15 級。",
+          "url": "https://na.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td",
+          "meta": {
+            "sourceDomain": "na.finalfantasyxiv.com"
+          }
+        },
+        {
+          "id": "game-12",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/1 12:40｜VRChat 跨年演出",
+          "summary": "VRChat 官方公告，bbno$ 與特別來賓 Ironmouse 將於台北時間 1/1 12:40 登場。",
+          "url": "https://steamcommunity.com/app/438100?l=english",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-13",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "《逃離塔科夫》",
+          "summary": "《逃離塔科夫》第二季：適合已熟悉撤離玩法、想回鍋試新賽季規則的人。主要取捨是學習負擔較高，而且限定賽季任務不能在 PvE 區完成。",
+          "url": "https://steamcommunity.com/app/3932890/allnews/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "steamcommunity.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-28 07:46（Asia/Taipei）",
+      "highlights": [
+        "Epoch AI 估輝達 AI 晶片使用全球約 6–9% 的 EUV 產能：Epoch AI 估計，製造輝達 AI 晶片在 2026 年用了全球 6–9% 的 EUV 曝光產能，2023 年約 1%。研究把邏輯晶粒與高頻寬記憶體（HBM）都納入；約六成的曝光用量增幅來自 HBM，部分期間使用出貨預測。",
+        "第 40 屆 Chaos Communication Congress：Model_Citizens：第 40 屆 Chaos Communication Congress 於當地 12/27–30 在德國漢堡舉行。官網分開整理主舞台議程、社群自辦場次及演講影片入口。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-5",
+            "hn-7"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-10",
+            "hn-18"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "抽走後來者的梯子，鎖住未來",
+          "originalTitle": "Pulling Up the Ladder, Locking Down the Future",
+          "category": "科技產業",
+          "points": 825,
+          "comments": 389,
+          "summary": "上榜的是一篇評論，標題批評先行者限制後來者的機會；原文頁未能直接讀取。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51074546",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "joshstrange.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "JSON Huang：在 GPU 上解析 JSON",
+          "originalTitle": "JSON Huang: an algorithm for parsing JSON on GPUs",
+          "category": "軟體開發",
+          "points": 415,
+          "comments": 82,
+          "summary": "作者介紹用 GPU 解析 JSON 的演算法；未核實實作及效能。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "http://chunkofcoal.com/posts/gpu-json/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51075712",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "chunkofcoal.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "作者整理自己知道的算術張量幾何",
+          "originalTitle": "Everything I know about arithmetic tensor geometry",
+          "category": "科學",
+          "points": 91,
+          "comments": 26,
+          "summary": "一篇以算術張量幾何為主題的數學筆記。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "http://blog.sigfpe.com/2026/12/everything-i-know-about-arithmetic.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51045308",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.sigfpe.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "SHA-512 密碼分析研究",
+          "originalTitle": "New Collision Attacks on SHA-512",
+          "category": "資安",
+          "points": 524,
+          "comments": 165,
+          "summary": "首頁列有一則 SHA-512 研究；保留排名與討論量，不轉載攻擊內容或連結。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "Epoch AI 估輝達 AI 晶片使用全球約 6–9% 的 EUV 產能",
+          "originalTitle": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+          "category": "晶片",
+          "points": 332,
+          "comments": 260,
+          "summary": "Epoch AI 估計，製造輝達 AI 晶片在 2026 年用了全球 6–9% 的 EUV 曝光產能，2023 年約 1%。研究把邏輯晶粒與高頻寬記憶體（HBM）都納入；約六成的曝光用量增幅來自 HBM，部分期間使用出貨預測。",
+          "deepSummary": "Epoch AI 估計，製造輝達 AI 晶片在 2026 年用了全球 6–9% 的 EUV 曝光產能，2023 年約 1%。研究把邏輯晶粒與高頻寬記憶體（HBM）都納入；約六成的曝光用量增幅來自 HBM，部分期間使用出貨預測。 為什麼值得看：把 AI 晶片供給只看成邏輯製程，會漏掉記憶體對同一批設備產能的需求；這是模型估算，不是晶圓廠實測。",
+          "whyItMatters": "",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+          "hnUrl": "https://news.ycombinator.com/item?id=51073598",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "epoch.ai"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "TinyApps：小於 1.44 MB 的 Win／Mac 軟體索引",
+          "originalTitle": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+          "category": "軟體開發",
+          "points": 299,
+          "comments": 56,
+          "summary": "TinyApps 是持續可瀏覽的老牌軟體索引，主要收錄 Windows 工具，也保留 macOS 分類。首頁把備份、檔案、圖形、系統和文字等工具分開列出。",
+          "deepSummary": "TinyApps 是持續可瀏覽的老牌軟體索引，主要收錄 Windows 工具，也保留 macOS 分類。首頁把備份、檔案、圖形、系統和文字等工具分開列出。 為什麼值得看：它適合當成尋找小型單用途工具的入口；老舊版本的相容性與下載安全仍要另外確認。",
+          "whyItMatters": "",
+          "url": "https://tinyapps.org/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51073734",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "tinyapps.org"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "第 40 屆 Chaos Communication Congress：Model_Citizens",
+          "originalTitle": "Model_Citizens: 40th Chaos Communication Congress",
+          "category": "資安",
+          "points": 203,
+          "comments": 98,
+          "summary": "第 40 屆 Chaos Communication Congress 於當地 12/27–30 在德國漢堡舉行。官網分開整理主舞台議程、社群自辦場次及演講影片入口。",
+          "deepSummary": "第 40 屆 Chaos Communication Congress 於當地 12/27–30 在德國漢堡舉行。官網分開整理主舞台議程、社群自辦場次及演講影片入口。 為什麼值得看：即使不在現場，也可先看主議程，再從官方影音入口追蹤有發布的場次。",
+          "whyItMatters": "",
+          "url": "https://events.ccc.de/congress/2026/infos/startpage.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51074580",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "events.ccc.de"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "一篇針對 Anubis 預設設定的批評",
+          "originalTitle": "Everything Wrong With Anubis('s default configuration)",
+          "category": "資安",
+          "points": 28,
+          "comments": 5,
+          "summary": "只保留這則網站防護設定議題的排名與摘要，不轉載操作細節或連結。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "Asahi Linux：Linux 7.4 開發進度",
+          "originalTitle": "Asahi Linux Progress Linux 7.4",
+          "category": "軟體開發",
+          "points": 436,
+          "comments": 179,
+          "summary": "Asahi Linux 專案的 Linux 7.4 進度報告；首頁標題不等於所有機種都已支援。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51072336",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "asahilinux.org"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "糞便菌相模型在研究資料中辨識約九成大腸直腸癌病例",
+          "originalTitle": "New stool test detects 90% of colorectal cancer cases",
+          "category": "科學",
+          "points": 208,
+          "comments": 78,
+          "summary": "日內瓦大學團隊用既有臨床資料訓練模型，依糞便菌相辨識病例，在研究資料中辨識約九成癌症病例。這篇 12 月報導引用的是 2025 年發表的論文；報導說後續臨床試驗仍在規劃，不能把研究數字當成例行篩檢的表現，也不能據此用糞便檢測替代大腸鏡。",
+          "deepSummary": "日內瓦大學團隊用既有臨床資料訓練模型，依糞便菌相辨識病例，在研究資料中辨識約九成癌症病例。這篇 12 月報導引用的是 2025 年發表的論文；報導說後續臨床試驗仍在規劃，不能把研究數字當成例行篩檢的表現，也不能據此用糞便檢測替代大腸鏡。 為什麼值得看：重點是未來能否在真實篩檢族群重現結果，以及對早期病例和不同病灶的表現。",
+          "whyItMatters": "",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+          "hnUrl": "https://news.ycombinator.com/item?id=51076855",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "sciencedaily.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "多媒體專利：MPEG-1、MPEG-2 與 MPEG-4 Visual",
+          "originalTitle": "Multimedia patents: MPEG-1, MPEG-2 and MPEG-4 Visual",
+          "category": "科技產業",
+          "points": 36,
+          "comments": 6,
+          "summary": "文章回顧三項影音標準相關專利，未據此判定任何產品的授權義務。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://jbkempf.com/blog/2026/multimedia-patents-mpeg-1-2-4/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51076992",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jbkempf.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "MASS：Music Assistant 的 Shelf Selector",
+          "originalTitle": "MASS: Music Assistant Shelf Selector",
+          "category": "軟體開發",
+          "points": 9,
+          "comments": 0,
+          "summary": "專案名稱顯示它是 Music Assistant 的選取介面；未核實支援方式。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://beyondtheveg.co.uk/mass/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51050428",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "beyondtheveg.co.uk"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "《金融時報》：AI 債務保險成本升至紀錄高位",
+          "originalTitle": "AI debt insurance cost surges to record level",
+          "category": "投資",
+          "points": 143,
+          "comments": 75,
+          "summary": "標題聚焦 AI 相關債務的信用風險成本，未核實樣本、期間或幅度。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+          "hnUrl": "https://news.ycombinator.com/item?id=51077249",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ft.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "Jucheware：北韓 IT 工作者的日常軟體（影片）",
+          "originalTitle": "Jucheware: The Everyday Software of North Korean IT Workers [video]",
+          "category": "科技產業",
+          "points": 69,
+          "comments": 9,
+          "summary": "大會影片主題是北韓資訊工作者日常使用的軟體。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
+          "hnUrl": "https://news.ycombinator.com/item?id=51075346",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "media.ccc.de"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "模擬真人滑鼠動作的實驗",
+          "originalTitle": "I spent 4 days trying to fake a human mouse",
+          "category": "資安",
+          "points": 332,
+          "comments": 95,
+          "summary": "首頁標題描述模擬滑鼠行為的嘗試；不轉載可用於規避偵測的內容或連結。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "Zen 3 的預測式儲存轉送",
+          "originalTitle": "Predictive store forwarding on Zen 3",
+          "category": "晶片",
+          "points": 47,
+          "comments": 11,
+          "summary": "文章標題聚焦 Zen 3 的記憶體作業與微架構行為。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://hexrat.cc/pages/blog/2026_12_23",
+          "hnUrl": "https://news.ycombinator.com/item?id=51024725",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "hexrat.cc"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "頻率調變（FM）合成",
+          "originalTitle": "Frequency Modulation Synthesis",
+          "category": "軟體開發",
+          "points": 25,
+          "comments": 0,
+          "summary": "文章以 FM 音訊合成為主題。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.spencersalazar.com/archive/frequency-modulation-synthesis/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51042938",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.spencersalazar.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "用不重疊的程序生成花紋填滿任意形狀",
+          "originalTitle": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+          "category": "科學",
+          "points": 580,
+          "comments": 45,
+          "summary": "MIT Media Lab 專案示範，先在任意輪廓裡分配錨點與幾何區域，再限制葉片、花朵和枝條的位置，避免圖形重疊。作者也將這套方法應用到多色字型。",
+          "deepSummary": "MIT Media Lab 專案示範，先在任意輪廓裡分配錨點與幾何區域，再限制葉片、花朵和枝條的位置，避免圖形重疊。作者也將這套方法應用到多色字型。 為什麼值得看：它把看似自由的裝飾設計轉成可控制的空間配置，適合關注生成藝術或字型工具的讀者。",
+          "whyItMatters": "",
+          "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51065904",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "media.mit.edu"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "調查報導：一名通緝人物在西非的影響力",
+          "originalTitle": "He was one of the world’s most wanted men, so he bought a west African country",
+          "category": "網路及其他",
+          "points": 279,
+          "comments": 139,
+          "summary": "普立茲中心刊載調查報導；不將標題修辭視為對國家所有權的字面陳述。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country",
+          "hnUrl": "https://news.ycombinator.com/item?id=51072509",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "pulitzercenter.org"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Tailremote：小到可放進磁碟片的 WebRTC 桌面串流工具",
+          "originalTitle": "Tailremote, a WebRTC desktop streaming that fits on a floppy",
+          "category": "軟體開發",
+          "points": 116,
+          "comments": 37,
+          "summary": "專案主打輕量 WebRTC 桌面串流，未核實實際大小與效能。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/LewisOrton/tailremote",
+          "hnUrl": "https://news.ycombinator.com/item?id=51036693",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "dav1d 1.6.0「Concorde」",
+          "originalTitle": "Dav1d 1.6.0 Concorde",
+          "category": "軟體開發",
+          "points": 255,
+          "comments": 51,
+          "summary": "標題指向 dav1d 的 Concorde 版本；未核實具體更新。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51071146",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jbkempf.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "社群爭議：AI 是否應獲授致命決策權",
+          "originalTitle": "Anthropic engineer argues Claude should have conditional lethal authority",
+          "category": "AI／LLM／Agent",
+          "points": 46,
+          "comments": 21,
+          "summary": "這是社群貼文轉述的個人觀點，未核實發言脈絡，也不等於 Anthropic 公司政策。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://x.com/nicodalporto/status/2137242152950452287?Dk=A8h1U4g3ClTyuvbKEsk&s=20",
+          "hnUrl": "https://news.ycombinator.com/item?id=51079241",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "x.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "Ask HN：你最喜歡哪個深刻又簡潔的解釋？",
+          "originalTitle": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?",
+          "category": "網路及其他",
+          "points": 343,
+          "comments": 361,
+          "summary": "社群徵集讓讀者印象深刻的解釋與教學材料。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51073273",
+          "hnUrl": "https://news.ycombinator.com/item?id=51073273",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "OSNews 報導 Windows 3.1 原始碼外流",
+          "originalTitle": "Windows 3.1 source code leaked",
+          "category": "軟體開發",
+          "points": 134,
+          "comments": 28,
+          "summary": "報導聲稱舊版 Windows 原始碼外流，未驗證資料真偽。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51075782",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "osnews.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "恩斯特・馬赫的觀點得到平反了嗎？",
+          "originalTitle": "The Vindication of Ernst Mach?",
+          "category": "科學",
+          "points": 24,
+          "comments": 5,
+          "summary": "文章以馬赫與普朗克相關的科學哲學爭論為題。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+          "hnUrl": "https://news.ycombinator.com/item?id=51018813",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "aeon.co"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "讓鏡頭像人眼一樣工作（影片）",
+          "originalTitle": "\"I Built a Camera Lens That Works Like the Human Eye\" [video]",
+          "category": "硬體",
+          "points": 135,
+          "comments": 13,
+          "summary": "影片作者展示一款聲稱模仿人眼運作的鏡頭，未核實機制或成果。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.youtube.com/watch?v=C0heNYbhG3s",
+          "hnUrl": "https://news.ycombinator.com/item?id=51023882",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "youtube.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "那個替網站攔阻機器人的動漫角色",
+          "originalTitle": "The anime girl blocking bots from websites",
+          "category": "資安",
+          "points": 101,
+          "comments": 109,
+          "summary": "文章以網站自動流量防護與其動漫形象為題。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.keyspace.blog/p/the-anime-girl-protecting-websites",
+          "hnUrl": "https://news.ycombinator.com/item?id=51077295",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "keyspace.blog"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "統合回顧檢視哪些方法有助降低犯罪與暴力",
+          "originalTitle": "Meta-review identifies what works and what doesn't, to reduce crime and violence",
+          "category": "科學",
+          "points": 219,
+          "comments": 428,
+          "summary": "大學研究新聞介紹犯罪與暴力預防的證據回顧，未據首頁推論單一措施成效。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and",
+          "hnUrl": "https://news.ycombinator.com/item?id=51070087",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bsos.umd.edu"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "Apollo 預測：美國 AI 算力至 2028 年將增至五倍以上",
+          "originalTitle": "US AI Compute to More Than Quintuple by 2028",
+          "category": "投資",
+          "points": 43,
+          "comments": 40,
+          "summary": "這是機構預測，不是已實現的算力或已確認的建設量。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028",
+          "hnUrl": "https://news.ycombinator.com/item?id=51078365",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "apollo.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "日本年度用語報導：因 AI 而失業的說法",
+          "originalTitle": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+          "category": "科技產業",
+          "points": 488,
+          "comments": 246,
+          "summary": "首頁報導以 gyurareru 描述 AI 就業替代焦慮，不據此推論日本官方失業率。 僅標題／HN 資訊，未核實原文",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.nippon.com/en/articles/-/58275",
+          "hnUrl": "https://news.ycombinator.com/item?id=51072023",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nippon.com"
+          }
+        }
+      ]
+    }
+  }
+}
