@@ -1,7 +1,18 @@
 {
-  "latest": "2026-12-28",
-  "publishedAt": "2026-12-28 08:30（Asia/Taipei）",
+  "latest": "2026-12-29",
+  "publishedAt": "2026-12-29 08:19（Asia/Taipei）",
   "dates": [
+    {
+      "date": "2026-12-29",
+      "title": "每日雷達｜2026-12-29",
+      "file": "./data/2026-12-29.json",
+      "counts": {
+        "market": 11,
+        "game": 8,
+        "hn": 30
+      },
+      "publishedAt": "2026-12-29 08:19（Asia/Taipei）"
+    },
     {
       "date": "2026-12-28",
       "title": "每日雷達｜2026-12-28",

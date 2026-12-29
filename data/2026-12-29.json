@@ -1,0 +1,946 @@
+{
+  "date": "2026-12-29",
+  "title": "每日雷達｜2026-12-29",
+  "publishedAt": "2026-12-29 08:19（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-29 07:20（Asia/Taipei）",
+      "highlights": [
+        "結論：留意出口規則落地與企業公告：台、港、美三地主要指數同日走弱，但美國費半小漲、油價回落。近期最值得追的是出口限制的法律進度、許可範圍與企業公告，而非把所有市場波動歸為同一原因。"
+      ],
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "🔥 重要消息",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8",
+            "market-9"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "section-1",
+          "sectionTitle": "🔥 重要消息",
+          "title": "美股小跌，費半由跌轉升",
+          "summary": "12/28 道瓊跌 0.11%、標普 500 跌 0.16%、那斯達克跌 0.38%；費城半導體指數逆勢小升。美國對古巴發動空襲後，旅遊類股承壓，晶片股並未整體跟跌。",
+          "url": "https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "section-1",
+          "sectionTitle": "🔥 重要消息",
+          "title": "美國對中 AI 晶片法案：已知條文，尚未核實成法",
+          "summary": "國會公開的 S.6088 文本納入部分先進晶片許可的事前通報。川普表示不簽、但會讓法案循程序推進；目前未核實正式成法、實施細則及個別產品適用。",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088cps/xhtml/BILLS-119s6088cps.html",
+          "meta": {
+            "sourceDomain": "govinfo.gov"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "section-1",
+          "sectionTitle": "🔥 重要消息",
+          "title": "台股跌破 38,000，金融弱於電子",
+          "summary": "12/28 加權指數收 37,870.34，跌 169.68 點；成交值 5,283.6 億元，金融類跌 1.49%，電子類跌 0.23%。",
+          "url": "https://www.cna.com.tw/news/afe/202612280127.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "section-1",
+          "sectionTitle": "🔥 重要消息",
+          "title": "港股終止五連升，科技股領跌",
+          "summary": "恒指 12/28 收 22,383 點，跌 1.38%；恒生科技指數收 3,495 點，跌 3.48%。科技股跌幅明顯大於大盤。",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883127-20261228.htm",
+          "meta": {
+            "sourceDomain": "news.rthk.hk"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "section-1",
+          "sectionTitle": "🔥 重要消息",
+          "title": "新加坡起訴 Megaspeed，不是起訴 NVIDIA",
+          "summary": "新加坡警方證實 Megaspeed 於 12/28 面對兩項涉及犯罪所得的控罪，案件涉及搭載 NVIDIA 晶片的伺服器；起訴不等於定罪。",
+          "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
+          "meta": {
+            "sourceDomain": "police.gov.sg"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國國防部決定將長鑫存儲移出 1260H 名單",
+          "summary": "美國聯邦公報預刊文件點名 CXMT，並保留未來重新列名的可能。1260H 名單與出口許可屬不同機制，移出不代表出口限制同步解除。",
+          "url": "https://public-inspection.federalregister.gov/2026-26493.pdf",
+          "meta": {
+            "sourceDomain": "public-inspection.federalregister.gov"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "Strategy 發行普通股並回購優先股，未買賣 BTC",
+          "summary": "12/28 的 SEC 8-K 揭露，普通股銷售淨得 3 億美元，其中 2.426 億回購 STRC、5,740 萬留作美元現金；該週 BTC 持有量維持 855,000 枚。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+          "meta": {
+            "sourceDomain": "sec.gov"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "布蘭特原油回吐漲勢，結算跌至 90.15 美元",
+          "summary": "12/28 布蘭特原油期貨結算跌約 0.7%，報每桶 90.15 美元。地緣政治消息未轉化為持續的當日油價上漲。",
+          "url": "https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國公債殖利率變動有限",
+          "summary": "華爾街日報在美東 12/28 16:05 報導，10 年期約 5.035%、2 年期約 4.854%，兩者較前一交易日變動均不足 1 個基點。",
+          "url": "https://www.wsj.com/finance/jgbs-consolidate-amid-year-end-holiday-thinned-trade-a2044180",
+          "meta": {
+            "sourceDomain": "wsj.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "結論：留意出口規則落地與企業公告",
+          "summary": "台、港、美三地主要指數同日走弱，但美國費半小漲、油價回落。近期最值得追的是出口限制的法律進度、許可範圍與企業公告，而非把所有市場波動歸為同一原因。",
+          "url": "https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 10 月 FHFA 房價指數與 S&P Cotality Case-Shiller 房價指數",
+          "summary": "美國 10 月 FHFA 房價指數與 S&P Cotality Case-Shiller 房價指數。觀察房價與利率的相互影響，不把落後兩個月的數據當即時需求。",
+          "url": "https://www.fhfa.gov/data/hpi",
+          "meta": {
+            "time": "台北 12/29 22:00",
+            "sourceDomain": "fhfa.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-29 07:31（Asia/Taipei）",
+      "highlights": [
+        "Epic 送《Alien: Isolation》PC 標準版，台灣時間 12/30 00:00 截止。",
+        "《鋼彈 激戰任務2》規劃在 2027 年春季結束線上服務；離線版仍在開發。",
+        "《Vivid World》已登上兩代 Switch；想先免費試合作戰術，可玩新增繁中的《Tactful Tactics》試玩版。",
+        "《Free Fire》1/1 開始首波週年活動，包含免費 Evo Bizon。"
+      ],
+      "sections": [
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-1",
+            "game-2",
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-8"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "updates",
+          "sectionTitle": "新作／上市",
+          "title": "《Vivid World》登上 Switch 與 Switch 2",
+          "summary": "• 《Vivid World》登上 Switch 與 Switch 2 任天堂兩版商店皆列 12/28 發售。這款隊伍構築遊戲讓玩家搭配角色與寶石，在隨機地下城進行自動戰鬥。",
+          "url": "https://www.nintendo.com/us/store/products/vivid-world-switch-2/",
+          "meta": {
+            "sourceDomain": "nintendo.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "updates",
+          "sectionTitle": "新作／上市",
+          "title": "《Ultimate Hunting》在 Steam 開放搶先體驗",
+          "summary": "開發團隊於 12/28 確認上線，初期以非洲地區為舞台，提供追蹤動物、自由探索與任務。官方提醒仍有待修問題，並非正式完整版。",
+          "url": "https://steamcommunity.com/games/1376880/announcements/detail/756205396310363291",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "新作／上市",
+          "title": "免費四人剷雪遊戲《豪雪》推出英文更新",
+          "summary": "Studio In-se 在 itch.io 免費發布 Windows 版，支援 1–4 人；12/28 的 1.1.0 加入英文介面與字幕，語音仍為日文。",
+          "url": "https://studio-in-se.itch.io/gosetsu",
+          "meta": {
+            "sourceDomain": "studio-in-se.itch.io"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "產業",
+          "title": "《鋼彈 激戰任務2》預計 2027 年春季結束線上服務",
+          "summary": "• 《鋼彈 激戰任務2》預計 2027 年春季結束線上服務 萬代南夢宮宣布，軍團與線上對戰將停止，確切日期未定。規劃中的離線版可預覽已取得的機體並進行自由演習；資料繼承細節尚未公布。",
+          "url": "https://bo2.ggame.jp/tw/notice/",
+          "meta": {
+            "sourceDomain": "bo2.ggame.jp"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "Epic PC 版《Alien: Isolation》限時免費",
+          "summary": "• Epic PC 版《Alien: Isolation》限時免費 Epic 商品頁確認標準版免費至台灣時間 12/30 00:00；不包含所有 DLC 的合集。遊戲以躲避異形為主，是單人潛行生存恐怖。",
+          "url": "https://store.epicgames.com/en-US/p/alien-isolation",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "《Tactful Tactics》免費試玩版加入繁體中文",
+          "summary": "12/28 的 0.1.3 更新加入繁中介面與遊戲文字，也讓玩家看清隊友瞄準的目標與預估傷害。Steam 免費試玩支援 1–6 人線上合作，搶先體驗確切日期未定。",
+          "url": "https://www.ludens.com.tw/tactful-tactics-demo-0-1-3-traditional-chinese/",
+          "meta": {
+            "sourceDomain": "ludens.com.tw"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "updates",
+          "sectionTitle": "活動",
+          "title": "《Free Fire》10 週年首波活動 1/1 上線",
+          "summary": "• 《Free Fire》10 週年首波活動 1/1 上線 Garena 12/28 公布，首波活動包括免費領取週年 Evo Bizon、改版的排位獎勵，以及玩家設計徵選。武器後續可用活動代幣升級。",
+          "url": "https://ff.garena.com/en/article/1786/",
+          "meta": {
+            "sourceDomain": "ff.garena.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "•《Tactful Tactics》0.1.3 免費試玩：適合想和朋友一起排戰術、同回合規劃行動的玩家",
+          "summary": "•《Tactful Tactics》0.1.3 免費試玩：適合想和朋友一起排戰術、同回合規劃行動的玩家。缺點是試玩僅四關，也沒有正式搶先體驗日期。",
+          "url": "https://store.steampowered.com/app/5206590/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "store.steampowered.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-29 07:44（Asia/Taipei）",
+      "highlights": [
+        "美國對古巴發動空襲：美聯社報導美國於 12/28 對古巴發動空襲，古巴隨後宣布切斷剩餘外交關係。美方稱行動出於安全威脅，古巴否認相關說法；美聯社指出，美方未提供足以證實其說法的證據。",
+        "研究團隊通報 Ansible Galaxy 供應鏈事件：Ansible 社群確認 Galaxy 發生資安事件，暫時關站、輪替憑證並使既有工作階段失效；這不等於所有套件都遭竄改。Lava 建議核對近期下載的 collections，也要納入 CI、鏡像與快取來源。",
+        "Claude Desktop 裝置檢測測試已停用；木馬定性未證實：據 Business Insider，Anthropic 工程師稱 Claude Desktop 曾測試用裝置訊號辨識帳號轉售，且測試已停止；工程師稱測試不讀取聊天。外部觀察與工程師說法不能證明投稿標題所暗示的惡意意圖或普遍受影響範圍。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-7",
+            "hn-24",
+            "hn-28"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-7",
+            "hn-14",
+            "hn-24",
+            "hn-28",
+            "hn-29"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "停止使用 Claude 的倡議",
+          "originalTitle": "Time to DeClaude",
+          "category": "AI／LLM／Agent",
+          "points": 851,
+          "comments": 178,
+          "summary": "有網站呼籲停用 Claude；這是倡議，不是事件證據。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://de-claude.net/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093837",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "de-claude.net"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "Linux man-pages 因經費不足停止維護",
+          "originalTitle": "Linux man-pages are no longer maintained due to lack of funding",
+          "category": "軟體開發",
+          "points": 472,
+          "comments": 227,
+          "summary": "投稿標題稱資金不足導致 Linux man-pages 維護停止；原郵件與 HN 討論未能讀取，不能據此判定所有 Linux 手冊均停止更新。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093501",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lwn.net"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "有專案聲稱可檢查 Claude Desktop 是否執行可疑程式",
+          "originalTitle": "Check if Claude's trojan ran on your device",
+          "category": "資安",
+          "points": 486,
+          "comments": 159,
+          "summary": "有人發布自查工具；未驗證偵測準確性，也不建議僅憑貼文執行第三方程式。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093851",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "Fraude：彙整對 Anthropic 的批評",
+          "originalTitle": "Fraude – Anthropic Wall of Shame",
+          "category": "科技產業",
+          "points": 230,
+          "comments": 42,
+          "summary": "批評網站整理對公司的指控；彙整不代表指控已獲證實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://edison-land.github.io/fraude/?lang=en",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093899",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "edison-land.github.io"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "哪些作品將在 2027 年進入公有領域？",
+          "originalTitle": "What will enter the public domain in 2027?",
+          "category": "網路及其他",
+          "points": 228,
+          "comments": 58,
+          "summary": "The Public Domain Review 整理 2027 年公有領域題材，各地著作權規則可能不同。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51092981",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "publicdomainreview.org"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "用 Three.js 做出黏土動畫風格",
+          "originalTitle": "Claymation with Three.js",
+          "category": "軟體開發",
+          "points": 539,
+          "comments": 95,
+          "summary": "開發者分享以 Three.js 呈現黏土動畫觀感的專案。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/fournarin/claymation",
+          "hnUrl": "https://news.ycombinator.com/item?id=51090336",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "研究團隊通報 Ansible Galaxy 供應鏈事件",
+          "originalTitle": "Major breach of Ansible's official registry",
+          "category": "資安",
+          "points": 407,
+          "comments": 88,
+          "summary": "Ansible 社群確認 Galaxy 發生資安事件，暫時關站、輪替憑證並使既有工作階段失效；這不等於所有套件都遭竄改。",
+          "deepSummary": "Ansible 社群確認 Galaxy 發生資安事件，暫時關站、輪替憑證並使既有工作階段失效；這不等於所有套件都遭竄改。Lava 建議核對近期下載的 collections，也要納入 CI、鏡像與快取來源。",
+          "whyItMatters": "基礎設施自動化通常擁有高權限，值得先盤點已下載套件，而非只等網站恢復。",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise",
+          "hnUrl": "https://news.ycombinator.com/item?id=51090466",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "lava.security"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "一位 DeepSeek 工程師的思維",
+          "originalTitle": "The Mind of a DeepSeek Engineer",
+          "category": "AI／LLM／Agent",
+          "points": 203,
+          "comments": 94,
+          "summary": "文章以 DeepSeek 工程師為主題，呈現對其工作與思考方式的觀察。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093131",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fredgao.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "Six Flags 雲霄飛車傷害事故的監管調查",
+          "originalTitle": "Regulators Blamed Brain Injuries Related to Six Flags' Roller Coaster on Riders",
+          "category": "網路及其他",
+          "points": 82,
+          "comments": 22,
+          "summary": "報導質疑監管機關如何認定相關腦部傷害責任。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lamaterial.com/p/x2-six-flags-investigation",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093891",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lamaterial.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "分析稱古巴空襲前押注「會發生」的買方中新帳戶占 32.5%",
+          "originalTitle": "New Polymarket accounts tripled to 32.5% of YES buyers before the Cuba strike",
+          "category": "投資",
+          "points": 46,
+          "comments": 8,
+          "summary": "作者稱新帳戶占比升至 32.5%；帳戶年齡單獨不能證明內線交易。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.petervijeh.com/projects/cuba-strike",
+          "hnUrl": "https://news.ycombinator.com/item?id=51095595",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "petervijeh.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "從 Amtrunk 檔案回看 CIA 在古巴的歷史",
+          "originalTitle": "The CIA's Covert Playbook in Cuba: An \"Amtrunk\" Precedent",
+          "category": "網路及其他",
+          "points": 21,
+          "comments": 13,
+          "summary": "國家安全檔案館以 Amtrunk 為案例回顧美國對古巴的秘密行動史。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nsarchive.gwu.edu/briefing-book/cuba/2026-11-17/cias-covert-playbook-cuba-amtrunk-precedent",
+          "hnUrl": "https://news.ycombinator.com/item?id=51095482",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nsarchive.gwu.edu"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "Morris 蠕蟲：一則原始碼考古報導",
+          "originalTitle": "The recovery of the Morris Worm's original source code, after 38 years",
+          "category": "資安",
+          "points": 29,
+          "comments": 4,
+          "summary": "文章稱尋回 Morris 蠕蟲的原始碼。僅保留歷史索引，不附原文與討論直連。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/news",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "研究大型音樂祭裡蚊子的叮咬偏好",
+          "originalTitle": "Mosquito biting preferences at a large music festival",
+          "category": "科學",
+          "points": 91,
+          "comments": 54,
+          "summary": "研究以大型音樂祭為場域，觀察蚊子對不同人的叮咬情形。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014875",
+          "hnUrl": "https://news.ycombinator.com/item?id=51092939",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "journals.plos.org"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "OpenSSH 10.7 發布",
+          "originalTitle": "OpenSSH 10.7",
+          "category": "資安",
+          "points": 486,
+          "comments": 123,
+          "summary": "OpenSSH 於 12/28 發布 10.7，官方說明包含多項安全與一般修正。",
+          "deepSummary": "OpenSSH 於 12/28 發布 10.7，官方說明包含多項安全與一般修正。可攜版對外識別為 10.7p2，維運端應依發行版公告確認實際修補狀態。",
+          "whyItMatters": "資產盤點和版本規則若只比對單一字串，可能誤判已修補主機。",
+          "url": "https://www.openssh.org/releasenotes.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51087429",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "openssh.org"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "用便宜掌機玩經典電腦角色扮演遊戲",
+          "originalTitle": "Old cRPGs on a Cheap Plastic Handheld",
+          "category": "遊戲",
+          "points": 72,
+          "comments": 23,
+          "summary": "作者分享在平價掌機上玩舊式電腦 RPG 的經驗。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://max.engineer/miyoo-flip-crpgs",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093092",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "max.engineer"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "突破 Git 瓶頸：在伺服器擴充 Git 服務",
+          "originalTitle": "Beyond the Git bottleneck: scaling Git on any server",
+          "category": "軟體開發",
+          "points": 35,
+          "comments": 7,
+          "summary": "文章討論伺服器上的 Git 效能與擴充。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.source.dev/journal/beyond-the-git-bottleneck",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093845",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "source.dev"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "QBasically：重訪 QBasic 的專案",
+          "originalTitle": "QBasically",
+          "category": "軟體開發",
+          "points": 200,
+          "comments": 86,
+          "summary": "首頁介紹名為 QBasically 的專案；功能細節未核實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.qbasically.com/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51089265",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "qbasically.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "AI 從 1968 年太空照片辨識出疑似核試閃光",
+          "originalTitle": "A new A.I. find in a 1968 photo from space: The flash of a nuclear test",
+          "category": "科學",
+          "points": 231,
+          "comments": 85,
+          "summary": "報導稱 AI 協助辨識歷史照片中的亮點；未核實辨識方法或結果。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51036649",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nytimes.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "Show HN：用 3D 模擬學習駕駛帆船",
+          "originalTitle": "Show HN: Learn to crew and skipper a yacht - theory and 3D simulated exercises",
+          "category": "網路及其他",
+          "points": 44,
+          "comments": 8,
+          "summary": "專案主打帆船理論與 3D 模擬練習，不等於實際航海訓練。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://yacht-simulator.up.railway.app/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093827",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "yacht-simulator.up.railway.app"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Starlink 用戶終端安全研究演講",
+          "originalTitle": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+          "category": "資安",
+          "points": 272,
+          "comments": 62,
+          "summary": "會議議程列出針對 Starlink 終端的安全研究；不附攻擊示範與討論直連。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/news",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "社群質疑 Anthropic 如何處理研究者帳號與成果",
+          "originalTitle": "Anthropic is stealing researchers' work and banning their accounts?",
+          "category": "科技產業",
+          "points": 1739,
+          "comments": 511,
+          "summary": "貼文提出研究成果與帳號處置指控；互動數不是證據。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+          "hnUrl": "https://news.ycombinator.com/item?id=51086611",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "會議影片：AES 實作的側通道風險",
+          "originalTitle": "Breaking AES for the Price of a Kebab: DIY Side-Channel Power Analysis [video]",
+          "category": "資安",
+          "points": 12,
+          "comments": 0,
+          "summary": "首頁列出與 AES 側通道風險有關的會議影片；不轉載實作方法或討論直連。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/news",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "Show HN：Stem Fission 音樂分軌模型",
+          "originalTitle": "Show HN: Stem Fission, a new music source separation model",
+          "category": "AI／LLM／Agent",
+          "points": 22,
+          "comments": 5,
+          "summary": "研究專案介紹用模型把混合音訊分離為不同聲部。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/facebookresearch/stem-fission",
+          "hnUrl": "https://news.ycombinator.com/item?id=51094636",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "Claude Desktop 裝置檢測測試已停用；木馬定性未證實",
+          "originalTitle": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+          "category": "資安",
+          "points": 2825,
+          "comments": 750,
+          "summary": "據 Business Insider，Anthropic 工程師稱 Claude Desktop 曾測試用裝置訊號辨識帳號轉售，且測試已停止；工程師稱測試不讀取聊天。",
+          "deepSummary": "據 Business Insider，Anthropic 工程師稱 Claude Desktop 曾測試用裝置訊號辨識帳號轉售，且測試已停止；工程師稱測試不讀取聊天。外部觀察與工程師說法不能證明投稿標題所暗示的惡意意圖或普遍受影響範圍。",
+          "whyItMatters": "應把資料蒐集的實際範圍、用戶告知與停用政策，和社群的木馬定性分開。",
+          "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+          "hnUrl": "https://news.ycombinator.com/item?id=51080837",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "結合 OWASP 與 NIST 指引的 AI 供應商採購套件",
+          "originalTitle": "OWASP LLM v2.0 and NIST AI 600-1 vendor procurement kit and CLI",
+          "category": "資安",
+          "points": 16,
+          "comments": 1,
+          "summary": "專案把 OWASP LLM v2.0 與 NIST AI 600-1 應用到採購檢查表與命令列工具。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093486",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "Tell HN：多看新手投稿與留言",
+          "originalTitle": "Tell HN: Read more \"noob\" stories and comments",
+          "category": "網路及其他",
+          "points": 58,
+          "comments": 21,
+          "summary": "站內貼文鼓勵讀者多留意新手的問題、故事與觀點。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51093184",
+          "hnUrl": "https://news.ycombinator.com/item?id=51093184",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "觀點：AI 在生物學面對的難題不同於數學",
+          "originalTitle": "Biology won't fall to AI the way math did",
+          "category": "科學",
+          "points": 103,
+          "comments": 173,
+          "summary": "作者以觀點文比較兩個學科，不是對 AI 能力的實證結論。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://bartkolendowski.com/writing/biology-is-not-math.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51065739",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bartkolendowski.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "美國對古巴發動空襲",
+          "originalTitle": "US launches airstrikes on Cuba",
+          "category": "網路及其他",
+          "points": 825,
+          "comments": 1914,
+          "summary": "美聯社報導美國於 12/28 對古巴發動空襲，古巴隨後宣布切斷剩餘外交關係。",
+          "deepSummary": "美聯社報導美國於 12/28 對古巴發動空襲，古巴隨後宣布切斷剩餘外交關係。美方稱行動出於安全威脅，古巴否認相關說法；美聯社指出，美方未提供足以證實其說法的證據。",
+          "whyItMatters": "空襲與外交決定是已報導事件；對行動理由的說法應分開看。",
+          "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
+          "hnUrl": "https://news.ycombinator.com/item?id=51083354",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "apnews.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "FastAPI 透過 FastMCP 支援 MCP",
+          "originalTitle": "FastAPI now supports MCP (powered by FastMCP)",
+          "category": "軟體開發",
+          "points": 187,
+          "comments": 44,
+          "summary": "FastAPI 官方文件提供以 FastMCP 將應用功能公開為 MCP 工具的做法，並另外說明驗證與依賴注入。",
+          "deepSummary": "FastAPI 官方文件提供以 FastMCP 將應用功能公開為 MCP 工具的做法，並另外說明驗證與依賴注入。開發者可在既有服務上增加工具介面，不必另外維護一套應用。",
+          "whyItMatters": "公開給 Agent 前，仍要逐項確認工具權限與參數是否應對外暴露。",
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51086720",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "fastapi.tiangolo.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "檔案描述元如何攜帶額外資訊",
+          "originalTitle": "File descriptors with strings attached",
+          "category": "軟體開發",
+          "points": 60,
+          "comments": 11,
+          "summary": "LWN 文章討論檔案描述元與附加資訊的關係；未核實具體機制。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://lwn.net/SubscriberLink/1114754/3bfddc26bdba67ac/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51090522",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lwn.net"
+          }
+        }
+      ]
+    }
+  }
+}
