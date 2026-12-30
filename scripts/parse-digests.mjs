@@ -647,13 +647,15 @@ function normalizeHeadingLine(line) {
  * 僅供明確白名單的非個人公開段落使用
  * @param {string} blockText
  * @param {RegExp} headingRegex
+ * @param {{ stopHeadingRegex?: RegExp }} [options]
  * @returns {string}
  */
-function extractNamedPublicSection(blockText, headingRegex) {
+function extractNamedPublicSection(blockText, headingRegex, options = {}) {
   const beforeDiscord = blockText.split('[DISCORD]')[0] || '';
   const body = beforeDiscord.includes('\n---\n')
     ? beforeDiscord.split('\n---\n').slice(1).join('\n---\n')
     : beforeDiscord;
+  const stopHeadingRegex = options.stopHeadingRegex || /^[①②③④⑤⑥⑦⑧⑨⑩]\s*/;
 
   const lines = body.split('\n');
   let capturing = false;
@@ -668,8 +670,8 @@ function extractNamedPublicSection(blockText, headingRegex) {
       continue;
     }
 
-    // 遇到下一個 ①~⑩ 段落標題就停止（含 Markdown 標題與粗體包裹變體）
-    if (/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/.test(normalized)) {
+    // 遇到下一個段落標題就停止（含 Markdown 標題與粗體包裹變體）
+    if (stopHeadingRegex.test(normalized)) {
       break;
     }
     captured.push(line);
@@ -1775,6 +1777,53 @@ function buildConciseSummaryFromDeep(fullText) {
   return normalized;
 }
 
+const HN_PUBLIC_BREAKING_HEADING_RE = /^(?:①\s*)?(?:🚨\s*)?重大消息/;
+const HN_PUBLIC_DEEP_HEADING_RE = /^(?:②\s*)?(?:⭐\s*)?(?:Top\s*5|深讀)/i;
+const HN_PUBLIC_FRONT_HEADING_RE = /^(?:③\s*)?(?:📋\s*)?(?:首頁|完整)/;
+const HN_PUBLIC_SECTION_STOP_RE =
+  /^(?:[①②③④⑤⑥⑦⑧⑨⑩]\s*|🚨\s*重大消息|⭐\s*(?:Top\s*5|深讀)|📋\s*(?:首頁|完整)|(?:重大消息|Top\s*5\s*深讀)(?:\s*[（(][^）)\n]{1,20}[）)])?$|首頁完整\s*1\s*[–—\-~～]\s*\d+)/i;
+
+/**
+ * 剝除 HN 重大消息標題行首的排名／編號與尾端「｜分類｜Points｜Comments」中繼欄位
+ * @param {string} rawHeading
+ * @returns {string}
+ */
+function stripHnHeadingMeta(rawHeading) {
+  const stripped = String(rawHeading || '')
+    .replace(/^[•・\-]\s*/, '')
+    .replace(HIGHLIGHT_LEADING_NUMBER_REGEX, '')
+    .trim();
+  if (!stripped) return '';
+  const segments = splitHnPipeSegments(stripped);
+  if (segments.length > 1 && segments.slice(1).some(looksLikeHnMetaFragment)) {
+    return segments[0];
+  }
+  return stripped;
+}
+
+/**
+ * 由 HN 重大消息條目產生乾淨且無裸網址的保底 highlight 文案
+ * @param {{ title?: string, summary?: string, deepSummary?: string }} item
+ * @returns {string}
+ */
+function formatHnBreakingItemHighlight(item) {
+  if (!item) return '';
+  const cleanTitle = cleanPublicHighlightLine(stripHnHeadingMeta(item.title || ''), {
+    channel: 'hn',
+  });
+  const cleanSummary = cleanPublicHighlightLine(item.summary || item.deepSummary || '', {
+    channel: 'hn',
+  });
+  if (!cleanTitle && !cleanSummary) return '';
+  if (cleanTitle && cleanSummary && cleanSummary !== cleanTitle) {
+    return (
+      cleanPublicHighlightLine(`${cleanTitle}：${cleanSummary}`, { channel: 'hn' }) ||
+      cleanTitle
+    );
+  }
+  return cleanTitle || cleanSummary;
+}
+
 /**
  * 解析 Hacker News 頻道（[DISCORD] 區塊 + 公開「重大消息」快讀重點）
  * @param {string} blockText
@@ -1809,33 +1858,53 @@ function parseHnChannel(blockText) {
     }
   }
 
-  // 白名單公開段落補充：① 重大消息、② Top 5 深讀 與 ③ 首頁 1–30（僅在通過隱私檢查時用來補齊 [DISCORD] 省略的欄位）
+  // 白名單公開段落補充：①／🚨 重大消息、②／⭐ Top 5 深讀 與 ③／📋 首頁 1–30（僅在通過隱私檢查時用來補齊 [DISCORD] 省略的欄位）
   const publicMetaByRank = new Map();
   const publicDeepByRank = new Map();
-  const breakingRaw = extractNamedPublicSection(blockText, /^①\s*(?:🚨\s*)?重大消息/);
+  const hnSectionOpts = { stopHeadingRegex: HN_PUBLIC_SECTION_STOP_RE };
+  const breakingRaw = extractNamedPublicSection(
+    blockText,
+    HN_PUBLIC_BREAKING_HEADING_RE,
+    hnSectionOpts
+  );
   if (breakingRaw && findPrivacyViolations(breakingRaw, { channel: 'hn' }).length === 0) {
     mergeHnPublicMeta(publicMetaByRank, parseHnPublicSectionMeta(breakingRaw));
   }
-  const publicDeepRaw = extractNamedPublicSection(blockText, /^②\s*(?:⭐\s*)?(?:Top\s*5|深讀)/i);
+  const publicDeepRaw = extractNamedPublicSection(
+    blockText,
+    HN_PUBLIC_DEEP_HEADING_RE,
+    hnSectionOpts
+  );
   if (publicDeepRaw && findPrivacyViolations(publicDeepRaw, { channel: 'hn' }).length === 0) {
     const parsedDeep = parseHnPublicSectionMeta(publicDeepRaw);
     mergeHnPublicMeta(publicDeepByRank, parsedDeep);
     mergeHnPublicMeta(publicMetaByRank, parsedDeep);
   }
-  const publicFrontRaw = extractNamedPublicSection(blockText, /^③\s*(?:📋\s*)?(?:首頁|完整)/);
+  const publicFrontRaw = extractNamedPublicSection(
+    blockText,
+    HN_PUBLIC_FRONT_HEADING_RE,
+    hnSectionOpts
+  );
   if (publicFrontRaw && findPrivacyViolations(publicFrontRaw, { channel: 'hn' }).length === 0) {
     mergeHnPublicMeta(publicMetaByRank, parseHnPublicSectionMeta(publicFrontRaw));
   }
 
-  // 公開段落：① 🚨重大消息 精簡條列（濾除獨立 HN／來源／原文網址行、重複編號與無效占位行）
+  // 公開段落：①／🚨 重大消息 精簡條列（濾除獨立 HN／來源／原文網址行、中繼欄位行、重複編號與無效占位行）
   const highlights = [];
+  const seenHighlights = new Set();
+  const pushHighlight = (line) => {
+    const normalized = cleanPublicHighlightLine(line, { channel: 'hn' });
+    if (!normalized || seenHighlights.has(normalized)) return;
+    seenHighlights.add(normalized);
+    highlights.push(normalized);
+  };
   const breakingSourceUrls = new Set();
   const breakingHnUrls = new Set();
   if (breakingRaw && findPrivacyViolations(breakingRaw, { channel: 'hn' }).length === 0) {
     let pendingRankTitle = '';
     const flushPendingRankTitle = () => {
       if (pendingRankTitle) {
-        highlights.push(pendingRankTitle);
+        pushHighlight(pendingRankTitle);
         pendingRankTitle = '';
       }
     };
@@ -1873,20 +1942,29 @@ function parseHnChannel(blockText) {
 
       if (/^#\d+(?:\.\s*|\s+)/.test(trimmed)) {
         flushPendingRankTitle();
-        const cleanedHeading = cleanPublicHighlightLine(trimmed, { channel: 'hn' });
+        const cleanedHeading = cleanPublicHighlightLine(stripHnHeadingMeta(trimmed), {
+          channel: 'hn',
+        });
         if (cleanedHeading) {
           pendingRankTitle = cleanedHeading;
         }
         continue;
       }
 
-      const cleaned = cleanPublicHighlightLine(trimmed, { channel: 'hn' });
+      if (
+        isHnPublicMetaLine(trimmed) ||
+        /^(?:原標題|原文標題|分類)\s*[:：]/.test(trimmed)
+      ) {
+        continue;
+      }
+
+      const cleaned = cleanPublicHighlightLine(stripHnHeadingMeta(trimmed), { channel: 'hn' });
       if (cleaned) {
         if (pendingRankTitle) {
-          highlights.push(`${pendingRankTitle}：${cleaned}`);
+          pushHighlight(`${pendingRankTitle}：${cleaned}`);
           pendingRankTitle = '';
         } else {
-          highlights.push(cleaned);
+          pushHighlight(cleaned);
         }
       }
     }
@@ -1966,9 +2044,20 @@ function parseHnChannel(blockText) {
     };
   });
 
-  const breakingIds = items.filter((i) => i.meta.isBreaking).map((i) => i.id);
+  const breakingItems = items.filter((i) => i.meta.isBreaking);
+  const breakingIds = breakingItems.map((i) => i.id);
   const deepReadIds = items.filter((i) => i.meta.isDeepRead).map((i) => i.id);
   const frontpageIds = items.map((i) => i.id);
+
+  // 保底機制：當 breaking 分區有 >= 1 則項目但公開段落未抽出任何 highlights 時，自動由 breaking 條目產生乾淨摘要補齊
+  if (breakingIds.length > 0 && highlights.length === 0) {
+    for (const breakingItem of breakingItems) {
+      const fallbackLine = formatHnBreakingItemHighlight(breakingItem);
+      if (fallbackLine) {
+        pushHighlight(fallbackLine);
+      }
+    }
+  }
 
   const sections = [];
   if (breakingIds.length > 0) {

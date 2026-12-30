@@ -1409,6 +1409,8 @@ const NO_UPDATE_PLACEHOLDER_RE =
 const HIGHLIGHT_LABELED_URL_RE = /^(?:HN\s+討論(?:連結)?|[^\s:：]{1,18})\s*[:：]\s*https?:\/\//i;
 const HIGHLIGHT_BARE_URL_RE = /^https?:\/\//i;
 const HIGHLIGHT_LEADING_NUMBER_RE = /^(?:\d+[\.、\)]|#\d+)\s*/;
+const INLINE_URL_STRIP_RE = /https?:\/\/[^\s（）()，。；;、｜|「」『』【】<>]+/gi;
+const OVERVIEW_CHANNEL_ORDER = ['market', 'game', 'hn'];
 
 /**
  * 判斷條目是否屬於「今日無重大更新」等占位項目（應於總覽亮點主動跳過）
@@ -1465,6 +1467,69 @@ function formatHighlightLines(lines, limit) {
     )
     .filter(Boolean);
   return typeof limit === 'number' ? cleaned.slice(0, limit) : cleaned;
+}
+
+/**
+ * 清理前端保底摘要字串（移除行首編號、裸網址與多餘空白）
+ * @param {any} value
+ * @returns {string}
+ */
+function cleanFallbackHighlightFragment(value) {
+  if (!value || typeof value !== 'string') return '';
+  return value
+    .replace(INLINE_URL_STRIP_RE, ' ')
+    .replace(/[（(]\s*[）)]/g, ' ')
+    .replace(/^[•・\-]\s*/, '')
+    .replace(HIGHLIGHT_LEADING_NUMBER_RE, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * 取得 HN 重大消息顯示行：優先使用過濾後的 hn.highlights；
+ * 若為空但 breaking 分區（或 isBreaking 條目）仍有內容，改以 breaking 條目的乾淨標題／摘要兜底。
+ * @param {any} hn
+ * @param {number} [limit]
+ * @returns {string[]}
+ */
+function resolveHnBreakingHighlights(hn, limit) {
+  const primary = formatHighlightLines(hn?.highlights, limit);
+  if (primary.length > 0) return primary;
+
+  const items = Array.isArray(hn?.items) ? hn.items : [];
+  if (items.length === 0) return [];
+
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  const breakingSection = Array.isArray(hn?.sections)
+    ? hn.sections.find((sec) => sec && sec.id === 'breaking')
+    : null;
+
+  let breakingItems = [];
+  if (Array.isArray(breakingSection?.itemIds) && breakingSection.itemIds.length > 0) {
+    breakingItems = breakingSection.itemIds.map((id) => itemById.get(id)).filter(Boolean);
+  }
+  if (breakingItems.length === 0) {
+    breakingItems = items.filter((item) => Boolean(item?.meta?.isBreaking));
+  }
+  if (breakingItems.length === 0) return [];
+
+  const fallback = [];
+  const seen = new Set();
+  for (const item of breakingItems) {
+    const cleanTitle = cleanFallbackHighlightFragment(item.title || '');
+    const cleanSummary = cleanFallbackHighlightFragment(item.summary || item.deepSummary || '');
+    let line = '';
+    if (cleanTitle && cleanSummary && cleanSummary !== cleanTitle) {
+      line = `${cleanTitle}：${cleanSummary}`;
+    } else {
+      line = cleanTitle || cleanSummary;
+    }
+    if (!line || !isUsefulHighlightLine(line) || seen.has(line)) continue;
+    seen.add(line);
+    fallback.push(line);
+  }
+
+  return typeof limit === 'number' ? fallback.slice(0, limit) : fallback;
 }
 
 /**
@@ -1825,9 +1890,14 @@ function renderOverview(digest, query) {
 
   updateSearchStatus('');
 
-  // 1. 總覽頁首卡片
+  // 1. 總覽頁首卡片（統計卡嚴格依 市場 → 遊戲 → HN 排列）
   const overviewUpdatedInfo = extractOverviewUpdatedInfo(digest, digestDate);
-  const hero = el('section', { className: 'hero-card' }, [
+  const heroStatMeta = {
+    market: { label: '📈 市場雷達', count: market.items.length },
+    game: { label: '🎮 遊戲圈', count: game.items.length },
+    hn: { label: '📰 HN 精選', count: hn.items.length },
+  };
+  const hero = el('section', { className: 'hero-card', dataset: { overviewBlock: 'hero' } }, [
     el('span', { className: 'hero-eyebrow', text: `每日公開日報・${digestDate}` }),
     el('h1', { className: 'hero-title', text: `${formatDisplayDate(digestDate)} 精選摘要` }),
     overviewUpdatedInfo
@@ -1841,154 +1911,155 @@ function renderOverview(digest, query) {
       className: 'hero-meta',
       text: `匯整今日市場、遊戲與 Hacker News 重點，點擊下方頻道即可深入瀏覽。`,
     }),
-    el('div', { className: 'hero-stats' }, [
-      el(
-        'button',
-        {
-          type: 'button',
-          className: 'stat-pill',
-          dataset: { channel: 'market' },
-          onClick: () => setActiveTab('market'),
-        },
-        [
-          el('span', { className: 'stat-label', text: '📈 市場雷達' }),
-          el('span', { className: 'stat-count', text: `${market.items.length} 則` }),
-        ]
-      ),
-      el(
-        'button',
-        {
-          type: 'button',
-          className: 'stat-pill',
-          dataset: { channel: 'game' },
-          onClick: () => setActiveTab('game'),
-        },
-        [
-          el('span', { className: 'stat-label', text: '🎮 遊戲圈' }),
-          el('span', { className: 'stat-count', text: `${game.items.length} 則` }),
-        ]
-      ),
-      el(
-        'button',
-        {
-          type: 'button',
-          className: 'stat-pill',
-          dataset: { channel: 'hn' },
-          onClick: () => setActiveTab('hn'),
-        },
-        [
-          el('span', { className: 'stat-label', text: '📰 HN 精選' }),
-          el('span', { className: 'stat-count', text: `${hn.items.length} 則` }),
-        ]
-      ),
-    ]),
+    el(
+      'div',
+      { className: 'hero-stats' },
+      OVERVIEW_CHANNEL_ORDER.map((chKey) =>
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'stat-pill',
+            dataset: { channel: chKey },
+            onClick: () => setActiveTab(chKey),
+          },
+          [
+            el('span', { className: 'stat-label', text: heroStatMeta[chKey].label }),
+            el('span', { className: 'stat-count', text: `${heroStatMeta[chKey].count} 則` }),
+          ]
+        )
+      )
+    ),
   ]);
 
-  // 2. HN 重大消息速覽
-  const hnCleanHighlights = formatHighlightLines(hn.highlights, 5);
-  const hnBreakingCallout =
-    hnCleanHighlights.length > 0
-      ? el('section', { className: 'callout-box is-alert' }, [
-          el('h2', { className: 'callout-title', text: '🚨 今日科技與資安重大消息' }),
-          el(
-            'ul',
-            { className: 'callout-list' },
-            hnCleanHighlights.map((line) => el('li', { text: line }))
-          ),
-        ])
-      : null;
-
-  // 3. 市場重點精選（結論 + Top 3）
+  // 2. 市場重點精選（結論 + Top 3）
   const marketCleanHighlights = formatHighlightLines(market.highlights);
   const marketTopItems = selectMarketOverviewItems(market, 3);
-  const marketBlock = el('section', { className: 'section-block' }, [
-    el('div', { className: 'section-header' }, [
-      el('h2', { className: 'section-title', text: '📈 市場重點' }),
-      el('button', {
-        type: 'button',
-        className: 'section-more-btn',
-        text: `查看全部 ${market.items.length} 則 →`,
-        onClick: () => setActiveTab('market'),
-      }),
-    ]),
-    marketCleanHighlights[0]
-      ? el('div', { className: 'callout-box is-market' }, [
-          el('p', { className: 'callout-title', text: '📌 今日市場結論' }),
-          el('p', { className: 'callout-text', text: marketCleanHighlights[0] }),
-        ])
-      : null,
-    marketTopItems.length > 0
-      ? el(
-          'div',
-          { className: 'card-list' },
-          marketTopItems.map((item, idx) =>
-            createMarketOrGameCard(item, 'market', { indexNumber: idx + 1, showSectionBadge: false })
+  const marketBlock = el(
+    'section',
+    { className: 'section-block', dataset: { overviewBlock: 'market' } },
+    [
+      el('div', { className: 'section-header' }, [
+        el('h2', { className: 'section-title', text: '📈 市場重點' }),
+        el('button', {
+          type: 'button',
+          className: 'section-more-btn',
+          text: `查看全部 ${market.items.length} 則 →`,
+          onClick: () => setActiveTab('market'),
+        }),
+      ]),
+      marketCleanHighlights[0]
+        ? el('div', { className: 'callout-box is-market' }, [
+            el('p', { className: 'callout-title', text: '📌 今日市場結論' }),
+            el('p', { className: 'callout-text', text: marketCleanHighlights[0] }),
+          ])
+        : null,
+      marketTopItems.length > 0
+        ? el(
+            'div',
+            { className: 'card-list' },
+            marketTopItems.map((item, idx) =>
+              createMarketOrGameCard(item, 'market', { indexNumber: idx + 1, showSectionBadge: false })
+            )
           )
-        )
-      : el('p', { className: 'channel-empty-note', text: '本日市場頻道暫無精選條目，可點擊右上角查看完整內容。' }),
-  ]);
+        : el('p', { className: 'channel-empty-note', text: '本日市場頻道暫無精選條目，可點擊右上角查看完整內容。' }),
+    ]
+  );
 
-  // 4. 遊戲亮點（優先乾淨 highlights 最多 4 條 + 2–3 則真正有看點的亮點卡片，跳過無重大更新占位條目）
+  // 3. 遊戲亮點（優先乾淨 highlights 最多 4 條 + 2–3 則真正有看點的亮點卡片，跳過無重大更新占位條目）
   const gameCleanHighlights = formatHighlightLines(game.highlights, 4);
   const gamePreviewItems = selectGameOverviewItems(game, 3);
 
-  const gameBlock = el('section', { className: 'section-block' }, [
-    el('div', { className: 'section-header' }, [
-      el('h2', { className: 'section-title', text: '🎮 遊戲圈亮點' }),
-      el('button', {
-        type: 'button',
-        className: 'section-more-btn',
-        text: `查看全部 ${game.items.length} 則 →`,
-        onClick: () => setActiveTab('game'),
-      }),
-    ]),
-    gameCleanHighlights.length > 0
-      ? el('div', { className: 'callout-box is-game' }, [
-          el('p', { className: 'callout-title', text: '✨ 遊戲圈重點速覽' }),
-          el(
-            'ul',
-            { className: 'callout-list' },
-            gameCleanHighlights.map((line) => el('li', { text: line }))
-          ),
-        ])
-      : null,
-    gamePreviewItems.length > 0
+  const gameBlock = el(
+    'section',
+    { className: 'section-block', dataset: { overviewBlock: 'game' } },
+    [
+      el('div', { className: 'section-header' }, [
+        el('h2', { className: 'section-title', text: '🎮 遊戲圈亮點' }),
+        el('button', {
+          type: 'button',
+          className: 'section-more-btn',
+          text: `查看全部 ${game.items.length} 則 →`,
+          onClick: () => setActiveTab('game'),
+        }),
+      ]),
+      gameCleanHighlights.length > 0
+        ? el('div', { className: 'callout-box is-game' }, [
+            el('p', { className: 'callout-title', text: '✨ 遊戲圈重點速覽' }),
+            el(
+              'ul',
+              { className: 'callout-list' },
+              gameCleanHighlights.map((line) => el('li', { text: line }))
+            ),
+          ])
+        : null,
+      gamePreviewItems.length > 0
+        ? el(
+            'div',
+            { className: 'card-list' },
+            gamePreviewItems.map((item) =>
+              createMarketOrGameCard(item, 'game', { featured: item.section === 'pick' })
+            )
+          )
+        : el('p', { className: 'channel-empty-note', text: '本日遊戲圈頻道暫無精選條目，可點擊右上角查看完整內容。' }),
+    ]
+  );
+
+  // 4. HN 區塊（含「🚨 今日科技與資安重大消息」卡片 + 深讀／焦點精選前 3 則）
+  const hnCleanHighlights = resolveHnBreakingHighlights(hn, 5);
+  const hnBreakingCallout =
+    hnCleanHighlights.length > 0
       ? el(
           'div',
-          { className: 'card-list' },
-          gamePreviewItems.map((item) =>
-            createMarketOrGameCard(item, 'game', { featured: item.section === 'pick' })
-          )
+          { className: 'callout-box is-alert', dataset: { overviewBlock: 'hn-breaking' } },
+          [
+            el('h3', { className: 'callout-title', text: '🚨 今日科技與資安重大消息' }),
+            el(
+              'ul',
+              { className: 'callout-list' },
+              hnCleanHighlights.map((line) => el('li', { text: line }))
+            ),
+          ]
         )
-      : el('p', { className: 'channel-empty-note', text: '本日遊戲圈頻道暫無精選條目，可點擊右上角查看完整內容。' }),
-  ]);
+      : null;
 
-  // 5. HN 深讀／焦點精選（前 3 則，若無深讀標記則自動補上重大／首頁焦點）
   const hnOverviewItems = selectHnOverviewItems(hn, 3);
   const hasHnDeepReads = hnOverviewItems.some((i) => i.meta?.isDeepRead);
-  const hnBlock = el('section', { className: 'section-block' }, [
-    el('div', { className: 'section-header' }, [
-      el('h2', {
-        className: 'section-title',
-        text: hasHnDeepReads ? '📰 HN 深讀精選' : '📰 HN 焦點精選',
-      }),
-      el('button', {
-        type: 'button',
-        className: 'section-more-btn',
-        text: `瀏覽完整 ${hn.items.length} 則 →`,
-        onClick: () => setActiveTab('hn'),
-      }),
-    ]),
-    hnOverviewItems.length > 0
-      ? el(
-          'div',
-          { className: 'card-list' },
-          hnOverviewItems.map((item) => createHnCard(item, { preferDeep: true }))
-        )
-      : el('p', { className: 'channel-empty-note', text: '本日 HN 頻道暫無精選條目，可點擊右上角查看完整內容。' }),
-  ]);
+  const hnBlock = el(
+    'section',
+    { className: 'section-block', dataset: { overviewBlock: 'hn' } },
+    [
+      el('div', { className: 'section-header' }, [
+        el('h2', {
+          className: 'section-title',
+          text: hasHnDeepReads ? '📰 HN 深讀精選' : '📰 HN 焦點精選',
+        }),
+        el('button', {
+          type: 'button',
+          className: 'section-more-btn',
+          text: `瀏覽完整 ${hn.items.length} 則 →`,
+          onClick: () => setActiveTab('hn'),
+        }),
+      ]),
+      hnBreakingCallout,
+      hnOverviewItems.length > 0
+        ? el(
+            'div',
+            { className: 'card-list' },
+            hnOverviewItems.map((item) => createHnCard(item, { preferDeep: true }))
+          )
+        : el('p', { className: 'channel-empty-note', text: '本日 HN 頻道暫無精選條目，可點擊右上角查看完整內容。' }),
+    ]
+  );
 
-  return [hero, hnBreakingCallout, marketBlock, gameBlock, hnBlock].filter(Boolean);
+  const channelBlocksByKey = {
+    market: marketBlock,
+    game: gameBlock,
+    hn: hnBlock,
+  };
+  return [hero, ...OVERVIEW_CHANNEL_ORDER.map((chKey) => channelBlocksByKey[chKey])].filter(
+    Boolean
+  );
 }
 
 function renderSectionedChannel(rawChannel, channelKey, query) {
@@ -2205,8 +2276,8 @@ function renderHnChannel(rawChannel, query) {
   updateSearchStatus('');
   const nodes = [header, chipRow];
 
-  // 1. 重大消息快讀
-  const hnChannelHighlights = formatHighlightLines(channel.highlights);
+  // 1. 重大消息快讀（若 highlights 過濾後為空但 breaking 仍有條目，自動以 breaking 條目兜底）
+  const hnChannelHighlights = resolveHnBreakingHighlights(channel);
   if (hnChannelHighlights.length > 0) {
     nodes.push(
       el('section', { className: 'callout-box is-alert' }, [

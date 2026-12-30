@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
   "title": "每日雷達｜2026-12-30",
-  "publishedAt": "2026-12-30 08:20（Asia/Taipei）",
+  "publishedAt": "2026-12-30 08:38（Asia/Taipei）",
   "channels": {
     "market": {
       "id": "market",
@@ -331,7 +331,9 @@
       "shortName": "HN",
       "icon": "📰",
       "updatedAt": "2026-12-30 07:41（Asia/Taipei）",
-      "highlights": [],
+      "highlights": [
+        "Google 公告標題指測試環境資料遭未授權移出：僅標題／HN 資訊，未核實原文。原文與 HN 討論均無法讀取，影響範圍不明，不能據此推定正式環境或客戶資料受影響。"
+      ],
       "sections": [
         {
           "id": "breaking",
@@ -475,7 +477,7 @@
           "comments": 221,
           "summary": "380kv.eu 按國家整理即時電力頁面，並標明哪些仍在預覽或尚未上線。",
           "deepSummary": "380kv.eu 按國家整理即時電力頁面，並標明哪些仍在預覽或尚未上線。站方明示未隸屬電網營運商，不宜當作官方唯一口徑。",
-          "whyItMatters": "",
+          "whyItMatters": "可快速找到各國電力資料入口，也能看出資料覆蓋的缺口。",
           "url": "https://380kv.eu/",
           "hnUrl": "https://news.ycombinator.com/item?id=51106419",
           "meta": {
@@ -646,7 +648,7 @@
           "comments": 110,
           "summary": "專案在 Apple M4 Max 上自報約 114.9 tokens/s，六項基準平均 66.0%。",
           "deepSummary": "專案在 Apple M4 Max 上自報約 114.9 tokens/s，六項基準平均 66.0%。原始評測紀錄有公開，但這是特定硬體及評測設定下的結果，不表示全面勝過較大的模型。",
-          "whyItMatters": "",
+          "whyItMatters": "可用公開評測重跑，衡量本機記憶體、速度和準確度的取捨。",
           "url": "https://github.com/simeronAI/marlin",
           "hnUrl": "https://news.ycombinator.com/item?id=51105330",
           "meta": {
@@ -779,7 +781,7 @@
           "comments": 24,
           "summary": "CCC 講者在官方節目說明中介紹以自製資料從零訓練微型聊天機器人的框架，並列出兩個藝術場域的案例。",
           "deepSummary": "CCC 講者在官方節目說明中介紹以自製資料從零訓練微型聊天機器人的框架，並列出兩個藝術場域的案例。講座重點在做出帶有作者觀點的小系統，不是追求大型模型基準；本則核對了官方講綱，未觀看全片。",
-          "whyItMatters": "",
+          "whyItMatters": "自己準備資料，能直接觀察語料選擇如何塑造模型語言。",
           "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
           "hnUrl": "https://news.ycombinator.com/item?id=51106023",
           "meta": {
@@ -855,7 +857,7 @@
           "comments": 1,
           "summary": "Ars Technica 報導，研究團隊對取下的霓虹燈魚皮膚組織染色，再以脈衝光激發，使細胞結構發出雷射光。",
           "deepSummary": "Ars Technica 報導，研究團隊對取下的霓虹燈魚皮膚組織染色，再以脈衝光激發，使細胞結構發出雷射光。這不代表活魚會自然發射雷射。",
-          "whyItMatters": "",
+          "whyItMatters": "它把魚體的結構色與光學回饋連起來，並釐清實驗現象與自然發光的差別。",
           "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
           "hnUrl": "https://news.ycombinator.com/item?id=51098743",
           "meta": {
@@ -893,7 +895,7 @@
           "comments": 1,
           "summary": "Snowflake 工程部落格說明，PostgreSQL 補丁經郵件清單提出，靠定期 CommitFest 追蹤審查；核心團隊維護治理，不直接挑選各版本功能。",
           "deepSummary": "Snowflake 工程部落格說明，PostgreSQL 補丁經郵件清單提出，靠定期 CommitFest 追蹤審查；核心團隊維護治理，不直接挑選各版本功能。文中也區分了主要版本與修補版本的發布原則。",
-          "whyItMatters": "",
+          "whyItMatters": "想貢獻 PostgreSQL，可先弄清楚補丁應送到哪裡，以及去哪裡看審查進度。",
           "url": "https://www.snowflake.com/en/blog/engineering/how-postgres-actually-gets-built/",
           "hnUrl": "https://news.ycombinator.com/item?id=51109285",
           "meta": {

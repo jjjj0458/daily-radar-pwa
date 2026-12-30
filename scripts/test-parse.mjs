@@ -233,6 +233,20 @@ function main() {
       assert(typeof ch.updatedAt === 'string' && ch.updatedAt.length > 0, `${entry.date}.${chKey} 缺少 updatedAt`);
       assert(Array.isArray(ch.items) && ch.items.length > 0, `${entry.date}.${chKey} items 不可為空`);
       validateHighlights(ch.highlights, `${entry.date}.${chKey}`);
+      if (chKey === 'hn') {
+        const breakingSection = Array.isArray(ch.sections)
+          ? ch.sections.find((sec) => sec && sec.id === 'breaking')
+          : null;
+        const breakingCount = Array.isArray(breakingSection?.itemIds)
+          ? breakingSection.itemIds.length
+          : 0;
+        if (breakingCount > 0) {
+          assert(
+            Array.isArray(ch.highlights) && ch.highlights.length >= 1,
+            `${entry.date}.hn 有 ${breakingCount} 則 breaking 重大消息，但 highlights 不可為空`
+          );
+        }
+      }
       if (ch.upcomingNote !== undefined) {
         assert(
           typeof ch.upcomingNote === 'string' && ch.upcomingNote.trim().length > 0,
@@ -340,6 +354,14 @@ function main() {
       withHnUrl >= minPopulated,
       `${latestDate} HN hnUrl 完整度不足：${withHnUrl}/${latestHnItems.length}（最低門檻 ${minPopulated}）`
     );
+
+    for (let i = 0; i < (latestDay.channels.hn.highlights || []).length; i += 1) {
+      const hl = latestDay.channels.hn.highlights[i];
+      assert(
+        !FORBIDDEN_HN_META_RESIDUE_RE.test(hl || ''),
+        `${latestDate}.hn.highlights[${i}] 殘留未解析之分隔符或 Points/Comments 資訊：${hl}`
+      );
+    }
 
     for (const item of latestHnItems) {
       for (const field of PUBLIC_ITEM_TEXT_FIELDS) {
