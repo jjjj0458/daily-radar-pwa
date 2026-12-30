@@ -1,0 +1,965 @@
+{
+  "date": "2026-12-30",
+  "title": "每日雷達｜2026-12-30",
+  "publishedAt": "2026-12-30 08:20（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-30 07:18（Asia/Taipei）",
+      "highlights": [
+        "結論：市場分化，區分公告與未證實消息：台、港反彈，美股走弱且長債殖利率上升。AI 產業要分開看公司已披露的資安事件、尚待證實的訂單變化，以及仍待正式公告的出口規則。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8",
+            "market-9"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-11",
+            "market-12"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Alphabet 披露 Gemini 測試環境遭入侵",
+          "summary": "Google 12/29 證實，兩款已公開 Gemini 模型 Hydrogen、Carbon 的部分程式碼遭複製。公司稱已封鎖未授權存取，暫未發現客戶、使用者或訓練資料遭存取，產品運作如常。",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "meta": {
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股續跌，10 年期公債殖利率觸及 5.105%",
+          "summary": "12/29 道瓊跌 0.05%、標普 500 跌 0.34%、那斯達克跌 0.61%。路透報導 10 年期美債殖利率升抵 5.105%，為 12/4 以來最高。",
+          "url": "https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股反彈 904 點，PCB、CPO 多檔漲停",
+          "summary": "12/29 加權收 38,774.44 點、漲 2.39%；櫃買漲 4.11%，成交值約新台幣 5,271.72 億元。聯發科收 3,675 元、漲 5.76%。",
+          "url": "https://www.cna.com.tw/news/afe/202612290142.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "路透：大型雲端客戶評估更多 AI 晶片選項",
+          "summary": "路透引述業界訪談稱，部分客戶正尋求 NVIDIA 以外的選項；Microsoft 高層公開表達不願依賴單一供應商。報導所述 Meta 租用 Google TPU 容量來自知情人士，未視為已由公司公告確認。",
+          "url": "https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台灣經濟部回應美國晶片出口法案",
+          "summary": "經濟部長 12/29 表示，新規可能提高台廠對客戶及晶片流向的查證成本；訂單仍會持續是其評估，不是已確認成果。各報導對生效日期口徑不同，尚未查得正式生效公告。",
+          "url": "https://www.cna.com.tw/news/afe/202612290033.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股反彈，恒指和恒科均小漲",
+          "summary": "12/29 恒指收 22,496.09 點、漲 0.50%；恒生科技指數收 3,512.56 點、漲 0.48%。",
+          "url": "https://www.xinhuanet.com/20261229/4e771fefc8f34e339b46f83bc717cf86/c.html",
+          "meta": {
+            "sourceDomain": "xinhuanet.com"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股兩檔新股首日表現分歧",
+          "summary": "路透報導，晶片設計商 Alkaidsemi（9875）上市首日較招股價漲 94.3%，電池材料商 Kunlun（3917）則跌 15.8%。",
+          "url": "https://www.reuters.com/markets/asia/chinese-chip-designer-alkaidsemi-battery-materials-maker-kunlun-rise-hong-kong-2026-12-29/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國 10 月房價放緩，指數口徑不同",
+          "summary": "12/29 公布的 FHFA 房價指數季調月跌 0.6%、年增 1.5%；Case-Shiller 全國房價指數年增 1.9%，低於前月 2.1%。",
+          "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
+          "meta": {
+            "sourceDomain": "fhfa.gov"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "原油盤中升逾 1% 後回落",
+          "summary": "12/29 布蘭特原油期貨結算跌 0.87% 至每桶 89.37 美元；WTI 跌 1.20% 至 78.93 美元。荷姆茲海峽航運消息推高盤中價格，但漲幅未能維持。",
+          "url": "https://www.reuters.com/business/energy/oil-edges-up-hormuz-attacks-stoke-supply-concern-2026-12-29/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "結論：市場分化，區分公告與未證實消息",
+          "summary": "台、港反彈，美股走弱且長債殖利率上升。AI 產業要分開看公司已披露的資安事件、尚待證實的訂單變化，以及仍待正式公告的出口規則。",
+          "url": "https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國 EIA 週度石油庫存報告，按官方一般公布時段",
+          "summary": "美國 EIA 週度石油庫存報告，按官方一般公布時段。",
+          "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+          "meta": {
+            "time": "12/30 23:30",
+            "sourceDomain": "eia.gov"
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "聯準會公布 12/8–9 FOMC 會議紀要；關注對通膨與利率路徑的討論，並非新利率決議",
+          "summary": "聯準會公布 12/8–9 FOMC 會議紀要；關注對通膨與利率路徑的討論，並非新利率決議。",
+          "url": "https://www.federalreserve.gov/newsevents/calendar.htm",
+          "meta": {
+            "time": "12/31 03:00",
+            "sourceDomain": "federalreserve.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-30 07:36（Asia/Taipei）",
+      "highlights": [
+        "《童話 Online》國際版今天 16:00 開服，以營運方公布的台灣時間為準。",
+        "Epic 免費遊戲已換成可四人合作的《The Survivalists》，台灣時間 12/31 00:00 截止。",
+        "《ODIN Q》台、韓、日同步開放預約；《黑色沙漠 MOBILE》已開放高戰力新地區烏魯基塔。",
+        "想試新作，可先玩《叫魂》的免費單人恐怖試玩。"
+      ],
+      "sections": [
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-1",
+            "game-2",
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6",
+            "game-7",
+            "game-8"
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "🎮 值得玩的 1 款",
+          "itemIds": [
+            "game-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "updates",
+          "sectionTitle": "新作／上市",
+          "title": "《童話 Online》國際版 12/30 16:00 開服",
+          "summary": "• 《童話 Online》國際版 12/30 16:00 開服 雷爵公布台灣開服時間為 12/30 16:00，透過 Steam 遊玩，支援繁中與英文；開服有打卡抽獎及人物經驗值加倍。",
+          "url": "https://www.ludens.com.tw/fairyland-online-global-steam-launch/",
+          "meta": {
+            "sourceDomain": "ludens.com.tw"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "updates",
+          "sectionTitle": "新作／上市",
+          "title": "《ODIN Q》開放台、韓、日事前預約",
+          "summary": "Kakao Games 12/29 確認三地同步開放預約；這款 PC 與行動跨平台 MMORPG 的官方上市日為 2027/1/26。",
+          "url": "https://www.kakaogamescorp.com/news/press/detail/2497",
+          "meta": {
+            "sourceDomain": "kakaogamescorp.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "新作／上市",
+          "title": "《DISCOPUP》推出 Nintendo Switch 版",
+          "summary": "任天堂歐洲商店標示 12/29 發售；玩家扮演想進入狗狗專屬夜店的海豹。台灣商店上架與價格未確認。",
+          "url": "https://www.nintendo.com/de-at/Spiele/Nintendo-Switch-Download-Software/DISCOPUP-3273214.html",
+          "meta": {
+            "sourceDomain": "nintendo.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "Epic《The Survivalists》PC 版限時免費",
+          "summary": "• Epic《The Survivalists》PC 版限時免費 依活動報導，Team17 的荒島生存沙盒可免費領取至台灣時間 12/31 00:00，領取後可保留；支援單人及最多四人線上合作。",
+          "url": "https://twistedvoxel.com/the-survivalists-free-epic-games-store/",
+          "meta": {
+            "sourceDomain": "twistedvoxel.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "免費／訂閱",
+          "title": "《叫魂》公開 Steam 免費試玩",
+          "summary": "第一人稱心理恐怖遊戲的單人試玩收錄序章與部分劇情，以 1999 年最後一夜的仙女鎮為舞台，包含解謎及追逐。",
+          "url": "https://store.steampowered.com/app/5464520/JIAOHUN_Demo/",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《黑色沙漠 MOBILE》加入烏魯基塔",
+          "summary": "• 《黑色沙漠 MOBILE》加入烏魯基塔 Pearl Abyss 12/29 更新加入烏魯基塔與遠古裝備；新地區主打高戰力角色，官方列出的推薦戰力區間為 12 萬至 17 萬。",
+          "url": "https://www.world.blackdesertm.com/Ocean/News/Detail?boardNo=4935",
+          "meta": {
+            "sourceDomain": "world.blackdesertm.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《NIGHT CROWS》全球版啟動跨年活動",
+          "summary": "12/29 開跑的跨年活動與新年支援多數持續至台灣時間 1/12 07:59；每週支援任務則先於 1/5 更新前結束。",
+          "url": "https://www.nightcrows.com/en/notice/notice/767285?wmsso_sign=check",
+          "meta": {
+            "sourceDomain": "nightcrows.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "updates",
+          "sectionTitle": "活動與更新",
+          "title": "《無期迷途》開放新深域迷廊，阿蘭恰登場",
+          "summary": "12/29 開啟「槍火、鉛灰與玫瑰」，S 級禁閉者阿蘭恰登場，同日另上架三款新套裝。",
+          "url": "https://www.ludens.com.tw/path-to-nowhere-gunfire-lead-and-roses-arancia/",
+          "meta": {
+            "sourceDomain": "ludens.com.tw"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "pick",
+          "sectionTitle": "🎮 值得玩的 1 款",
+          "title": "•《叫魂》免費試玩：適合喜歡民俗恐怖和場景解謎的玩家",
+          "summary": "•《叫魂》免費試玩：適合喜歡民俗恐怖和場景解謎的玩家。缺點是只有部分劇情，且含第一人稱追逐，不適合不喜歡追逐壓力的人。",
+          "url": "https://store.steampowered.com/app/5464520/JIAOHUN_Demo/",
+          "meta": {
+            "badge": "本日精選推薦",
+            "sourceDomain": "store.steampowered.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-30 07:41（Asia/Taipei）",
+      "highlights": [],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-4"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-5",
+            "hn-14",
+            "hn-21",
+            "hn-25",
+            "hn-27"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "glibc 老漏洞登上首頁",
+          "originalTitle": "A 26-year-old glibc bug that gives you root without a password",
+          "category": "資安",
+          "points": 537,
+          "comments": 193,
+          "summary": "僅標題／HN 資訊，未核實原文。標題稱 glibc 有本機權限提升問題；受影響版本未核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "篇幅短、資訊密度高的書有哪些？",
+          "originalTitle": "Ask HN: Best short but information dense books?",
+          "category": "網路及其他",
+          "points": 191,
+          "comments": 144,
+          "summary": "僅標題／HN 資訊，未核實原文。HN 的讀者徵求短而有料的書單。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51109767",
+          "hnUrl": "https://news.ycombinator.com/item?id=51109767",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "為何大家看起來都在做同一款遊戲？",
+          "originalTitle": "Why is everyone making the same game?",
+          "category": "遊戲",
+          "points": 122,
+          "comments": 40,
+          "summary": "僅標題／HN 資訊，未核實原文。文章以遊戲設計同質化為題，原文未能開啟。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51110905",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "hkattelu.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "Google 公告標題指測試環境資料遭未授權移出",
+          "originalTitle": "Unauthorized exfiltration from a testing environment",
+          "category": "資安",
+          "points": 1457,
+          "comments": 739,
+          "summary": "僅標題／HN 資訊，未核實原文。原文與 HN 討論均無法讀取，影響範圍不明，不能據此推定正式環境或客戶資料受影響。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51104011",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": false,
+            "sourceDomain": "blog.google"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "歐洲各國電力即時資訊入口",
+          "originalTitle": "Europe's Electricity, Live",
+          "category": "網路及其他",
+          "points": 528,
+          "comments": 221,
+          "summary": "380kv.eu 按國家整理即時電力頁面，並標明哪些仍在預覽或尚未上線。",
+          "deepSummary": "380kv.eu 按國家整理即時電力頁面，並標明哪些仍在預覽或尚未上線。站方明示未隸屬電網營運商，不宜當作官方唯一口徑。",
+          "whyItMatters": "",
+          "url": "https://380kv.eu/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51106419",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "380kv.eu"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "QR Code 發明者的靈感來自與父親下圍棋",
+          "originalTitle": "Japan engineer behind QR code drew inspiration from Go board games with father",
+          "category": "科技產業",
+          "points": 107,
+          "comments": 9,
+          "summary": "僅標題／HN 資訊，未核實原文。《每日新聞》標題將 QR Code 的設計靈感連到父子下圍棋的經驗。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
+          "hnUrl": "https://news.ycombinator.com/item?id=51106581",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "mainichi.jp"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "ConfusedTCP：Linux 核心記憶體安全通報",
+          "originalTitle": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+          "category": "資安",
+          "points": 120,
+          "comments": 21,
+          "summary": "僅標題／HN 資訊，未核實原文。標題稱問題可能影響預設設定；版本、修補與適用條件未核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "約 6 英鎊的雷達感測器，隔著關門也能偵測人",
+          "originalTitle": "A £6 radar motion sensor that detects people through a closed door",
+          "category": "硬體",
+          "points": 41,
+          "comments": 8,
+          "summary": "僅標題／HN 資訊，未核實原文。標題描述低價感測器的隔門偵測能力，適用條件未核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://shkspr.mobi/blog/2026/12/feeling-the-motion-a-4-in-1-zigbee-sensor-_tze284_gnpflcoq-ts0601/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51098506",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "shkspr.mobi"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "隱私是手段，不是終點",
+          "originalTitle": "We have forgotten that privacy is a means, not a goal [video]",
+          "category": "資安",
+          "points": 118,
+          "comments": 47,
+          "summary": "僅標題／HN 資訊，未核實原文。演講以隱私所服務的目標為題。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+          "hnUrl": "https://news.ycombinator.com/item?id=51108394",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "media.ccc.de"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "別一味操作字串，先挑對資料結構",
+          "originalTitle": "String operations are evil, pick a better data structure instead",
+          "category": "軟體開發",
+          "points": 38,
+          "comments": 13,
+          "summary": "僅標題／HN 資訊，未核實原文。文章主張，資料結構可能比反覆加字串操作更適合某些問題。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://boppreh.com/strings",
+          "hnUrl": "https://news.ycombinator.com/item?id=51110347",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "boppreh.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "下一波軟體創新可能來自少做幾層",
+          "originalTitle": "The next wave of software innovation will come from removing layers",
+          "category": "軟體開發",
+          "points": 48,
+          "comments": 13,
+          "summary": "僅標題／HN 資訊，未核實原文。作者把減少軟體層級視為下一波創新的方向。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+          "hnUrl": "https://news.ycombinator.com/item?id=51105149",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "serce.me"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "用 Merkle 樹做最後一道防線",
+          "originalTitle": "Using Merkle trees as a final line of defense and a challenge",
+          "category": "資安",
+          "points": 47,
+          "comments": 2,
+          "summary": "僅標題／HN 資訊，未核實原文。文章以 Merkle 樹作為防禦措施及相關挑戰為題。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.magnolia-ca.eu/signer/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51098273",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.magnolia-ca.eu"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "資安媒體 KrebsOnSecurity 滿 17 年",
+          "originalTitle": "Happy 17th Birthday to Krebsonsecurity.com",
+          "category": "資安",
+          "points": 6,
+          "comments": 0,
+          "summary": "僅標題／HN 資訊，未核實原文。網站發布創站 17 週年文章。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51111927",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "krebsonsecurity.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "Marlin-4B：2.6 GB 小模型公布推論效能",
+          "originalTitle": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+          "category": "AI／LLM／Agent",
+          "points": 416,
+          "comments": 110,
+          "summary": "專案在 Apple M4 Max 上自報約 114.9 tokens/s，六項基準平均 66.0%。",
+          "deepSummary": "專案在 Apple M4 Max 上自報約 114.9 tokens/s，六項基準平均 66.0%。原始評測紀錄有公開，但這是特定硬體及評測設定下的結果，不表示全面勝過較大的模型。",
+          "whyItMatters": "",
+          "url": "https://github.com/simeronAI/marlin",
+          "hnUrl": "https://news.ycombinator.com/item?id=51105330",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "EWM：Emacs 的 Wayland 管理器",
+          "originalTitle": "EWM – Emacs Wayland Manager",
+          "category": "軟體開發",
+          "points": 87,
+          "comments": 7,
+          "summary": "僅標題／HN 資訊，未核實原文。開發專案以在 Wayland 環境使用 Emacs 為題。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://codeberg.org/ezemtsov/ewm",
+          "hnUrl": "https://news.ycombinator.com/item?id=51099258",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "codeberg.org"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "約 1,700 卷 rave 錄音上傳 Internet Archive",
+          "originalTitle": "1700 rave tapes uploaded to the Internet Archive",
+          "category": "網路及其他",
+          "points": 309,
+          "comments": 102,
+          "summary": "僅標題／HN 資訊，未核實原文。標題稱 Internet Archive 收錄了約 1,700 卷 rave 錄音，未核對館藏明細。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51104263",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "boingboing.net"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "TexFont：能排 LaTeX 的字型",
+          "originalTitle": "TexFont: A font that typesets LaTeX",
+          "category": "軟體開發",
+          "points": 34,
+          "comments": 7,
+          "summary": "僅標題／HN 資訊，未核實原文。專案展示以字型處理 LaTeX 排版的想法，支援範圍未核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://theblazehen.github.io/texfont/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51106701",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "theblazehen.github.io"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "Troomi 兒童裝置的安全宣稱受到質疑",
+          "originalTitle": "Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+          "category": "資安",
+          "points": 64,
+          "comments": 15,
+          "summary": "僅標題／HN 資訊，未核實原文。文章標題質疑兒童裝置品牌的安全宣傳；不據此判定實際影響。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://pentester.ca/blog/troomi",
+          "hnUrl": "https://news.ycombinator.com/item?id=51108351",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "pentester.ca"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "數域上 GLₙ 的 Langlands 互反律與廣義黎曼猜想",
+          "originalTitle": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+          "category": "科學",
+          "points": 280,
+          "comments": 195,
+          "summary": "僅標題／HN 資訊，未核實原文。項目標題將兩個數學主題並列，不據此認定有已獲驗證的證明。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/constantterm/gln",
+          "hnUrl": "https://news.ycombinator.com/item?id=51102377",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "540 萬片太陽能板",
+          "originalTitle": "5.4M Solar Panels",
+          "category": "科學",
+          "points": 61,
+          "comments": 21,
+          "summary": "僅標題／HN 資訊，未核實原文。文章以 540 萬片太陽能板為題，數字定義與統計範圍未核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://tech.marksblogg.com/american-solar-farms-v3.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51109261",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tech.marksblogg.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "從零訓練小型語言模型：自己寫資料",
+          "originalTitle": "Small, quirky, needy: building language models from scratch [video]",
+          "category": "AI／LLM／Agent",
+          "points": 228,
+          "comments": 24,
+          "summary": "CCC 講者在官方節目說明中介紹以自製資料從零訓練微型聊天機器人的框架，並列出兩個藝術場域的案例。",
+          "deepSummary": "CCC 講者在官方節目說明中介紹以自製資料從零訓練微型聊天機器人的框架，並列出兩個藝術場域的案例。講座重點在做出帶有作者觀點的小系統，不是追求大型模型基準；本則核對了官方講綱，未觀看全片。",
+          "whyItMatters": "",
+          "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+          "hnUrl": "https://news.ycombinator.com/item?id=51106023",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "media.ccc.de"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "Trapman：用蜜罐觀察 AI 攻擊代理",
+          "originalTitle": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+          "category": "資安",
+          "points": 25,
+          "comments": 4,
+          "summary": "僅標題／HN 資訊，未核實原文。開發者介紹一個以防禦端誘捕為定位的蜜罐專案。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/colombo-77/trapman",
+          "hnUrl": "https://news.ycombinator.com/item?id=51102137",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "墨爾本 3D 地圖展示即時大眾運輸",
+          "originalTitle": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
+          "category": "網路及其他",
+          "points": 51,
+          "comments": 28,
+          "summary": "僅標題／HN 資訊，未核實原文。作者稱地圖可即時呈現電車、火車及公車，資料更新頻率未核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://melb.now/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51099219",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "melb.now"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "REMspace 創辦人的清醒夢實驗",
+          "originalTitle": "REMspace founder Michael Raduga's experiments with lucid dreaming",
+          "category": "科學",
+          "points": 18,
+          "comments": 4,
+          "summary": "僅標題／HN 資訊，未核實原文。報導以 Michael Raduga 的清醒夢實驗為題，未核對方法或結果。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://missionlocal.org/2026/12/lucid-dreams-silicon-valley-san-francisco-carl-jung/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51095675",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "missionlocal.org"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "研究人員讓魚皮細胞發出雷射光",
+          "originalTitle": "Scientists turned fish cells into lasers",
+          "category": "科學",
+          "points": 9,
+          "comments": 1,
+          "summary": "Ars Technica 報導，研究團隊對取下的霓虹燈魚皮膚組織染色，再以脈衝光激發，使細胞結構發出雷射光。",
+          "deepSummary": "Ars Technica 報導，研究團隊對取下的霓虹燈魚皮膚組織染色，再以脈衝光激發，使細胞結構發出雷射光。這不代表活魚會自然發射雷射。",
+          "whyItMatters": "",
+          "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51098743",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "arstechnica.com"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "Windows 3.1 移植到 WebAssembly",
+          "originalTitle": "Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM",
+          "category": "軟體開發",
+          "points": 30,
+          "comments": 6,
+          "summary": "僅標題／HN 資訊，未核實原文。作者稱其移植未用模擬器或虛擬機，實作方式及相容性未核實。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://john-leitch.github.io/win31.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51104864",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "john-leitch.github.io"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "PostgreSQL 如何從郵件清單走到正式發布",
+          "originalTitle": "How Postgres Gets Developed",
+          "category": "軟體開發",
+          "points": 19,
+          "comments": 1,
+          "summary": "Snowflake 工程部落格說明，PostgreSQL 補丁經郵件清單提出，靠定期 CommitFest 追蹤審查；核心團隊維護治理，不直接挑選各版本功能。",
+          "deepSummary": "Snowflake 工程部落格說明，PostgreSQL 補丁經郵件清單提出，靠定期 CommitFest 追蹤審查；核心團隊維護治理，不直接挑選各版本功能。文中也區分了主要版本與修補版本的發布原則。",
+          "whyItMatters": "",
+          "url": "https://www.snowflake.com/en/blog/engineering/how-postgres-actually-gets-built/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51109285",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "snowflake.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "NTP Pool 哪些國家資源過多或不足？",
+          "originalTitle": "NTP Pool: Overserved and underserved countries",
+          "category": "網路及其他",
+          "points": 31,
+          "comments": 5,
+          "summary": "僅標題／HN 資訊，未核實原文。主題是各國網路校時伺服器的容量分布，未核對各國資料。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ntppool.org/2026/12/country-capacity/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51094921",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ntppool.org"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "打造靜態型別的命令列 Shell",
+          "originalTitle": "Building a Statically Typed Shell",
+          "category": "軟體開發",
+          "points": 17,
+          "comments": 1,
+          "summary": "僅標題／HN 資訊，未核實原文。文章以讓 Shell 具備靜態型別為題。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://crowdhailer.me/2026-12-29/statically-typed-shell/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51103200",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "crowdhailer.me"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "舊式雜湊演算法的碰撞研究",
+          "originalTitle": "",
+          "category": "資安",
+          "points": 127,
+          "comments": 13,
+          "summary": "僅標題／HN 資訊，未核實原文。首頁有一則雜湊碰撞研究，未轉載技術細節。",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        }
+      ]
+    }
+  }
+}
