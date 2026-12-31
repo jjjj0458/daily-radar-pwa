@@ -42,7 +42,6 @@ export const GLOBAL_FORBIDDEN_TOKENS = [
   '資產前置',
   '主動投資績效',
   '主動投資',
-  '匯率',
   '待檢查',
   '待檢核',
   'USD/TWD',
@@ -57,13 +56,13 @@ export const MARKET_ONLY_FORBIDDEN_TOKENS = [
   'Dashboard',
 ];
 
-/** 全部 23 組公開敏感關鍵字（單一真相源，供跨模組統計與驗證共用） */
+/** 全部 22 組公開敏感關鍵字（單一真相源，供跨模組統計與驗證共用） */
 export const FORBIDDEN_TOKENS = [
   ...GLOBAL_FORBIDDEN_TOKENS,
   ...MARKET_ONLY_FORBIDDEN_TOKENS,
 ];
 
-/** 全三頻道全域硬擋的投資脈絡規則（確保 market-only 單詞在投資脈絡下於全頻道仍必擋） */
+/** 全三頻道全域硬擋的投資與個人帳本／資產匯率脈絡規則（確保 market-only 單詞與個人帳本匯率於全頻道仍必擋） */
 export const GLOBAL_FORBIDDEN_PATTERNS = [
   {
     label: '投資脈絡關鍵字「Investment/Portfolio Thesis」',
@@ -82,6 +81,15 @@ export const GLOBAL_FORBIDDEN_PATTERNS = [
     label: '投資脈絡關鍵字「持股／資產／投資 Dashboard」',
     regex:
       /(?:(?:持股|資產|投資)[^\n。！？；;]{0,20}(?<![A-Za-z])dashboard(?![A-Za-z])|(?<![A-Za-z])dashboard(?![A-Za-z])[^\n。！？；;]{0,20}(?:持股|資產|投資))/i,
+  },
+  {
+    label: '個人帳本／估值匯率用語',
+    regex: /(?:匯率基準|基準匯率|帳本匯率|估值匯率|報價匯率|採用匯率)/,
+  },
+  {
+    label: '個人帳本／資產脈絡「匯率」',
+    regex:
+      /(?:(?:(?<![A-Za-z])my\s+asset(?![A-Za-z])|資產鏡像|資產總值|總資產|個人資產|帳本|持股|庫存|投資組合|組合|資產表|台幣總值|(?<![A-Za-z])nt\$)[^\n。；;]{0,20}匯率|匯率[^\n。；;]{0,20}(?:(?<![A-Za-z])my\s+asset(?![A-Za-z])|資產鏡像|資產總值|總資產|個人資產|帳本|持股|庫存|投資組合|組合|資產表|台幣總值|(?<![A-Za-z])nt\$))/i,
   },
 ];
 

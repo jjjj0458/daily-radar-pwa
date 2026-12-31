@@ -1,0 +1,944 @@
+{
+  "date": "2026-12-31",
+  "title": "每日雷達｜2026-12-31",
+  "publishedAt": "2026-12-31 08:23（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2026-12-31 07:21（Asia/Taipei）",
+      "highlights": [
+        "結論：關注年末數據，區分行情與基本面：聯準會紀要仍偏緊，但不是下一次利率決議；年末量能偏低。接下來關注中國官方 PMI 與美國初領失業救濟金，不把短線股價波動當成營運變化。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8",
+            "market-9"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-11",
+            "market-12",
+            "market-13"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-10"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Fed 紀要：多數與會者仍認為可能需要再升息",
+          "summary": "12/30 公布的 12/8–9 會議紀要顯示，當時全體同意升息 1 碼至 4.00%–4.25%；幾乎所有與會者認為，在各自的基準情境下，進一步升息可能合適。這是條件式看法，不是下次會議決議。",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股連三跌，標普與那指各跌約 0.8%",
+          "summary": "12/30 標普 500 收 7,331.44、跌 0.84%；那斯達克綜合指數收 24,729.82、跌 0.83%；道瓊收 49,962.51、跌 0.98%。年末成交偏淡，不宜把單日走勢當成已確認的資金趨勢。",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-452fc0f1432ad4cb4c2f33d1ca5b34a4",
+          "meta": {
+            "sourceDomain": "apnews.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股收復 39,000 點，但類股分化",
+          "summary": "12/30 加權指數收 39,075.91，上漲 301.47 點、漲 0.78%，成交約新台幣 4,584 億元。台積電支撐指數，資安股多檔漲停；大盤翻紅不等於所有電子股同漲。",
+          "url": "https://www.cna.com.tw/news/afe/202612300154.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "港股反彈，MiniMax 逆勢下跌 16.01%",
+          "summary": "12/30 恒指收約 22,723 點、漲 1.01%；MiniMax 收 191 港元、跌 16.01%，智譜亦跌約 12%。已核實收盤表現，未核實兩檔跌幅有共同公司級原因。",
+          "url": "https://hk.finance.yahoo.com/news/%E6%B8%AF%E8%82%A1-%E6%81%92%E6%8C%87%E6%94%B6%E5%8D%87227%E9%BB%9E-%E6%99%BA%E8%AD%9C%E6%8C%AB12-minimax%E6%80%A5%E7%80%8916-%E6%AF%94%E4%BA%9E%E8%BF%AA%E6%BC%B2%E9%80%BE6-083627041.html",
+          "meta": {
+            "sourceDomain": "hk.finance.yahoo.com"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Musk 稱 SpaceX 與 Tesla 曾短暫停用 Anthropic",
+          "summary": "12/30 路透報導，Musk 表示兩家公司曾因資料使用爭議短暫停用 Anthropic。Grok 使用 Claude 進行蒸餾的細節來自紐時引述，未獲公司確認；沒有把停用等同合作終止。",
+          "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "Anthropic 據報擋下入侵企圖",
+          "summary": "12/30 路透引述知情人士稱，Anthropic 偵測並阻止入侵企圖，未發現資料被取走的跡象。路透未能確認與此前 Google 事件是同一行為者；不是 Google 外洩範圍擴大的證據。",
+          "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "新台幣收 33.050 元兌 1 美元",
+          "summary": "12/30 央行公布銀行間美元收盤價 33.050，前一交易日 33.025；新台幣貶 2.5 分。台幣計價的外幣資產會同時受市場價格與換算匯率影響。",
+          "url": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
+          "meta": {
+            "sourceDomain": "cbc.gov.tw"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "芝加哥商業景氣降至 53.9",
+          "summary": "MNI 12/30 公布，芝加哥商業景氣指數由 11 月 57.4 下滑至 12 月 53.9，仍高於 50。代表該區擴張速度放慢，不能單用區域資料推論全美需求。",
+          "url": "https://www.mnimarkets.com/articles/chicago-business-barometertm-softened-to-539-in-december-1798641900391",
+          "meta": {
+            "sourceDomain": "mnimarkets.com"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "原油回落，美國原油庫存上升",
+          "summary": "12/30 布蘭特期貨跌 2.62% 至每桶 87.03 美元，WTI 跌 3.26% 至 76.36 美元。路透引述 EIA 數據，截至 12/25 當週美國商業原油庫存增加約 500 萬桶；單日油價回落不代表供應風險消失。",
+          "url": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "結論：關注年末數據，區分行情與基本面",
+          "summary": "聯準會紀要仍偏緊，但不是下一次利率決議；年末量能偏低。接下來關注中國官方 PMI 與美國初領失業救濟金，不把短線股價波動當成營運變化。",
+          "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+          "meta": {
+            "sourceDomain": "stats.gov.cn"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "中國官方 12 月製造業及非製造業 PMI",
+          "summary": "中國官方 12 月製造業及非製造業 PMI。",
+          "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+          "meta": {
+            "time": "12/31 09:30",
+            "sourceDomain": "stats.gov.cn"
+          }
+        },
+        {
+          "id": "market-12",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "港股半日交易，非交收日",
+          "summary": "港股半日交易，非交收日。",
+          "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/cc_SEHK_CT_075_2025.pdf",
+          "meta": {
+            "time": "12/31",
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-13",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國初領失業救濟金",
+          "summary": "美國初領失業救濟金。",
+          "url": "https://www.cmegroup.com/education/events/econoday/672542",
+          "meta": {
+            "time": "12/31 21:30",
+            "sourceDomain": "cmegroup.com"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2026-12-31 07:32（Asia/Taipei）",
+      "highlights": [
+        "Epic 本輪送《Another Crab’s Treasure》，台灣元旦一到就截止。",
+        "《終末地》1/7 上 2.0，這次新區域不只探索，也能經營定居點。",
+        "《七大罪：Origin》3.0 已上線；《Re:Beat》雙平台可下載，自製譜面是主打。"
+      ],
+      "sections": [
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-1",
+            "game-2",
+            "game-6"
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "🔧 更新與版本",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "updates",
+          "sectionTitle": "🆓 免費／訂閱",
+          "title": "Epic 限免《Another Crab’s Treasure》：台灣 1/1 凌晨 00:00 截止",
+          "summary": "Epic Games Store 本輪可免費領取 PC 版《Another Crab’s Treasure》。活動至 12/31 16:00 UTC，也就是台灣時間 2027/1/1 00:00；在期限內加入收藏庫可保留。 Epic",
+          "url": "https://gg.deals/freebie/epics-latest-mystery-freebie-december-30-is-a-real-treasure/",
+          "meta": {
+            "sourceDomain": "gg.deals"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "updates",
+          "sectionTitle": "🆕 新作上市",
+          "title": "《Re:Beat》登陸台灣雙平台，玩家可自製譜面",
+          "summary": "rhycol 的手機音樂遊戲 12/30 登陸台灣 iOS、Android，可免費下載，內建編譜工具並可分享譜面；部分歌曲須透過活動、道具或付費曲包解鎖。 台灣 App",
+          "url": "https://www.ludens.com.tw/rebeat-rhycol-ios-android-release-chart-editor/",
+          "meta": {
+            "sourceDomain": "ludens.com.tw"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "section-2",
+          "sectionTitle": "🔧 更新與版本",
+          "title": "《明日方舟：終末地》2.0 定於 1/7，白堊洲加入定居點經營",
+          "summary": "12/30 官方開發組通訊確認，2.0「蒼白的終結者」在 2027/1/7 開啟。白堊洲的新玩法包含定居點經營、跨定居點運輸，以及帶隨機要素的「破碎協議」戰鬥活動。",
+          "url": "https://endfield.gryphline.com/zh-tw/news/3821",
+          "meta": {
+            "sourceDomain": "endfield.gryphline.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "section-2",
+          "sectionTitle": "🔧 更新與版本",
+          "title": "《七大罪：Origin》3.0 登場，更新戰鬥與成長系統",
+          "summary": "網石於 12/30 推出 3.0；新增「殲滅狀態」梅里奧達斯、新區域與主線，以及每週 Roguelite 挑戰，並調整戰鬥與成長系統。",
+          "url": "https://7origin.netmarble.com/en/news/8/428",
+          "meta": {
+            "sourceDomain": "7origin.netmarble.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "section-2",
+          "sectionTitle": "🔧 更新與版本",
+          "title": "《SD 鋼彈 G 世代 永恆》公布新年三台 UR 性能",
+          "summary": "12/30 公開新單位性能，涵蓋命運鋼彈 SpecⅡ、G－自我（完美背包）及克巴迦利的 EX 版本與對應角色；公告標示新單位日期為 12/31 日本時間。",
+          "url": "https://esportstw.com/2026/12/732999/",
+          "meta": {
+            "sourceDomain": "esportstw.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "🎉 玩家活動",
+          "title": "《快打旋風》40 週年活動期從 2027/1/1 起跑",
+          "summary": "Capcom 製作人在年末訪談指出，系列 40 週年紀念期定於 2027/1/1 至 2028/8/29；《快打旋風 6》的角色 Tifa 另定於 1/26 加入，並非元旦更新。",
+          "url": "https://www.nintendolife.com/news/2026/12/street-fighters-40th-anniversary-celebrations-start-very-soon",
+          "meta": {
+            "sourceDomain": "nintendolife.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2026-12-31 07:49（Asia/Taipei）",
+      "highlights": [
+        "Ladybird 瀏覽器登陸 Windows：首頁指向 Windows alpha 公告；未能讀取原文或備援討論，安裝要求及成熟度不作推定。（僅標題／HN 資訊，未核實原文）",
+        "SlopBench：AI 愛反覆改寫的文章，人類卻只選了 8%：預印本以 50 篇回答做 16 輪遞迴改寫。各模型評審偏好最終版本的比例為 69%–100%，人類盲評卻只有 8%；結果限於該組開放題與評測設定。"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-2",
+            "hn-3"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-3",
+            "hn-13",
+            "hn-15",
+            "hn-23",
+            "hn-26"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "NIST 的密碼演算法遷移專區",
+          "originalTitle": "NIST – Cryptographic Algorithm Transitions",
+          "category": "資安",
+          "points": 130,
+          "comments": 33,
+          "summary": "首頁連到 NIST 的演算法遷移專頁；未核實是否有新增公告。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://csrc.nist.gov/projects/crypto-transitions",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125724",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "csrc.nist.gov"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "Ladybird 瀏覽器登陸 Windows",
+          "originalTitle": "Ladybird is now available for Windows",
+          "category": "軟體開發",
+          "points": 831,
+          "comments": 420,
+          "summary": "首頁指向 Windows alpha 公告；未能讀取原文或備援討論，安裝要求及成熟度不作推定。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ladybird.org/posts/windows-alpha/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51120999",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": false,
+            "sourceDomain": "ladybird.org"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "SlopBench：AI 愛反覆改寫的文章，人類卻只選了 8%",
+          "originalTitle": "SlopBench: Model judges prefer revised essays 69-100%, human raters only 8%",
+          "category": "AI／LLM／Agent",
+          "points": 53,
+          "comments": 12,
+          "summary": "預印本以 50 篇回答做 16 輪遞迴改寫。",
+          "deepSummary": "預印本以 50 篇回答做 16 輪遞迴改寫。各模型評審偏好最終版本的比例為 69%–100%，人類盲評卻只有 8%；結果限於該組開放題與評測設定。",
+          "whyItMatters": "設計 AI 寫作或評審流程時，模型分數上升不一定意味讀者更滿意。",
+          "url": "https://arxiv.org/abs/2612.40127",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125566",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "arxiv.org"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "密碼學的「主角症候群」",
+          "originalTitle": "Cryptography's Main-Character-Syndrome Problem",
+          "category": "資安",
+          "points": 92,
+          "comments": 21,
+          "summary": "一則以密碼學在安全工作中的定位為題的郵件清單文章。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125003",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "metzdowd.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "用圖解直觀理解大型語言模型",
+          "originalTitle": "How LLMs work, an intuitive and visual guide",
+          "category": "AI／LLM／Agent",
+          "points": 643,
+          "comments": 134,
+          "summary": "首頁指向一篇 LLM 圖解入門，原文及備援討論未能讀取。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.jonathanlhuang.com/llms/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51120884",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jonathanlhuang.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "Beeping Busy Beaver 的新下界主張",
+          "originalTitle": "BBB(3, 3) > 10 ↑↑↑ 3",
+          "category": "科學",
+          "points": 59,
+          "comments": 10,
+          "summary": "文章標題提出一個極大的下界；未審核其推導。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125212",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nickdrozd.github.io"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "在 SteamOS 上安裝 Anubis",
+          "originalTitle": "How to Install Anubis on SteamOS",
+          "category": "軟體開發",
+          "points": 22,
+          "comments": 8,
+          "summary": "一篇 SteamOS 上的 Anubis 安裝文章，未驗證相容性。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://xeiaso.net/blog/2026/anubis-steam-deck/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125868",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "xeiaso.net"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "深入 USB-C 的規格迷宮",
+          "originalTitle": "Down the USB-C rabbit hole",
+          "category": "硬體",
+          "points": 279,
+          "comments": 168,
+          "summary": "文章以 USB-C 的細節為題；原文及備援討論未能讀取。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://chuck.is/usb-c/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51121362",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "chuck.is"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "把 RSS 當社群平台的理由",
+          "originalTitle": "RSS is the best social media network/platform/protocol, here's why",
+          "category": "網路及其他",
+          "points": 262,
+          "comments": 101,
+          "summary": "作者主張 RSS 可作為社群式資訊訂閱工具；原文未能開啟。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51123718",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "chrs.wales"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "Shrooms.md：拿 AI 代理行為做趣味實驗",
+          "originalTitle": "Shrooms.md – recreational drugs for your agent",
+          "category": "AI／LLM／Agent",
+          "points": 347,
+          "comments": 115,
+          "summary": "專案以戲謔比喻描述 AI 代理實驗；未查證效果，並非實體藥物訊息。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/xraymemory/shrooms.md",
+          "hnUrl": "https://news.ycombinator.com/item?id=51120843",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "Terminal Graphics Kit：終端機圖形工具組",
+          "originalTitle": "Terminal Graphics Kit",
+          "category": "軟體開發",
+          "points": 81,
+          "comments": 40,
+          "summary": "首頁連到終端機圖形工具組；原頁未能開啟，支援範圍未核實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.tgk.dev/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51123381",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "tgk.dev"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "美國政府的後量子密碼遷移後續聯合聲明",
+          "originalTitle": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+          "category": "資安",
+          "points": 103,
+          "comments": 28,
+          "summary": "首頁連到 NSA 的遷移聲明；原頁未能開啟，未核實具體時程與適用對象。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125217",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nsa.gov"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "ESP32-C3 能不能做低成本 Wi‑Fi 測距？",
+          "originalTitle": "We liberated WiFi-based distance measurement on the ESP32-C3 [video]",
+          "category": "晶片",
+          "points": 20,
+          "comments": 1,
+          "summary": "CCC 官方講綱介紹 ESP32-C3 中用於飛行時間測距的硬體能力，並說明講者如何將其用於低成本的概念驗證。",
+          "deepSummary": "CCC 官方講綱介紹 ESP32-C3 中用於飛行時間測距的硬體能力，並說明講者如何將其用於低成本的概念驗證。未測試成品精度，也未觀看全片。",
+          "whyItMatters": "做室內定位或研究感測器時，有助於區分晶片的能力與實際產品可達的精度。",
+          "url": "https://media.ccc.de/v/40c3-2680-how-we-liberated-wifi-based-distance-measurement-on-proprietary-hardware-esp32-c3",
+          "hnUrl": "https://news.ycombinator.com/item?id=51095175",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "media.ccc.de"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "作者聲稱找到兩條不同的黎曼猜想證明路徑",
+          "originalTitle": "Two disjoint Riemann Hypothesis proofs in constantterm/gln, no Challenge.lean",
+          "category": "科學",
+          "points": 79,
+          "comments": 49,
+          "summary": "這是作者對一個形式化專案的說法，未核對論證，不代表猜想已獲證實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://massr.net/maths/two-synthetic-rh/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51123175",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "massr.net"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "女作家泰菲回憶與拉斯普丁共餐",
+          "originalTitle": "My Dinner with Rasputin (1924)",
+          "category": "網路及其他",
+          "points": 48,
+          "comments": 18,
+          "summary": "Longreads 刊登泰菲 1924 年寫成的回憶文章英譯，開頭回顧她與拉斯普丁幾次由滑稽漸轉不安的相遇。",
+          "deepSummary": "Longreads 刊登泰菲 1924 年寫成的回憶文章英譯，開頭回顧她與拉斯普丁幾次由滑稽漸轉不安的相遇。這是當事人的文學回憶，不是新發現的史料。",
+          "whyItMatters": "同一位歷史人物，可從政治敘述之外的日常相處與流亡記憶理解。",
+          "url": "https://longreads.com/2016/05/03/my-dinner-with-rasputin-2/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51122861",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "longreads.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "哪些網站也會放假關門？",
+          "originalTitle": "A list of websites that are closed for the holidays",
+          "category": "網路及其他",
+          "points": 364,
+          "comments": 214,
+          "summary": "頁面標題稱整理假期暫停服務的網站，實際清單未核實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.adriankrebs.ch/blog/holiday-shutdowns/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51117176",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "adriankrebs.ch"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "ARM 與 Java：追查罕見的硬體 JVM",
+          "originalTitle": "ARMing Java: digging into an obscure hardware JVM",
+          "category": "晶片",
+          "points": 159,
+          "comments": 55,
+          "summary": "文章以 ARM 上少見的 Java 硬體執行設計為題；未確認實際支援範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://fractalfir.github.io/generated_html/jazelle.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51076195",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fractalfir.github.io"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "《不完美的過去》：如何說完整一個故事",
+          "originalTitle": "Past Imperfect: The art of telling the full story",
+          "category": "網路及其他",
+          "points": 36,
+          "comments": 5,
+          "summary": "文學文章以完整敘事為題；原文未能開啟。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://yalereview.org/article/yiyun-li-past-imperfect",
+          "hnUrl": "https://news.ycombinator.com/item?id=51122943",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "yalereview.org"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "貓一定比蛇反應快？文章質疑流行說法",
+          "originalTitle": "Debunking the cats vs. snakes response time myth",
+          "category": "科學",
+          "points": 101,
+          "comments": 75,
+          "summary": "標題質疑貓與蛇反應時間的常見比較；未核對測量資料。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://reptilis.net/2026/12/29/debunking-the-cats-vs-snakes-response-time-myth/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51119282",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "reptilis.net"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Strict：透過 Tailscale 點對點分享 Mac 螢幕",
+          "originalTitle": "Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
+          "category": "軟體開發",
+          "points": 49,
+          "comments": 24,
+          "summary": "團隊在 Show HN 介紹使用 Tailscale 的 Mac 螢幕分享專案；未核實安全與安裝條件。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+          "hnUrl": "https://news.ycombinator.com/item?id=51122864",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "strict.ai"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "哥本哈根為何成了編織熱點？",
+          "originalTitle": "Why Copenhagen is the coolest place to knit",
+          "category": "網路及其他",
+          "points": 28,
+          "comments": 20,
+          "summary": "《金融時報》標題以哥本哈根的編織文化為題。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.ft.com/content/6ebd4c64-5dfc-4386-baca-1c495d3d1027",
+          "hnUrl": "https://news.ycombinator.com/item?id=51102497",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ft.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "電力投資增加，如何影響全球南方？",
+          "originalTitle": "Surging electricity investment is transforming life in the global south",
+          "category": "投資",
+          "points": 100,
+          "comments": 147,
+          "summary": "《經濟學人》報導標題指出電力投資正在改變全球南方的生活；未核實地區與數字。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://economist.com/business/2026/12/29/surging-electricity-investment-is-transforming-life-in-the-global-south",
+          "hnUrl": "https://news.ycombinator.com/item?id=51115743",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "economist.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "求職程式測驗要求完整磁碟權限，合理嗎？",
+          "originalTitle": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+          "category": "資安",
+          "points": 1077,
+          "comments": 722,
+          "summary": "一名求職者稱，macOS 版測驗程式要求錄影、輔助使用及完整磁碟存取，才讓他繼續。",
+          "deepSummary": "一名求職者稱，macOS 版測驗程式要求錄影、輔助使用及完整磁碟存取，才讓他繼續。這是單一求職者的敘述，不能推定各公司或各場測驗規則相同。",
+          "whyItMatters": "做筆試前可先問清楚哪些權限必要、有無瀏覽器或隔離裝置等替代安排。",
+          "url": "https://news.ycombinator.com/item?id=51090202",
+          "hnUrl": "https://news.ycombinator.com/item?id=51090202",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "供 Fossil 版本庫使用的程式碼託管平台",
+          "originalTitle": "A Forge for Fossil Repositories",
+          "category": "軟體開發",
+          "points": 6,
+          "comments": 0,
+          "summary": "首頁連到以 Fossil 儲存庫為對象的專案。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://zeitforge.app/r/dmestas/quarry",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125759",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "zeitforge.app"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "Windows 資料夾的相似檔名到底能有多少？",
+          "originalTitle": "Why you can't have more than 2,322,868 similarly‐named files in a Windows dir",
+          "category": "軟體開發",
+          "points": 74,
+          "comments": 22,
+          "summary": "作者標題提出特定條件下的檔名數量上限；未核對檔案系統、版本及命名前提。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://dreamstation.systems/personal/win83names.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51097477",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "dreamstation.systems"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "終端模擬器也可能暴露裝置特徵",
+          "originalTitle": "Fingerprinting the Terminally Online: Lies, Damned Lies, and Term=Xterm-256color [video]",
+          "category": "資安",
+          "points": 169,
+          "comments": 50,
+          "summary": "CCC 官方講綱指出，終端模擬器的相容功能可能洩漏版本或螢幕等環境特徵，講者並提到有回報問題及修補。",
+          "deepSummary": "CCC 官方講綱指出，終端模擬器的相容功能可能洩漏版本或螢幕等環境特徵，講者並提到有回報問題及修補。本則核對講綱，未觀看全片或轉述操作細節。",
+          "whyItMatters": "提醒常用終端連線的開發者，瀏覽器不是唯一可能暴露環境特徵的介面。",
+          "url": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
+          "hnUrl": "https://news.ycombinator.com/item?id=51118740",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "media.ccc.de"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "HN 讀者最喜歡哪些 Linux 發行版？",
+          "originalTitle": "Ask HN: Which Linux distros are your favs?",
+          "category": "軟體開發",
+          "points": 63,
+          "comments": 135,
+          "summary": "社群徵求使用者偏好的 Linux 發行版，尚未彙整回覆。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51122670",
+          "hnUrl": "https://news.ycombinator.com/item?id=51122670",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "加州人工客服權利成為討論焦點",
+          "originalTitle": "'I'd like to speak to a human.' In California, that will soon be a right",
+          "category": "網路及其他",
+          "points": 505,
+          "comments": 270,
+          "summary": "《華盛頓郵報》標題指加州將有人工客服相關權利；未能讀取全文或核實對應法條，不推定生效日或適用範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51119124",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "washingtonpost.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "報導稱 Withings 撤回對 GrapheneOS 的限制",
+          "originalTitle": "Withings' reverses banning GrapheneOS after pressure",
+          "category": "科技產業",
+          "points": 212,
+          "comments": 57,
+          "summary": "首頁指向 Withings 社群貼文，原頁及備援討論未能開啟；未確認受影響版本或是否已全面恢復。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://support.withings.com/hc/en-us/community/posts/54581480694033",
+          "hnUrl": "https://news.ycombinator.com/item?id=51121469",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "support.withings.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "鐵達尼號沉沒當晚，新聞編輯室的罕見紀錄",
+          "originalTitle": "A rare portrait of the newsroom on the night the Titanic sank",
+          "category": "網路及其他",
+          "points": 163,
+          "comments": 113,
+          "summary": "《紐約時報》互動報導以當晚新聞編輯室為主題；原文未能開啟。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.nytimes.com/interactive/2026/12/09/world/titanic-sinking-news-coverage-1912.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51077779",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nytimes.com"
+          }
+        }
+      ]
+    }
+  }
+}

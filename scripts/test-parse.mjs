@@ -430,7 +430,7 @@ function main() {
   );
   const privateTokenCount = loadPrivateForbiddenTokens().length;
   console.log(
-    `✅ 嚴格隱私淨化驗證通過：已掃描 ${scannedFiles} 個檔案、比對 ${FORBIDDEN_TOKENS.length} 組公開禁詞（${GLOBAL_FORBIDDEN_TOKENS.length} 組全域＋${MARKET_ONLY_FORBIDDEN_TOKENS.length} 組市場嚴格＋投資脈絡規則）${privateTokenCount > 0 ? `＋${privateTokenCount} 組本機私有禁詞` : ''}與 email／持股分布規則，結果 0 筆外洩。`
+    `✅ 嚴格隱私淨化驗證通過：已掃描 ${scannedFiles} 個檔案、比對 ${FORBIDDEN_TOKENS.length} 組公開禁詞（${GLOBAL_FORBIDDEN_TOKENS.length} 組全域＋${MARKET_ONLY_FORBIDDEN_TOKENS.length} 組市場嚴格＋投資／帳本匯率脈絡規則）${privateTokenCount > 0 ? `＋${privateTokenCount} 組本機私有禁詞` : ''}與 email／持股分布規則，結果 0 筆外洩。`
   );
 }
 
