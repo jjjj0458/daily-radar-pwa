@@ -1,0 +1,953 @@
+{
+  "date": "2027-01-01",
+  "title": "每日雷達｜2027-01-01",
+  "publishedAt": "2027-01-01 08:20（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2027-01-01 07:21（Asia/Taipei）",
+      "highlights": [
+        "元旦休市，區分封關行情與新政策：1/1 台、港、美股現貨市場元旦休市，前一交易日收盤不是即時行情。美國部分銅產品關稅當日生效，實際影響仍要看涵蓋品項與後續揭露。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10",
+            "market-11"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美股 2026 封關：三大指數連四跌",
+          "summary": "12/31 道瓊跌 0.88% 至 49,520.78，標普 500 跌 0.90% 至 7,265.61，那斯達克跌 0.96% 至 24,493.17；標普全年仍漲 6.14%。標普資訊科技板塊跌約 1.3%。",
+          "url": "https://www.reuters.com/business/wall-st-set-weakest-year-since-2022-ai-jitters-rate-hikes-dent-appetite-2026-12-31/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台股封關跌 0.62%，網通股走勢分歧",
+          "summary": "12/31 加權指數收 38,835.27 點，跌 240.64 點，成交新台幣 5,356.59 億元；智邦逆勢躋身漲幅前五。",
+          "url": "https://www.cna.com.tw/news/afe/202612310139.aspx",
+          "meta": {
+            "sourceDomain": "cna.com.tw"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "布蘭特原油期貨漲 7.1%",
+          "summary": "12/31 布蘭特期貨漲 7.1% 至每桶 90.33 美元，WTI 漲 5.9% 至 80.87 美元。路透報導，市場關注中東局勢對供應的影響。",
+          "url": "https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "中國 12 月製造業 PMI 小升，仍低於 50",
+          "summary": "官方製造業 PMI 由 49.4 回升至 49.5；新訂單指數降 0.1 點至 49.3，仍低於榮枯線。",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261231_1966220.html",
+          "meta": {
+            "sourceDomain": "stats.gov.cn"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "美國部分銅產品關稅於台北時間 13:01 生效",
+          "summary": "白宮公告對涵蓋的部分銅製品加徵 15% 關稅，自美東 1/1 00:01 生效，並有公告列明的例外；非所有銅品一律加徵。",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+          "meta": {
+            "sourceDomain": "whitehouse.gov"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "港股半日市小幅收高",
+          "summary": "12/31 恆生指數收 22,773.48 點，漲 0.22%。",
+          "url": "https://hk.investing.com/indices/hang-sen-40-historical-data",
+          "meta": {
+            "sourceDomain": "hk.investing.com"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "美國初領失業救濟增至 18.8 萬",
+          "summary": "截至 12/26 當週，初領人數較前週修正值 18.2 萬增加 6,000 人；單週數據不足以判定趨勢。",
+          "url": "https://www.nasdaq.com/articles/us-weekly-jobless-claims-rise-188000",
+          "meta": {
+            "sourceDomain": "nasdaq.com"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "新台幣對美元收 33.088",
+          "summary": "12/31 央行銀行間收盤匯率為每美元兌新台幣 33.088 元，前日為 33.050 元。",
+          "url": "https://www.cbc.gov.tw/tw/lp-645-1-1-60.html",
+          "meta": {
+            "sourceDomain": "cbc.gov.tw"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "元旦休市，區分封關行情與新政策",
+          "summary": "1/1 台、港、美股現貨市場元旦休市，前一交易日收盤不是即時行情。美國部分銅產品關稅當日生效，實際影響仍要看涵蓋品項與後續揭露。",
+          "url": "https://ir.theice.com/press/news-details/2026/NYSE-Group-Announces-2027-2028-and-2029-Holiday-and-Early-Closings-Calendar/default.aspx",
+          "meta": {
+            "sourceDomain": "ir.theice.com"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "台、港、美股現貨市場元旦休市",
+          "summary": "台、港、美股現貨市場元旦休市。",
+          "url": "https://www.twse.com.tw/en/announcement/announcement/detail.html?9FCECE8DFAC711F19A80005056BE3760=",
+          "meta": {
+            "time": "1/1",
+            "sourceDomain": "twse.com.tw"
+          }
+        },
+        {
+          "id": "market-11",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "美國部分銅產品關稅生效，範圍與例外見 Top 5 第 5 則",
+          "summary": "美國部分銅產品關稅生效，範圍與例外見 Top 5 第 5 則。",
+          "url": "",
+          "meta": {
+            "time": "1/1 13:01（台北）",
+            "sourceDomain": ""
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2027-01-01 07:33（Asia/Taipei）",
+      "highlights": [
+        "Epic 已可免費領《PAYDAY 3》Windows 本體，台北 1/8 00:00 截止。",
+        "《Marvel Rivals》今日 13:00 開放領跨年稱號，《妮姬》則已更新新角色與劇情。",
+        "PGL 更新 2027《Dota 2》賽程，三站加賽季加碼共 340 萬美元。"
+      ],
+      "sections": [
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-1",
+            "game-2",
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-7",
+            "game-8",
+            "game-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "updates",
+          "sectionTitle": "🕹️ 新作／上市",
+          "title": "《Kung-Fu Taikun》復刻版登上現代平台",
+          "summary": "HAMSTER 於 12/31 推出這款 1984 年街機動作遊戲。Arcade Archives 版登上 Switch、PS4；Arcade Archives 2 版登上 Switch 2、PS5、Xbox Series X|S 與 Windows PC。",
+          "url": "https://www.hamster.co.jp/en/release/10299/",
+          "meta": {
+            "sourceDomain": "hamster.co.jp"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "updates",
+          "sectionTitle": "🏢 產業與電競",
+          "title": "《英雄聯盟》戰隊母公司 DRX 申請在新加坡上市",
+          "summary": "新交所資料庫顯示，DRX Corp 於 12/30 提交 Catalist 初步招股文件；12/31 媒體跟進報導。仍是擬議 IPO，未確認掛牌日或定價。",
+          "url": "https://regco.sgx.com/profile",
+          "meta": {
+            "sourceDomain": "regco.sgx.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "🏢 產業與電競",
+          "title": "PGL 調整 2027《Dota 2》Wallachia 賽程",
+          "summary": "PGL 公布三站日期為 3/6–14、5/15–23、6/19–27，整季獎金總額 340 萬美元，包含 100 萬美元賽季加碼；分配方式未公布。",
+          "url": "https://dotesports.com/dota-2/news/pgl-2027-dota-2-season-wallachia-dates-prize-pool",
+          "meta": {
+            "sourceDomain": "dotesports.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "🎁 免費／訂閱",
+          "title": "Epic 限免《PAYDAY 3》Windows 本體",
+          "summary": "Epic Games Store 開放免費領取合作劫案射擊遊戲《PAYDAY 3》的 Windows 本體，台北時間 1/8 00:00 截止；不含付費 DLC。",
+          "url": "https://store.epicgames.com/p/payday-3?lang=en-US",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "🎉 活動與更新",
+          "title": "《Marvel Rivals》更新 PC 著色器快取，跨年稱號今日開放",
+          "summary": "20261231 版於 12/31 更新，修正部分 PC 在更新驅動後反覆編譯著色器的問題，也修正洛基等英雄的錯誤。台北 1/1 13:00 至 1/3 13:00 進入時代廣場，可透過遊戲內郵件領新年稱號。",
+          "url": "https://www.marvelrivals.com/20261230/41525_1324545.html",
+          "meta": {
+            "sourceDomain": "marvelrivals.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "🎉 活動與更新",
+          "title": "《勝利女神：妮姬》12/31 上線新年更新",
+          "summary": "新版本加入可玩角色 Dorothy: Goddess、全語音劇情活動 FAIRY TALE’S END 和三款新服裝。",
+          "url": "https://press.levelinfinite.com/en-US/GODDESS-OF-VICTORY-NIKKE-RINGS-IN-2027-WITH-THE-RETURN-OF-DOROTHY-NEW-",
+          "meta": {
+            "sourceDomain": "press.levelinfinite.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/3｜Steam 大獎投票截止",
+          "summary": "Valve 公告投票於太平洋時間 1/2 上午 10:00 關閉，即台北時間 1/3 02:00。",
+          "url": "https://store.steampowered.com/news/app/593110/view/678517573151623428?l=english",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/5｜PlayStation Plus 每月遊戲換檔",
+          "summary": "官方英語公告列出《Ghost of Yōtei Legends》、《Kena: Bridge of Spirits》、《Party Animals》及《Tails of Iron 2》。首款是 PS5 獨立多人內容，不含本傳；台灣實際上架依本地商店。",
+          "url": "https://blog.playstation.com/2026/12/30/playstation-plus-monthly-games-for-january-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-tails-of-iron-2-whiskers-of-winter/",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/6 23:59｜《英雄聯盟》2026 S3 排位結算",
+          "summary": "依各伺服器當地時間，召喚峽谷 S3 排位於 1/6 23:59 結束，隨後排位暫停，待 2027 S1 開放。",
+          "url": "https://www.leagueoflegends.com/zh-tw/news/game-updates/league-of-legends-patch-26-24-notes/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2027-01-01 07:52（Asia/Taipei）",
+      "highlights": [
+        "Grok 5 開放申請測試"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-5"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-5",
+            "hn-22",
+            "hn-24",
+            "hn-26",
+            "hn-27"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "River-1-Base：2.66 兆參數開放權重模型",
+          "originalTitle": "River-1-Base: 2.66T-parameter open-weight model",
+          "category": "AI／LLM／Agent",
+          "points": 454,
+          "comments": 104,
+          "summary": "標題稱模型開放權重，未核實權重取得方式、授權或評測。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51136885",
+          "hnUrl": "https://news.ycombinator.com/item?id=51136885",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "AI 查核科學論文：誠實錯誤還是造假？",
+          "originalTitle": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+          "category": "科學",
+          "points": 71,
+          "comments": 38,
+          "summary": "報導標題聚焦 AI 查核結果能否區分錯誤與造假。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51139415",
+          "hnUrl": "https://news.ycombinator.com/item?id=51139415",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "Claude Sift Beacon：一份證據資料庫",
+          "originalTitle": "Claude Sift Beacon Evidence",
+          "category": "資安",
+          "points": 570,
+          "comments": 527,
+          "summary": "首頁連到一個自稱整理相關證據的 GitHub 倉庫；未核實指控。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+          "hnUrl": "https://news.ycombinator.com/item?id=51134890",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "歷史研究有哪些尚未解答的問題？",
+          "originalTitle": "Open Problems in History",
+          "category": "網路及其他",
+          "points": 38,
+          "comments": 10,
+          "summary": "網站聚焦歷史研究中的懸而未決問題。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://historyproblems.com/about",
+          "hnUrl": "https://news.ycombinator.com/item?id=51139625",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "historyproblems.com"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "Grok 5 開放申請測試",
+          "originalTitle": "Grok 5",
+          "category": "AI／LLM／Agent",
+          "points": 544,
+          "comments": 383,
+          "summary": "SpaceX Super Intelligence 將 Grok 5 定位為面向程式開發、工程與知識工作的模型，提供申請制測試。",
+          "deepSummary": "SpaceX Super Intelligence 將 Grok 5 定位為面向程式開發、工程與知識工作的模型，提供申請制測試。官方公布一般 API 每百萬輸入與輸出 token 分別為 2 與 6 美元，測試期間半價；效能數字是發表頁所列結果。",
+          "whyItMatters": "若要試用，先用自己的任務衡量完成率和每次完整工作成本，比只比模型單價或排名有用。",
+          "url": "https://spacexsi.com/news/grok-5",
+          "hnUrl": "https://news.ycombinator.com/item?id=51138528",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "spacexsi.com"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "HN 使用者稱 Opus 5.5 更積極檢查授權",
+          "originalTitle": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+          "category": "AI／LLM／Agent",
+          "points": 90,
+          "comments": 53,
+          "summary": "是使用者觀察，不等同模型政策更新。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51139671",
+          "hnUrl": "https://news.ycombinator.com/item?id=51139671",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "早期比特幣礦工、PS3 與 17 年前的記憶體洩漏",
+          "originalTitle": "Satoshi's miner, the PS3, and a 17-year-old memory leak",
+          "category": "軟體開發",
+          "points": 21,
+          "comments": 0,
+          "summary": "文章把早期採礦程式、PS3 和一樁記憶體洩漏串在一起。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://bitslog.com/2026/12/30/satoshis-miner-the-ps3-and-a-17-year-old-memory-leak/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51139488",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "bitslog.com"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "第三方指稱 ChatGPT 桌面版在兩項設定關閉時仍上傳程式碼",
+          "originalTitle": "ChatGPT Desktop uploads local code with training and analytics off",
+          "category": "資安",
+          "points": 1253,
+          "comments": 449,
+          "summary": "HN 標題載有第三方指控；原文和補讀討論未能取得，未核實資料流向、觸發條件或影響範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51133672",
+          "hnUrl": "https://news.ycombinator.com/item?id=51133672",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "坦帕的低頻聲響，可能來自黑鼓魚求偶",
+          "originalTitle": "Mating calls of black drum fish might be the source of Tampa’s thumping bass",
+          "category": "科學",
+          "points": 31,
+          "comments": 8,
+          "summary": "標題把魚類求偶聲列為可能來源，並非定論。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.atlasobscura.com/articles/could-fish-sex-be-keeping-florida-residents-up-at-night",
+          "hnUrl": "https://news.ycombinator.com/item?id=51105134",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "atlasobscura.com"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "貼文稱 Opus 5.6 拒絕拿 Anthropic 或 Dario 開玩笑",
+          "originalTitle": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+          "category": "AI／LLM／Agent",
+          "points": 257,
+          "comments": 107,
+          "summary": "屬社群貼文主張，不能由單一案例推定普遍行為。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://twitter.com/thdxr/status/2138493207973376212",
+          "hnUrl": "https://news.ycombinator.com/item?id=51138850",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "twitter.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "沒有人知道接下來會怎樣",
+          "originalTitle": "No One Knows What's Coming",
+          "category": "網路及其他",
+          "points": 28,
+          "comments": 14,
+          "summary": "部落格文章以未來難以預測為題。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://journal.stuffwithstuff.com/2026/12/31/no-one-knows-whats-coming/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51138678",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "journal.stuffwithstuff.com"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "Fil-C 專案的分支",
+          "originalTitle": "Fil-C Forks",
+          "category": "軟體開發",
+          "points": 30,
+          "comments": 1,
+          "summary": "專案頁聚焦 Fil-C 的分支。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://fil-c.org/forks",
+          "hnUrl": "https://news.ycombinator.com/item?id=51139180",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fil-c.org"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "陶氏路易斯安那廠 2023 年爆炸、火災與環氧乙烷外洩報告",
+          "originalTitle": "Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)",
+          "category": "科學",
+          "points": 45,
+          "comments": 10,
+          "summary": "首頁連到美國化學安全委員會的事故報告。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.csb.gov/assets/1/20/dow_investigation_report-final_(002).pdf",
+          "hnUrl": "https://news.ycombinator.com/item?id=51138194",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "csb.gov"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "開源還不夠？Doug Moen 談 Curv 和 STEPS",
+          "originalTitle": "Open Source is Not Nough: Doug Moen on Curv and STEPS",
+          "category": "軟體開發",
+          "points": 19,
+          "comments": 1,
+          "summary": "訪談以 Curv、STEPS 和開源為題。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://alexalejandre.com/interviews/doug-moen/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51134572",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "alexalejandre.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "Nimony 6.0.0：以 Nim 的演進為題",
+          "originalTitle": "Nimony 6.0.0 – The final evolution of Nim",
+          "category": "軟體開發",
+          "points": 139,
+          "comments": 38,
+          "summary": "首頁連到 6.0.0 版本頁，未核實相容性及改動。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51135159",
+          "hnUrl": "https://news.ycombinator.com/item?id=51135159",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "Mac 上「夠用」的本機推論",
+          "originalTitle": "\"Good Enough\" Local Inference on Mac",
+          "category": "AI／LLM／Agent",
+          "points": 236,
+          "comments": 144,
+          "summary": "文章以 Mac 的本機模型推論為題；未核實硬體和速度。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51132881",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "wwws.nightwatchcybersecurity.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "Plaud 資安事件公告登上 HN",
+          "originalTitle": "Plaud – Cybersecurity Incident",
+          "category": "資安",
+          "points": 7,
+          "comments": 2,
+          "summary": "首頁連到 Plaud 安全網站；公告正文與備援討論未取得，未核實受影響資料或用戶範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51140232",
+          "hnUrl": "https://news.ycombinator.com/item?id=51140232",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "問 HN：有哪些 Claude 替代品？",
+          "originalTitle": "Ask HN: Good Alternatives to Claude?",
+          "category": "AI／LLM／Agent",
+          "points": 47,
+          "comments": 20,
+          "summary": "社群徵求替代工具，非正式評測。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51139409",
+          "hnUrl": "https://news.ycombinator.com/item?id=51139409",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "Claude Shannon：雜耍拋接的科學（1993）",
+          "originalTitle": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
+          "category": "科學",
+          "points": 10,
+          "comments": 0,
+          "summary": "首頁分享一份以拋接雜耍科學為題的舊文 PDF。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf",
+          "hnUrl": "https://news.ycombinator.com/item?id=51139410",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "jonglage.net"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "Anchorsort：穩定、原地的 O(n log n) 排序",
+          "originalTitle": "Anchorsort: Simple Stable In-Place O(n log n) Sorting",
+          "category": "軟體開發",
+          "points": 80,
+          "comments": 16,
+          "summary": "作者標題主張兼具穩定性、原地操作與所列複雜度，證明未核實。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51137522",
+          "hnUrl": "https://news.ycombinator.com/item?id=51137522",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "效能分析提示詞",
+          "originalTitle": "Performance Prompts",
+          "category": "軟體開發",
+          "points": 294,
+          "comments": 52,
+          "summary": "Brendan Gregg 部落格的效能提示詞主題；未取得正文或備援討論內容。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51131787",
+          "hnUrl": "https://news.ycombinator.com/item?id=51131787",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "Niri 26.12 新增應用程式全域快捷鍵",
+          "originalTitle": "Niri 26.12 Released",
+          "category": "軟體開發",
+          "points": 168,
+          "comments": 77,
+          "summary": "官方發布說明確認，這版 Wayland 合成器新增應用程式自訂全域快捷鍵，也加入視窗跨工作區移動動畫。",
+          "deepSummary": "官方發布說明確認，這版 Wayland 合成器新增應用程式自訂全域快捷鍵，也加入視窗跨工作區移動動畫。沙箱應用程式需走桌面入口；另一套快捷鍵協定目前不對它們開放。（依官方備援來源，未核實 HN 所連原文）",
+          "whyItMatters": "使用 Flatpak 或依賴全域快捷鍵的人，升級時可先核對桌面入口及相依套件。",
+          "url": "https://github.com/niri-wm/niri/releases/tag/v26.12",
+          "hnUrl": "https://news.ycombinator.com/item?id=51133629",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "Tell HN：新年快樂",
+          "originalTitle": "Tell HN: Happy New Year",
+          "category": "網路及其他",
+          "points": 681,
+          "comments": 241,
+          "summary": "HN 社群的新年問候串。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51130763",
+          "hnUrl": "https://news.ycombinator.com/item?id=51130763",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "用 iPhone 拍攝黑膠溝槽，再從影像還原聲音",
+          "originalTitle": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
+          "category": "硬體",
+          "points": 128,
+          "comments": 91,
+          "summary": "PetaPixel 報導，Matt Beton 以手機微距攝影記錄黑膠溝槽，再用軟體從影像重建可辨識的聲音。",
+          "deepSummary": "PetaPixel 報導，Matt Beton 以手機微距攝影記錄黑膠溝槽，再用軟體從影像重建可辨識的聲音。手機鏡頭的解析度與對焦限制了還原音質。",
+          "whyItMatters": "非接觸式讀取唱片不是新概念，這個實驗有趣之處在於只用消費級手機拍攝。",
+          "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51103500",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "petapixel.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "端對端加密之外：Signal 和 WhatsApp 的隱私議題",
+          "originalTitle": "End-to-End Encryption Is Not the End of the Story: Signal, WhatsApp [video]",
+          "category": "資安",
+          "points": 121,
+          "comments": 30,
+          "summary": "演講標題聚焦通訊隱私與安全，不代表已證實加密遭破解。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://media.ccc.de/v/40c3-2718-end-to-end-encryption-is-not-the-end-of-the-story-security-and-privacy-issues-in-signal-whatsapp-co",
+          "hnUrl": "https://news.ycombinator.com/item?id=51088569",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "media.ccc.de"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "清除死程式碼：為什麼不能只看有沒有被呼叫",
+          "originalTitle": "Eliminating Dead Code: Strategies and Risks",
+          "category": "軟體開發",
+          "points": 8,
+          "comments": 2,
+          "summary": "卡內基美隆大學 SEI 區分不可達、可執行但不改變行為，以及尚未經測試確認的程式碼。",
+          "deepSummary": "卡內基美隆大學 SEI 區分不可達、可執行但不改變行為，以及尚未經測試確認的程式碼。文章建議結合靜態分析、程式碼覆蓋率與開發流程，以辨識不同類型的風險。",
+          "whyItMatters": "維護舊系統時，低覆蓋率和真正無用不是一回事；這套分類有助於決定先補測試還是刪碼。",
+          "url": "https://www.sei.cmu.edu/blog/eliminating-dead-code-strategies-and-risks/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51102844",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "sei.cmu.edu"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "F-Droid 上架非官方 Android 版 Chromium",
+          "originalTitle": "Chromium, The open-source web browser Google Chrome is built from, is in F-Droid",
+          "category": "軟體開發",
+          "points": 259,
+          "comments": 81,
+          "summary": "F-Droid 套件頁指出它從 Chromium 原始碼建置，但未獲 Google 或 Chromium 專案背書。",
+          "deepSummary": "F-Droid 套件頁指出它從 Chromium 原始碼建置，但未獲 Google 或 Chromium 專案背書。套件預設仍會連至部分 Google 服務，例如元件更新。",
+          "whyItMatters": "想找替代瀏覽器的人，可把安裝來源、更新方式與預設網路連線分開評估。",
+          "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51129807",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "f-droid.org"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "報導稱美國立法限制部分戰爭與恐攻預測市場合約",
+          "originalTitle": "US enacts first law banning prediction market contracts tied to war, terrorism",
+          "category": "投資",
+          "points": 396,
+          "comments": 253,
+          "summary": "僅轉述首頁標題，未核實立法層級、條文及生效日。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51133483",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "finance.yahoo.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "Cyclone 與檔案快取：記憶體映射頁面快取的基準測試",
+          "originalTitle": "Cyclone vs. the file cache: Benchmarking a memory-mapped page cache",
+          "category": "軟體開發",
+          "points": 14,
+          "comments": 1,
+          "summary": "文章比較兩種快取方案，未核實測試條件及結果。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://modpagespeed.com/blog/cyclone-cache-vs-file-cache-benchmark/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51099077",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "modpagespeed.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "9,502 種程式語言串成一個自我重現循環",
+          "originalTitle": "9,502 programming languages in one self-reproducing loop",
+          "category": "軟體開發",
+          "points": 154,
+          "comments": 100,
+          "summary": "首頁連到大型跨語言自我重現程式實驗，語言數量為標題主張。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ghuntley.com/quine/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51132740",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ghuntley.com"
+          }
+        }
+      ]
+    }
+  }
+}
