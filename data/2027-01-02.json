@@ -1,0 +1,988 @@
+{
+  "date": "2027-01-02",
+  "title": "每日雷達｜2027-01-02",
+  "publishedAt": "2027-01-02 08:19（Asia/Taipei）",
+  "channels": {
+    "market": {
+      "id": "market",
+      "name": "市場雷達",
+      "shortName": "市場",
+      "icon": "📈",
+      "updatedAt": "2027-01-02 07:14（Asia/Taipei）",
+      "highlights": [
+        "週末結論：追蹤政策落地與公司披露：出口許可、車市反制與模型測試都不能直接換算成營收。美國 12 月就業報告預定台北 1/8 21:30 公布，是下一個已排定的利率觀察點。"
+      ],
+      "sections": [
+        {
+          "id": "top5",
+          "title": "🔥 Top 5",
+          "itemIds": [
+            "market-1",
+            "market-2",
+            "market-3",
+            "market-4",
+            "market-5"
+          ]
+        },
+        {
+          "id": "other",
+          "title": "📰 其他重要新聞",
+          "itemIds": [
+            "market-6",
+            "market-7",
+            "market-8"
+          ]
+        },
+        {
+          "id": "events",
+          "title": "📅 未來 24 小時關注事件",
+          "itemIds": [
+            "market-10"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "title": "📌 市場結論",
+          "itemIds": [
+            "market-9"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "market-1",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "晶片出口法案仍待正式成法確認",
+          "summary": "美國政府出版局已刊國會定稿，納入特定晶片個別許可及國會通知。路透報導總統表示不簽也不否決，但截至本次尚未核得正式成法或執行公告，不能把預期時程當成已生效。",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/xhtml/BILLS-119s6088enr.html",
+          "meta": {
+            "sourceDomain": "govinfo.gov"
+          }
+        },
+        {
+          "id": "market-2",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "Grok 5 開放申請制 Beta",
+          "summary": "SpaceX Super Intelligence 12/31 公告以程式開發、工程與知識工作為主的 Grok 5 Beta。可證實產品進度，並不代表已廣泛開放或驗證付費需求。",
+          "url": "https://spacexsi.com/news/grok-5",
+          "meta": {
+            "sourceDomain": "spacexsi.com"
+          }
+        },
+        {
+          "id": "market-3",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "國家投資機構：美國仍居首，亞洲與科技吸金",
+          "summary": "路透引述 Global SWF 年報：2026 年國家投資機構投向美國約 1,070 億美元、占 35%，低於前年的 48%；投向中國含香港約 200 億美元。此為年度流向，不是下一季市場預測。",
+          "url": "https://www.reuters.com/world/china/sovereign-funds-cut-us-investments-asia-ai-attract-more-capital-2027-01-01/",
+          "meta": {
+            "sourceDomain": "reuters.com"
+          }
+        },
+        {
+          "id": "market-4",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "台灣元旦談話聚焦 AI 與經濟",
+          "summary": "總統府 1/1 表示 2026 年經濟成長率估 13.28%，出口突破 9,000 億美元，並提出落實 AI 基本法與智慧國家行動方案。方向可觀察，但不等於企業已有新訂單。",
+          "url": "https://www.president.gov.tw/News/40564",
+          "meta": {
+            "sourceDomain": "president.gov.tw"
+          }
+        },
+        {
+          "id": "market-5",
+          "section": "top5",
+          "sectionTitle": "🔥 Top 5",
+          "title": "中國回應美國網聯汽車法",
+          "summary": "中國商務部 1/1 表示將另行公布反制措施；目前已確認的是官方表態，不是已實施的中方措施。美國進口限制與中國對在地車企的政策應分開追蹤。",
+          "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2027/art_94ee7dc4d6f640798f0ec2aea00ad7bf.html",
+          "meta": {
+            "sourceDomain": "mofcom.gov.cn"
+          }
+        },
+        {
+          "id": "market-6",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "聯準會紀要：通膨仍是升息考量",
+          "summary": "12 月會議紀要顯示，與會者支持升息一碼至 4.00%–4.25%，多數認為通膨向目標回落的進度停滯，幾乎所有與會者基準展望指向進一步收緊；不代表承諾下一次升息。",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+          "meta": {
+            "sourceDomain": "federalreserve.gov"
+          }
+        },
+        {
+          "id": "market-7",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "中國 12 月製造業 PMI 回升至 49.5",
+          "summary": "中國 12/31 公布製造業 PMI 49.5、非製造業 50.0、綜合產出 50.4；製造業改善但仍低於 50，不足以判定需求已全面復甦。",
+          "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261231_1966219.html",
+          "meta": {
+            "sourceDomain": "stats.gov.cn"
+          }
+        },
+        {
+          "id": "market-8",
+          "section": "other",
+          "sectionTitle": "📰 其他重要新聞",
+          "title": "台、美、港元旦休市，最近收盤仍為 12/31",
+          "summary": "三地 1/1 元旦休市；香港交易所確認 1/4 恢復交易。週末沒有三地新股市收盤，不能拿盤外或其他市場報價充當。",
+          "url": "https://www.hkex.com.hk/?sc_itemid=%7B844AEA08-2B05-48AF-B8C8-7A519C0DC6B9%7D&sc_lang=en&sc_mode=preview&sc_site=website_2",
+          "meta": {
+            "sourceDomain": "hkex.com.hk"
+          }
+        },
+        {
+          "id": "market-9",
+          "section": "conclusion",
+          "sectionTitle": "📌 市場結論",
+          "title": "週末結論：追蹤政策落地與公司披露",
+          "summary": "出口許可、車市反制與模型測試都不能直接換算成營收。美國 12 月就業報告預定台北 1/8 21:30 公布，是下一個已排定的利率觀察點。",
+          "url": "https://www.bls.gov/schedule/2027/",
+          "meta": {
+            "sourceDomain": "bls.gov"
+          }
+        },
+        {
+          "id": "market-10",
+          "section": "events",
+          "sectionTitle": "📅 未來 24 小時關注事件",
+          "title": "台、美、港預定 1/4 復市；美國 12 月就業報告台北 1/8 21:30",
+          "summary": "台、美、港預定 1/4 復市；美國 12 月就業報告台北 1/8 21:30。",
+          "url": "https://www.bls.gov/schedule/2027/",
+          "meta": {
+            "time": "未查得官方日曆有落在本區間的三地股市交易或重大數據發布。區間外",
+            "sourceDomain": "bls.gov"
+          }
+        }
+      ]
+    },
+    "game": {
+      "id": "game",
+      "name": "遊戲圈雷達",
+      "shortName": "遊戲",
+      "icon": "🎮",
+      "updatedAt": "2027-01-02 07:37（Asia/Taipei）",
+      "highlights": [
+        "《Digital Hunger》已登 Steam，主打不給提示的心理恐怖推理。",
+        "GameSir 的 Tarantula 2 每顆面鍵有彩色小螢幕，CES 可試用。",
+        "《GTA VI》假期銷量是第三方估計，不是發行商公布數字。"
+      ],
+      "sections": [
+        {
+          "id": "watchlist",
+          "title": "⭐ 關注遊戲",
+          "itemIds": [
+            "game-1",
+            "game-2"
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "📰 更新與活動",
+          "itemIds": [
+            "game-3",
+            "game-4",
+            "game-5",
+            "game-6"
+          ]
+        },
+        {
+          "id": "upcoming",
+          "title": "⏰ 未來 7 天",
+          "itemIds": [
+            "game-7",
+            "game-8",
+            "game-9",
+            "game-10",
+            "game-11",
+            "game-12"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "game-1",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《暗黑破壞神 IV》｜今日無重大更新",
+          "summary": "未見近 24 小時新增重大版本、熱修、賽季或測試公告；繁中更新檔最新仍為 3.3.1。",
+          "url": "https://news.blizzard.com/zh-tw/article/24316980/iv",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-2",
+          "section": "watchlist",
+          "sectionTitle": "⭐ 關注遊戲",
+          "title": "《英雄聯盟》｜今日無重大更新",
+          "summary": "Riot 遊戲更新與電競頁未見近 24 小時新增重大公告；最新正式版本說明仍為 26.24。",
+          "url": "https://www.leagueoflegends.com/en-us/news/game-updates/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-3",
+          "section": "updates",
+          "sectionTitle": "🕹️新作上市",
+          "title": "《Digital Hunger》Steam 上市",
+          "summary": "Steam 標示 12/31 推出。這款心理恐怖推理遊戲讓玩家在仿 1999 年的電腦介面找線索，主打不給提示的解謎。",
+          "url": "https://store.steampowered.com/app/5020270/Digital_Hunger/",
+          "meta": {
+            "sourceDomain": "store.steampowered.com"
+          }
+        },
+        {
+          "id": "game-4",
+          "section": "updates",
+          "sectionTitle": "🏢產業與硬體",
+          "title": "GameSir 預告 Project Tarantula 2 手把",
+          "summary": "GameSir 預告 Project Tarantula 2 手把 官方影片展示每顆面鍵可自訂的彩色微型顯示，以及可在對稱與非對稱搖桿配置間調整的設計；預計在 CES 開放試用，尚無官方售價或上市日。",
+          "url": "https://www.youtube.com/watch?v=z29HDuKq1yo",
+          "meta": {
+            "sourceDomain": "youtube.com"
+          }
+        },
+        {
+          "id": "game-5",
+          "section": "updates",
+          "sectionTitle": "🏢產業與硬體",
+          "title": "《GTA VI》假期銷售估計：單週約 250 萬套",
+          "summary": "Alinea Analytics 估算 12/22–12/28 在 PlayStation 和 Xbox 合計約售出 250 萬套，累計約 6,540 萬套。這是週末延伸的第三方估計，不是 Rockstar 或 Take-Two 公布的銷量。",
+          "url": "https://alineaanalytics.substack.com/p/who-won-holiday-week-on-xbox-playstation",
+          "meta": {
+            "sourceDomain": "alineaanalytics.substack.com"
+          }
+        },
+        {
+          "id": "game-6",
+          "section": "updates",
+          "sectionTitle": "🎁玩家活動",
+          "title": "《鳴潮》2027 生日禮已切換",
+          "summary": "《鳴潮》2027 生日禮已切換 1/1 起啟用新年度生日禮，畫面與音樂改為新聯邦主題。這是既有生日系統的年度切換，並非所有玩家登入即領的全服贈禮。",
+          "url": "https://www.gematsu.com/2026/12/wuthering-waves-version-4-0-update-embers-of-the-everbright-launches-december-22",
+          "meta": {
+            "sourceDomain": "gematsu.com"
+          }
+        },
+        {
+          "id": "game-7",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/5 02:00｜Steam 冬季特賣結束",
+          "summary": "Steamworks 排程為 1/4 10:00 太平洋時間，換算台北 1/5 02:00。",
+          "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale",
+          "meta": {
+            "sourceDomain": "partner.steamgames.com"
+          }
+        },
+        {
+          "id": "game-8",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/5｜PlayStation Plus 一月每月遊戲開領",
+          "summary": "官方英文公告列 Ghost of Yōtei Legends、Kena: Bridge of Spirits、Party Animals、Tails of Iron 2: Whiskers of Winter；至 2/1，各帳號地區以商店為準。",
+          "url": "https://blog.playstation.com/?p=427250",
+          "meta": {
+            "sourceDomain": "blog.playstation.com"
+          }
+        },
+        {
+          "id": "game-9",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/6 02:00｜D4 晦暗深冬祭結束",
+          "summary": "暴雪繁中公告採台灣時間 1/6 02:00；地獄浪潮等場景的活動怪與額外獎勵以此檔期為準。",
+          "url": "https://news.blizzard.com/zh-tw/article/24322563/%E5%8B%87%E9%97%96%E6%99%A6%E6%9A%97%E6%B7%B1%E5%86%AC%E7%A5%AD",
+          "meta": {
+            "sourceDomain": "news.blizzard.com"
+          }
+        },
+        {
+          "id": "game-10",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/6｜LOL 排位結算與 27.01 排程",
+          "summary": "2026 年召喚峽谷 S3 於 1/6 23:59（當地伺服器時間）結算；Riot 表列 27.01 為 1/6 太平洋時間，台港實際維護時間以區服公告為準。",
+          "url": "https://www.leagueoflegends.com/zh-tw/news/game-updates/league-of-legends-patch-26-24-notes/",
+          "meta": {
+            "sourceDomain": "leagueoflegends.com"
+          }
+        },
+        {
+          "id": "game-11",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/7｜《Armatus》預定上市",
+          "summary": "發行方確認 Steam、PS5、Xbox Series X／S 和 Switch 2 同日推出；各區解鎖時間以商店為準。",
+          "url": "https://steamcommunity.com/app/3660710/allnews/",
+          "meta": {
+            "sourceDomain": "steamcommunity.com"
+          }
+        },
+        {
+          "id": "game-12",
+          "section": "upcoming",
+          "sectionTitle": "⏰ 未來 7 天",
+          "title": "1/8 00:00｜Epic《PAYDAY 3》免費領取截止",
+          "summary": "Epic 商品頁列 Windows 本體限時免費，截止為 1/7 16:00 UTC，即台北 1/8 00:00；不含付費 DLC。",
+          "url": "https://store.epicgames.com/p/payday-3?lang=en-US",
+          "meta": {
+            "sourceDomain": "store.epicgames.com"
+          }
+        }
+      ]
+    },
+    "hn": {
+      "id": "hn",
+      "name": "HN 每日精選",
+      "shortName": "HN",
+      "icon": "📰",
+      "updatedAt": "2027-01-02 07:44（Asia/Taipei）",
+      "highlights": [
+        "TRELLIS.3：同一模型生成與編修 3D 幾何：研究團隊提出用同一模型生成、補全與局部改動 3D 幾何，能把多種操作接成迭代流程。原專案頁無法讀取，以研究團隊論文核對；成果為作者報告。",
+        "Vim 開啟不受信任檔案的漏洞已有修補：維護者公告確認高風險漏洞 CVE-2026-160591 已於上游 9.2.1608 修正；同批其他修補到 9.2.1611。宜採用已含修補的發行套件；本報僅提供防護公告，不轉載重現資料。",
+        "原文及討論不轉載重現來源",
+        "HN 用戶轉述 Travis CI 線上平台可能於 2027 年 6 月底停運：HN 發文者轉述客戶通知，內容稱線上平台在 2027 年 6 月 30 日後不再提供。原討論未能讀取，僅透過存檔核對轉述；未取得供應商公開確認，不能推及自架或企業方案。",
+        "HN"
+      ],
+      "sections": [
+        {
+          "id": "breaking",
+          "title": "🚨 重大消息",
+          "itemIds": [
+            "hn-1",
+            "hn-10",
+            "hn-12"
+          ]
+        },
+        {
+          "id": "deep-read",
+          "title": "⭐ Top 5 深讀",
+          "itemIds": [
+            "hn-1",
+            "hn-5",
+            "hn-6",
+            "hn-10",
+            "hn-12"
+          ]
+        },
+        {
+          "id": "frontpage",
+          "title": "📋 首頁完整 1–30",
+          "itemIds": [
+            "hn-1",
+            "hn-2",
+            "hn-3",
+            "hn-4",
+            "hn-5",
+            "hn-6",
+            "hn-7",
+            "hn-8",
+            "hn-9",
+            "hn-10",
+            "hn-11",
+            "hn-12",
+            "hn-13",
+            "hn-14",
+            "hn-15",
+            "hn-16",
+            "hn-17",
+            "hn-18",
+            "hn-19",
+            "hn-20",
+            "hn-21",
+            "hn-22",
+            "hn-23",
+            "hn-24",
+            "hn-25",
+            "hn-26",
+            "hn-27",
+            "hn-28",
+            "hn-29",
+            "hn-30"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hn-1",
+          "rank": 1,
+          "title": "TRELLIS.3：同一模型生成與編修 3D 幾何",
+          "originalTitle": "TRELLIS.3",
+          "category": "AI／LLM／Agent",
+          "points": 620,
+          "comments": 208,
+          "summary": "研究團隊提出用同一模型生成、補全與局部改動 3D 幾何，能把多種操作接成迭代流程。",
+          "deepSummary": "研究團隊提出用同一模型生成、補全與局部改動 3D 幾何，能把多種操作接成迭代流程。原專案頁無法讀取，以研究團隊論文核對；成果為作者報告。",
+          "whyItMatters": "同一模型處理生成與局部編修，能減少不同模型接力時重做幾何的需求；是否能直接改善現有工具鏈，仍要看實際部署。",
+          "url": "https://microsoft.github.io/TRELLIS.3/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51148915",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "microsoft.github.io"
+          }
+        },
+        {
+          "id": "hn-2",
+          "rank": 2,
+          "title": "Ask HN：你用什麼工具避免被單一 AI 供應商綁定？",
+          "originalTitle": "Ask HN: What tools are you using to avoid AI lock in?",
+          "category": "AI／LLM／Agent",
+          "points": 88,
+          "comments": 117,
+          "summary": "社群徵詢讓模型、工具或工作流程能夠更換的經驗。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51147014",
+          "hnUrl": "https://news.ycombinator.com/item?id=51147014",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-3",
+          "rank": 3,
+          "title": "OoOpsie：亂序執行管線模擬器與互動工具",
+          "originalTitle": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+          "category": "晶片",
+          "points": 127,
+          "comments": 87,
+          "summary": "作者展示一款用於探索處理器亂序執行管線的模擬器；來源頁無法讀取。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://ooopsie.dev/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51146566",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "ooopsie.dev"
+          }
+        },
+        {
+          "id": "hn-4",
+          "rank": 4,
+          "title": "1931 年版《Joy of Cooking》推出手機與閱讀器用電子書",
+          "originalTitle": "The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader",
+          "category": "網路及其他",
+          "points": 117,
+          "comments": 30,
+          "summary": "Internet Archive 的首頁投稿指向 1931 年食譜書的電子書版本。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51151577",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "blog.archive.org"
+          }
+        },
+        {
+          "id": "hn-5",
+          "rank": 5,
+          "title": "不到 18 KiB 的 C99 語音活動偵測，不用神經網路",
+          "originalTitle": "Detecting speech without AI in just 18 KiB of C",
+          "category": "軟體開發",
+          "points": 91,
+          "comments": 22,
+          "summary": "預印本提出 16 kHz 串流語音活動偵測器，精簡函式庫約 17.9 KiB。",
+          "deepSummary": "預印本提出 16 kHz 串流語音活動偵測器，精簡函式庫約 17.9 KiB。作者報告在部分開發集指標具競爭力，真實場景及多人背景聲仍落後對照神經模型，封存測試尚待完成。",
+          "whyItMatters": "嵌入式或離線錄音應用可以少帶一個推論執行環境，也能逐步檢查判定邏輯；不要把開發集結果直接當成產品實測。",
+          "url": "https://arxiv.org/abs/2612.49265",
+          "hnUrl": "https://news.ycombinator.com/item?id=51152038",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "arxiv.org"
+          }
+        },
+        {
+          "id": "hn-6",
+          "rank": 6,
+          "title": "軟體的瓶頸會不會在需求，而不是供給？",
+          "originalTitle": "What if the bottleneck is software demand, not supply?",
+          "category": "軟體開發",
+          "points": 418,
+          "comments": 419,
+          "summary": "作者由應用程式新增速度與使用量看似不成比例，提出用戶注意力才是瓶頸的假說。",
+          "deepSummary": "作者由應用程式新增速度與使用量看似不成比例，提出用戶注意力才是瓶頸的假說。原文網址未能讀取，摘要據轉載；例子不是對所有軟體的因果證明。",
+          "whyItMatters": "評估 AI 工具不妨同時追蹤使用率、留存與真正節省的時間，不只看交付速度。",
+          "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51147917",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": true,
+            "sourceDomain": "codemanship.wordpress.com"
+          }
+        },
+        {
+          "id": "hn-7",
+          "rank": 7,
+          "title": "冷融合的夢想還剩下什麼？",
+          "originalTitle": "Is there anything left in the dream of cold fusion?",
+          "category": "科學",
+          "points": 33,
+          "comments": 25,
+          "summary": "文章回顧冷融合研究及這項構想今天仍有哪些問題可追問。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.quantamagazine.org/is-there-anything-left-in-the-dream-of-cold-fusion-20261102/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51153027",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "quantamagazine.org"
+          }
+        },
+        {
+          "id": "hn-8",
+          "rank": 8,
+          "title": "不在核心內執行：使用者空間 Wi‑Fi 驅動程式",
+          "originalTitle": "The Kernel is Optional: Running wi-fi drivers in userspace [video]",
+          "category": "軟體開發",
+          "points": 30,
+          "comments": 0,
+          "summary": "演講頁標題指向在使用者空間執行 Wi‑Fi 驅動程式的實驗。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace",
+          "hnUrl": "https://news.ycombinator.com/item?id=51148809",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "media.ccc.de"
+          }
+        },
+        {
+          "id": "hn-9",
+          "rank": 9,
+          "title": "本機開發時，localhost 有自動子網域",
+          "originalTitle": "localhost has automatic subdomains",
+          "category": "軟體開發",
+          "points": 834,
+          "comments": 191,
+          "summary": "文章介紹本機開發用的 localhost 子網域；本文未能讀取，未核對平台與瀏覽器條件。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51146184",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "charemza.name"
+          }
+        },
+        {
+          "id": "hn-10",
+          "rank": 10,
+          "title": "Vim 開啟不受信任檔案的漏洞已有修補",
+          "originalTitle": "Vim flaw allows Linux, macOS command execution when opening files",
+          "category": "資安",
+          "points": 40,
+          "comments": 7,
+          "summary": "維護者公告確認高風險漏洞 CVE-2026-160591 已於上游 9.2.1608 修正；同批其他修補到 9.2.1611。宜採用已含修補的發行套件；本報僅提供防護公告，不轉載重現資料。",
+          "deepSummary": "維護者公告確認高風險漏洞 CVE-2026-160591 已於上游 9.2.1608 修正；同批其他修補到 9.2.1611。宜採用已含修補的發行套件；本報僅提供防護公告，不轉載重現資料。 原文及討論不轉載重現來源",
+          "whyItMatters": "日常編輯不受信任來源的文字檔就有風險，應先檢查套件修補狀態。",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/27/2",
+          "hnUrl": "",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "openwall.com"
+          }
+        },
+        {
+          "id": "hn-11",
+          "rank": 11,
+          "title": "Helios 在波士頓徵創始工程師",
+          "originalTitle": "Helios (YC F26) Is Hiring a Founding Engineer in Boston",
+          "category": "科技產業",
+          "points": null,
+          "comments": null,
+          "summary": "YC F26 公司招募；首頁職缺未顯示點數或留言數。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.heliosinc.ai/engineer",
+          "hnUrl": "https://news.ycombinator.com/item?id=51152127",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "heliosinc.ai"
+          }
+        },
+        {
+          "id": "hn-12",
+          "rank": 12,
+          "title": "HN 用戶轉述 Travis CI 線上平台可能於 2027 年 6 月底停運",
+          "originalTitle": "Tell HN: Travis CI shutting down by July 2027",
+          "category": "軟體開發",
+          "points": 284,
+          "comments": 78,
+          "summary": "HN 發文者轉述客戶通知，內容稱線上平台在 2027 年 6 月 30 日後不再提供。原討論未能讀取，僅透過存檔核對轉述；未取得供應商公開確認，不能推及自架或企業方案。",
+          "deepSummary": "HN 發文者轉述客戶通知，內容稱線上平台在 2027 年 6 月 30 日後不再提供。原討論未能讀取，僅透過存檔核對轉述；未取得供應商公開確認，不能推及自架或企業方案。 HN",
+          "whyItMatters": "若依賴這套線上服務，可先核對帳戶通知，盤點排程、環境變數與憑證的替代方案；不必等公告期限才做遷移演練。",
+          "url": "https://news.ycombinator.com/item?id=51150413",
+          "hnUrl": "https://news.ycombinator.com/item?id=51150413",
+          "meta": {
+            "isBreaking": true,
+            "isDeepRead": true,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-13",
+          "rank": 13,
+          "title": "Ask HN：你在 2026 年推出了哪些被低估的作品？",
+          "originalTitle": "Ask HN: What hidden gems did you ship in 2026?",
+          "category": "軟體開發",
+          "points": 41,
+          "comments": 88,
+          "summary": "社群徵集已交付、但較少受到關注的專案。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51144935",
+          "hnUrl": "https://news.ycombinator.com/item?id=51144935",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-14",
+          "rank": 14,
+          "title": "研究者取得一名詐騙者的硬碟副本",
+          "originalTitle": "We got a copy of a scammer's computer drive",
+          "category": "資安",
+          "points": 29,
+          "comments": 8,
+          "summary": "科技媒體標題介紹以硬碟副本觀察詐騙者；並未核對資料取得方式或調查結論。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://techxplore.com/news/2026-12-scammer-revealed.html",
+          "hnUrl": "https://news.ycombinator.com/item?id=51142435",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "techxplore.com"
+          }
+        },
+        {
+          "id": "hn-15",
+          "rank": 15,
+          "title": "AI 時代的 Show HN 有哪些讓人挫折的地方？",
+          "originalTitle": "The frustrations of Show HN in the AI age",
+          "category": "AI／LLM／Agent",
+          "points": 260,
+          "comments": 166,
+          "summary": "作者談 AI 普及後，在 Show HN 展示作品的挫折。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://timjansen.id/p/feed/post/21",
+          "hnUrl": "https://news.ycombinator.com/item?id=51147905",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "timjansen.id"
+          }
+        },
+        {
+          "id": "hn-16",
+          "rank": 16,
+          "title": "1983 年義大利廣播的技術討論",
+          "originalTitle": "Italian Radio 1983: A technical discussion",
+          "category": "投資",
+          "points": 27,
+          "comments": 3,
+          "summary": "以 1983 年義大利廣播為題的技術文章。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://nihilarity.com/reconstructing-rock-time/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51147904",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "nihilarity.com"
+          }
+        },
+        {
+          "id": "hn-17",
+          "rank": 17,
+          "title": "Dan Wang 的 2026 年度書信",
+          "originalTitle": "2026 Letter",
+          "category": "網路及其他",
+          "points": 38,
+          "comments": 3,
+          "summary": "作者發布年度書信，首頁未交代內容範圍。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://danwang.co/2026-letter/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51150548",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "danwang.co"
+          }
+        },
+        {
+          "id": "hn-18",
+          "rank": 18,
+          "title": "Weirdstuff Warehouse 重新開張",
+          "originalTitle": "Weirdstuff Warehouse Reopens",
+          "category": "投資",
+          "points": 22,
+          "comments": 6,
+          "summary": "首頁投稿稱 Weirdstuff Warehouse 重新開張，未核對地址或營業時間。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://weirdstuff.com/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51152947",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "weirdstuff.com"
+          }
+        },
+        {
+          "id": "hn-19",
+          "rank": 19,
+          "title": "作者認為新版 Claude 更願意實作使用者追蹤",
+          "originalTitle": "Newer Claude seems more willing to implement user tracking",
+          "category": "AI／LLM／Agent",
+          "points": 236,
+          "comments": 82,
+          "summary": "這是作者在標題提出的觀察，不能視為各版本或部署情境皆成立。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+          "hnUrl": "https://news.ycombinator.com/item?id=51148557",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "lesswrong.com"
+          }
+        },
+        {
+          "id": "hn-20",
+          "rank": 20,
+          "title": "6K 顯示器",
+          "originalTitle": "6K Monitors",
+          "category": "投資",
+          "points": 33,
+          "comments": 36,
+          "summary": "文章討論 6K 顯示器；不推定特定機型、售價或規格。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://etbe.coker.com.au/2027/01/01/6k-monitors/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51148415",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "etbe.coker.com.au"
+          }
+        },
+        {
+          "id": "hn-21",
+          "rank": 21,
+          "title": "Ask HN：有哪些紙本雜誌值得支持？",
+          "originalTitle": "Ask HN: Print magazines worth supporting?",
+          "category": "網路及其他",
+          "points": 57,
+          "comments": 86,
+          "summary": "社群徵集值得閱讀或訂閱的紙本刊物。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51149801",
+          "hnUrl": "https://news.ycombinator.com/item?id=51149801",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-22",
+          "rank": 22,
+          "title": "如何把一段芭蕾表演塞進 64 KiB",
+          "originalTitle": "How to squeeze a ballet into 64KiB",
+          "category": "軟體開發",
+          "points": 30,
+          "comments": 2,
+          "summary": "文章以 64 KiB 大小限制探討呈現芭蕾的技術。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://arnaud-carre.github.io/2026-12-30-64K-Silhouette/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51125096",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "arnaud-carre.github.io"
+          }
+        },
+        {
+          "id": "hn-23",
+          "rank": 23,
+          "title": "BigTime：分析大型網路時間服務提供者",
+          "originalTitle": "BigTime – Characterizing Large Time Service Providers",
+          "category": "網路及其他",
+          "points": 16,
+          "comments": 0,
+          "summary": "ACM 頁面標題顯示研究對象為大型時間服務，未核對樣本及結論。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://dl.acm.org/doi/abs/10.1145/3856960",
+          "hnUrl": "https://news.ycombinator.com/item?id=51147715",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "dl.acm.org"
+          }
+        },
+        {
+          "id": "hn-24",
+          "rank": 24,
+          "title": "Ask HN：假如 AI 取代開發者，你會轉行做什麼？",
+          "originalTitle": "Ask HN: What career will you switch to when AI replaces developers?",
+          "category": "AI／LLM／Agent",
+          "points": 365,
+          "comments": 776,
+          "summary": "社群討論假設情境及職涯替代選項，不是對工作將遭取代的預測。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://news.ycombinator.com/item?id=51146328",
+          "hnUrl": "https://news.ycombinator.com/item?id=51146328",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "news.ycombinator.com"
+          }
+        },
+        {
+          "id": "hn-25",
+          "rank": 25,
+          "title": "Fil-C 的舊版能力模型",
+          "originalTitle": "Fil-C's Legacy Capability Models",
+          "category": "軟體開發",
+          "points": 52,
+          "comments": 2,
+          "summary": "技術文件介紹 Fil-C 的既有能力模型，未核對介面與相容性細節。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://fil-c.org/legacy_capability_models",
+          "hnUrl": "https://news.ycombinator.com/item?id=51151467",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "fil-c.org"
+          }
+        },
+        {
+          "id": "hn-26",
+          "rank": 26,
+          "title": "用 Cyberpunk 35mm 拍重慶",
+          "originalTitle": "Chongqing on Cyberpunk 35mm",
+          "category": "網路及其他",
+          "points": 191,
+          "comments": 49,
+          "summary": "相片專題以重慶與 Cyberpunk 35mm 為題。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://shellzine.net/chongqing-on-cyberpunk-35mm/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51148479",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "shellzine.net"
+          }
+        },
+        {
+          "id": "hn-27",
+          "rank": 27,
+          "title": "Big Dill：在瀏覽器打匹克球",
+          "originalTitle": "Show HN: Big Dill – Pickleball in the browser",
+          "category": "遊戲",
+          "points": 22,
+          "comments": 7,
+          "summary": "Show HN 投稿展示瀏覽器內的匹克球遊戲。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://playbigdill.com/",
+          "hnUrl": "https://news.ycombinator.com/item?id=51148106",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "playbigdill.com"
+          }
+        },
+        {
+          "id": "hn-28",
+          "rank": 28,
+          "title": "The Bell：能偵測 μ 子的聖誕掛飾",
+          "originalTitle": "The Bell: A Muon Detecting Christmas Ornament",
+          "category": "科學",
+          "points": 119,
+          "comments": 17,
+          "summary": "專案標題為可偵測 μ 子的聖誕掛飾；未查證元件或量測結果。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://github.com/idlehandsdev/the-bell",
+          "hnUrl": "https://news.ycombinator.com/item?id=51111830",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "github.com"
+          }
+        },
+        {
+          "id": "hn-29",
+          "rank": 29,
+          "title": "從農場遊戲玩到真實種田",
+          "originalTitle": "They got hooked on farming in videogames. Now they're trying to do it for real",
+          "category": "遊戲",
+          "points": 19,
+          "comments": 8,
+          "summary": "華爾街日報標題介紹被遊戲吸引，之後嘗試實際務農的玩家。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://www.wsj.com/business/they-got-hooked-on-farming-in-videogames-now-theyre-trying-to-do-it-for-real-f6dd7474",
+          "hnUrl": "https://news.ycombinator.com/item?id=51148101",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "wsj.com"
+          }
+        },
+        {
+          "id": "hn-30",
+          "rank": 30,
+          "title": "2027 文學公版日",
+          "originalTitle": "Public Domain Day 2027 in Literature",
+          "category": "網路及其他",
+          "points": 168,
+          "comments": 31,
+          "summary": "Standard Ebooks 公版日文章；未核對作品清單或不同司法管轄區的權利狀態。（僅標題／HN 資訊，未核實原文）",
+          "deepSummary": "",
+          "whyItMatters": "",
+          "url": "https://standardebooks.org/blog/public-domain-day-2027",
+          "hnUrl": "https://news.ycombinator.com/item?id=51147592",
+          "meta": {
+            "isBreaking": false,
+            "isDeepRead": false,
+            "sourceDomain": "standardebooks.org"
+          }
+        }
+      ]
+    }
+  }
+}

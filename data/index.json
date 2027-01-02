@@ -1,7 +1,18 @@
 {
-  "latest": "2027-01-01",
-  "publishedAt": "2027-01-01 08:20（Asia/Taipei）",
+  "latest": "2027-01-02",
+  "publishedAt": "2027-01-02 08:19（Asia/Taipei）",
   "dates": [
+    {
+      "date": "2027-01-02",
+      "title": "每日雷達｜2027-01-02",
+      "file": "./data/2027-01-02.json",
+      "counts": {
+        "market": 10,
+        "game": 12,
+        "hn": 30
+      },
+      "publishedAt": "2027-01-02 08:19（Asia/Taipei）"
+    },
     {
       "date": "2027-01-01",
       "title": "每日雷達｜2027-01-01",
